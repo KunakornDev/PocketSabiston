@@ -120,3 +120,13 @@ a.chap{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-item
 
 /* scenes that show a mechanism (class scn): the parts not being talked about stay readable, so the whole scene can still be followed */
 .view.f .scn [data-k]:not(.on){opacity:.36}.view .scn .lt:not(.nw){stroke:#f3f8f7}
+/* scenes: a drawing made as one picture (svg class sc). Parts not spoken about fade less, .hl shows only while its part is spoken about, and the s- motions show a mechanism. Added with chapter 21 */
+.view.f .sc [data-k]:not(.on):not(.g){opacity:.42}
+.view .sc .hl{opacity:0;transition:opacity .3s}.view .sc .on .hl,.view .sc .hl.on{opacity:1}
+@keyframes s-rk{from{transform:rotate(var(--r0,-8deg))}to{transform:rotate(var(--r1,8deg))}}@keyframes s-sp{to{transform:rotate(360deg)}}@keyframes s-br{50%{transform:scale(var(--sx,1),var(--sy,1))}}
+@keyframes s-go{0%{transform:none;opacity:0}14%,78%{opacity:1}100%{transform:translate(var(--dx,0),var(--dy,0));opacity:0}}
+.view.show .s-rk{animation:s-rk var(--t,1s) ease-in-out infinite alternate}.view.show .s-sp{animation:s-sp var(--t,3s) linear infinite}.view.show .s-sp.rev{animation-direction:reverse}.view.show .s-br{animation:s-br var(--t,3s) ease-in-out infinite}.view.show .s-go{animation:s-go var(--t,2s) linear infinite backwards}
+/* s-to: moves, turns or stretches to its new state while its part is spoken about, and stays there while the next parts that carry it are */
+.view .s-to{transition:transform var(--t,1.2s) cubic-bezier(.4,0,.2,1)}.view .on .s-to,.view .on.s-to{transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg)) scale(var(--sc,1),calc(var(--sc,1)*var(--syy,1)))}
+@keyframes s-ne{from{transform:rotate(var(--r0,-90deg))}}.view .on .s-ne{animation:s-ne 1.6s cubic-bezier(.3,.7,.3,1) both}.view .s-fd{transition:opacity 1s .2s}.view .on .s-fd{opacity:.35}
+.view .s-fx{transition:opacity .9s}.view .on .s-fx,.view.f .sc .on .s-fx{opacity:.12}
