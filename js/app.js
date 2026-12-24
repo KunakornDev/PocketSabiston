@@ -1,7 +1,7 @@
 // Book.list(chapters) comes from chapters/list.js; Book.add(id, content) comes from each chapter's own file, loaded when it is opened.
 const Book={parts:[],chapters:[],data:{},list(p){this.parts=p;this.chapters=p.flatMap(x=>x.chapters).filter(c=>c.sections);App.start()},add(id,d){this.data[id]=d}};
 const App=(()=>{
-const PDFEN=true; // a chapter with pdf:"pdf/NNN.pdf" gets a download button; its English copy is in pdf/en/
+const PDFEN=true; // a chapter with pdf:"pdf/NNN.pdf" gets a download button; its English copy is in pdf/en/. pdf:"pdf/en/NNN.pdf" is English for both languages
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,KEY='pocketsabiston:v1';
 const ICON={play:'<path d="M8 5l11 7-11 7z"/>',pause:'<path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/>'},tick='<span class="dot"><svg viewBox="0 0 24 24"><path d="M5 13l4 4 10-10"/></svg></span>';
@@ -30,7 +30,7 @@ const items=(c,q)=>{const L=secs(c).filter(s=>!q||s[1].toLowerCase().includes(q)
  return g.map((x,i)=>`<li class="grp"><details ${i===now?'open':''}><summary>${esc(x.n)}<small>${x.s.filter(s=>isDone(key(c,s))).length}/${x.s.length}</small></summary><ol class="secs">${x.s.map(item(c)).join('')}</ol></details></li>`).join('')};
 // ---------- PDF summary of a chapter (c.pdf in list.js) ----------
 // Inside Claude a page saves files only through the downloads capability; on any other site the link itself downloads.
-const DL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>',pdfOf=c=>Lang.en&&PDFEN?c.pdf.replace('pdf/','pdf/en/'):c.pdf,pdfName=c=>`Pocket Sabiston ${c.read?'Appendix ':''}${c.no} ${c.title}${Lang.en&&PDFEN?' - English':''}.pdf`.replace(/–/g,'-').replace(/[^A-Za-z0-9ก-๙ ._-]/g,'');
+const DL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>',pdfOf=c=>Lang.en&&PDFEN&&!c.pdf.includes('/en/')?c.pdf.replace('pdf/','pdf/en/'):c.pdf,pdfName=c=>`Pocket Sabiston ${c.read?'Appendix ':''}${c.no} ${c.title}${pdfOf(c).includes('/en/')?' - English':''}.pdf`.replace(/–/g,'-').replace(/[^A-Za-z0-9ก-๙ ._-]/g,'');
 const pdfBtn=(c,long)=>c.pdf?`<a class="pdf${long?' long':''}" href="${esc(pdfOf(c))}" download="${esc(pdfName(c))}" data-pdf="${c.id}" aria-label="${BI('ดาวน์โหลด PDF','Download PDF')} ${esc(c.title)}">${DL}<span>${long?BI('PDF สรุปบทนี้','PDF of this chapter'):'PDF'}</span></a>`:'';
 const files=window.claude?.use?window.claude.use('downloads').catch(()=>null):null;
 document.addEventListener('click',async e=>{const a=e.target.closest('a[data-pdf]');if(!a)return;if(!files)return;e.preventDefault();if(a.dataset.busy)return;
@@ -47,7 +47,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 // ---------- home ----------
 let only=null;
 const all=()=>Book.parts.flatMap(p=>p.chapters),byNo=n=>all().find(c=>c.no===n);
-const row=(c,q)=>{const meta=`${c.pg} ${BI('หน้า','pages')}${c.on?' · online only':''}${only&&!c.sections?` · ${BI('ยังไม่เปิดเรียน','not open yet')}`:''}`;
+const row=(c,q)=>{const meta=`${c.pg} ${BI('หน้า','pages')}${c.on?' · online only':''}${c.en&&!Lang.en?' · บทเรียนภาษาอังกฤษ':''}${only&&!c.sections?` · ${BI('ยังไม่เปิดเรียน','not open yet')}`:''}`;
  if(!c.sections)return q&&!`${c.no} ${c.title}`.toLowerCase().includes(q)?'':`<div class="wait" id="w${c.no}"><span class="no">${c.no}</span><span lang="en">${esc(c.title)}<small>${meta}</small></span></div>`;
  const li=items(c,q),own=q&&`${c.no} ${c.title}`.toLowerCase().includes(q);if(q&&!li&&!own)return'';
  return`<div class="cw"><details class="chap" ${q?'open':''}><summary><span class="no">${c.no}</span><span><b lang="en">${esc(c.title)}</b><small>${secs(c).length} ${BI('หัวข้อ','topics')} · ${meta}<span class="pct" role="img" aria-label="${BI('เรียนแล้ว','Completed')} ${pct(c)}%"><i style="width:${pct(c)}%"></i></span></small></span></summary><ol class="secs">${li||items(c,'')}</ol></details>${pdfBtn(c)}</div>`};
@@ -116,7 +116,7 @@ function topic(o){
  if(P.length){if(at>0&&!o.play){cur=at;$('#seek').value=at}tell();if(o.play)play(Math.max(0,at))}
 }
 // ---------- player ----------
-const say=i=>{if(i)return P[i].textContent.replace(/\s+/g,' ').trim();const n=secs(ch).indexOf(sec);return n?BI(`ต่อไปหัวข้อเรื่อง ${sec[1]}`,`Next topic: ${sec[1]}`):BI(`บทที่ ${ch.no} ${ch.title} เริ่มจากหัวข้อเรื่อง ${sec[1]}`,`Chapter ${ch.no}. ${ch.title}. We start with: ${sec[1]}`)};
+const say=i=>{if(i)return P[i].textContent.replace(/\s+/g,' ').trim();const n=secs(ch).indexOf(sec),BI=(t,e)=>Lang.en||ch.en?e:t;return n?BI(`ต่อไปหัวข้อเรื่อง ${sec[1]}`,`Next topic: ${sec[1]}`):BI(`บทที่ ${ch.no} ${ch.title} เริ่มจากหัวข้อเรื่อง ${sec[1]}`,`Chapter ${ch.no}. ${ch.title}. We start with: ${sec[1]}`)};
 // a chapter with audio:"audio/NN" has recordings (NN/topic id.mp3) and their times (NN.json: {topic id:{h:hash of the words, t:[[start,end], ...]}}); if the words have changed since, the live voice reads the topic
 const hash=t=>{let h=2166136261;for(const c of t){h=Math.imul(h^c.codePointAt(0),16777619)}return(h>>>0).toString(36)},times={};
 const aud=()=>ch&&(Lang.en?ch.audioEn:ch.audio);
@@ -138,7 +138,7 @@ async function play(i){
  const my=++run,here=route,rec=await recOf();if(my!==run)return;if(!rec){if(Voice.kind==='wait')tell(BI('กำลังเตรียมเสียง','Preparing the voice'));await Voice.ready;if(my!==run)return}
  const L=P.slice(i).map((p,k)=>({text:say(i+k),id:String(i+k),gapBeforeMs:i+k===1?600:i+k&&!p.previousElementSibling?350:0,...(rec?{s:rec[i+k][0],e:rec[i+k][1]}:{})}));
  mark(i);tell();
- try{await Voice.speak(L,{rate,src:rec?`${aud()}/${sec[0]}.mp3`:''});if(my!==run)return;mem.done[here]=1;mem.at=0;save();const n=near(1);if(n&&n.c===ch)await go(key(n.c,n.s),{play:!!Book.data[ch.id].topics[n.s[0]]?.text,at:0});else{drawToc();cur=-1;P.forEach(p=>p.classList.remove('on'));tell(BI('จบบทนี้แล้ว','End of the chapter'))}}
+ try{await Voice.speak(L,{rate,en:!!ch.en,src:rec?`${aud()}/${sec[0]}.mp3`:''});if(my!==run)return;mem.done[here]=1;mem.at=0;save();const n=near(1);if(n&&n.c===ch)await go(key(n.c,n.s),{play:!!Book.data[ch.id].topics[n.s[0]]?.text,at:0});else{drawToc();cur=-1;P.forEach(p=>p.classList.remove('on'));tell(BI('จบบทนี้แล้ว','End of the chapter'))}}
  catch(e){if(my!==run)return;state='idle';icon();const c=e?.code;if(c==='not_granted'){Voice.off();await Voice.ready;tell()}else tell(own&&!sound?'':WHY[c])}
 }
 const step=d=>{const i=Math.min(P.length-1,Math.max(0,cur<0?0:cur+d));state==='idle'?mark(i,true):play(i)};

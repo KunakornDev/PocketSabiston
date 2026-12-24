@@ -1,4 +1,6 @@
 .DS_Store
 *.pdf
+# summaries we wrote ourselves
+!pdf/**/*.pdf
 # this repository is public: never add pictures of the book
 fig/*/

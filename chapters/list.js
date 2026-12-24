@@ -1,10 +1,40 @@
 // Contents of the whole book: 11 sections, 121 chapters. A chapter without "sections" is listed but not open yet.
 // To open a chapter: give it file and sections, and put its own file at that path.
 // pg: pages in the book, on:1 = online-only chapter, pic: picture on the contents page, a name in img/
+// en:1 = the lesson is in English only, in both languages of the site. pdf: summary to download; one in pdf/en/ is English for both languages
 // sections: [id, title (read aloud as "ต่อไปหัวข้อเรื่อง ..."), page in the book]
 Book.list([
 {no:"I",part:"Surgical Training and Quality Control",pic:"instruments",chapters:[
- {id:"ch1",no:1,title:"Surgical Education: Past, Present, and Future",pg:14,on:1},
+ {id:"ch1",no:1,title:"Surgical Education: Past, Present, and Future",pg:14,on:1,en:1,file:"chapters/001/chapter.js",pdf:"pdf/en/001.pdf",groups:{"brief": "Past", "cbme": "Competency-based education", "feed": "Assessment", "duty": "Training environment", "bias": "Ethics", "path": "Specialties", "covid": "Change and the future", "notes": "Notes and review"},sections:[
+  ["brief", "The chapter in brief", "e1–e2"],
+  ["early", "Surgery before formal training", "e2"],
+  ["school", "Medical schools were standardized first", "e2"],
+  ["halsted", "Halsted brings the residency to America", "e2–e3"],
+  ["rect", "From pyramid to rectangle", "e3"],
+  ["std", "Who came to set the standards", "e3"],
+  ["cbme", "Competency-based education: the idea and its tools", "e3–e5"],
+  ["comp", "Core competencies and CanMEDS", "e3–e4"],
+  ["epa", "EPAs in practice, and the step into residency", "e4"],
+  ["feed", "Measuring performance and giving feedback", "e4"],
+  ["tools", "Assessment tools and their limits", "e4–e5"],
+  ["outc", "Do the ratings predict patient outcomes?", "e5"],
+  ["duty", "Duty hour reform", "e5–e6"],
+  ["well", "Resident well-being and mistreatment", "e6"],
+  ["team", "Teamwork and simulation", "e6"],
+  ["ebm", "Evidence-based medicine", "e6"],
+  ["dei", "Diversity, equity, and inclusion", "e6"],
+  ["bias", "Implicit bias, from application to graduation", "e6–e7"],
+  ["fixb", "How to reduce bias", "e7"],
+  ["duty2", "The duty to patients", "e7"],
+  ["path", "How the specialties separated", "e8"],
+  ["four", "Four specialties, four responses", "e8–e9"],
+  ["rel", "How each field relates to general surgery", "e9"],
+  ["covid", "The impact of COVID-19", "e9"],
+  ["virt", "Virtual recruitment", "e9"],
+  ["tech", "Technology and the future", "e9–e10"],
+  ["life", "Lifelong learning and conclusions", "e10–e11"],
+  ["notes", "Source notes and key references", "e3–e14"],
+  ["recall", "Review of the chapter", ""]]},
  {id:"ch2",no:2,title:"Surgical Simulation and New Ways to Optimize Performance",pg:19,on:1},
  {id:"ch3",no:3,title:"Certification of Surgeon Competence",pg:8,on:1},
  {id:"ch4",no:4,title:"Preoperative Risk Assessment and Alterations in the COVID-19 Era",pg:16,on:1},
