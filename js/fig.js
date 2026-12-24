@@ -1,0 +1,11 @@
+// Figures cropped from the book. They live in fig/, apart from everything else, and fig/list.js names those that are present.
+// Without that folder the site still works: a figure becomes a card with its number and page, or the redrawn version if a chapter has one.
+const Fig=(()=>{const has=f=>typeof FIGS!=='undefined'&&FIGS.includes(f),n=v=>Math.round(v*10)/10;
+// outlines: E = ellipse (centre, radii, turn in degrees), R = boxes [x, y, X, Y] with a margin, S = smooth closed line through points
+const E=(x,y,a,b,r=0)=>{const t=r*Math.PI/180,p=q=>`${n(x+a*Math.cos(q)*Math.cos(t)-b*Math.sin(q)*Math.sin(t))} ${n(y+a*Math.cos(q)*Math.sin(t)+b*Math.sin(q)*Math.cos(t))}`;return`M${p(0)}A${a} ${b} ${r} 1 1 ${p(Math.PI)}A${a} ${b} ${r} 1 1 ${p(0)}Z`};
+const R=(...L)=>L.map(([x,y,X,Y])=>{const m=7,q=12;return`M${x-m+q} ${y-m}H${X+m-q}Q${X+m} ${y-m} ${X+m} ${y-m+q}V${Y+m-q}Q${X+m} ${Y+m} ${X+m-q} ${Y+m}H${x-m+q}Q${x-m} ${Y+m} ${x-m} ${Y+m-q}V${y-m+q}Q${x-m} ${y-m} ${x-m+q} ${y-m}Z`}).join('');
+const S=q=>{const P=q.trim().split(/\s+/).map(v=>v.split(',').map(Number)),N=P.length,a=i=>P[(i+N)%N];return`M${a(0).join(' ')}`+P.map((_,i)=>{const[A,B,C,D]=[a(i-1),a(i),a(i+1),a(i+2)];return`C${n(B[0]+(C[0]-A[0])/6)} ${n(B[1]+(C[1]-A[1])/6)} ${n(C[0]-(D[0]-B[0])/6)} ${n(C[1]-(D[1]-B[1])/6)} ${C.join(' ')}`}).join('')+'Z'};
+// view(o): o = {f:file in fig/, w, h, no, pg}, parts = {key:[caption, x, y of the arrow tip, zoom box, outline]}
+const view=(o,parts)=>()=>has(o.f)?Draw.svg(`0 0 ${o.w} ${o.h}`,`<image href="fig/${o.f}.webp" width="${o.w}" height="${o.h}"/><path class="shade" data-box="M0 0H${o.w}V${o.h}H0Z"/>${Object.entries(parts).map(([k,p])=>`<path class="h" data-k="${k}" d="${p[4]}"/>`).join('')}`,`class="fg${o.flow?' flow':''}" aria-label="Figure ${o.no}, Sabiston"`)
+ :Draw.svg('0 0 600 400',`<rect x="70" y="90" width="460" height="220" rx="18" fill="#dcebe9" stroke="#0e5a60" stroke-width="3"/><text x="300" y="190" text-anchor="middle" style="font-size:38px;font-weight:700">Figure ${o.no}</text><text x="300" y="240" text-anchor="middle" style="font-size:24px">${BI('ดูในเล่ม หน้า','See the book, page')} ${o.pg}</text>`,`aria-label="Figure ${o.no}"`);
+return{has,any:typeof FIGS!=='undefined'&&FIGS.length>0,E,R,S,view}})();

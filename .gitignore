@@ -1,0 +1,4 @@
+.DS_Store
+*.pdf
+# this repository is public: never add pictures of the book
+fig/*/
