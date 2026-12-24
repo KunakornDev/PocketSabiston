@@ -5,7 +5,7 @@
 เว็บเรียนศัลยศาสตร์ทีละบท ไทย/อังกฤษ มีภาพวาด ลูกศรชี้ และเสียงอ่าน ทำแนวเดียวกับ Pocket Sx
 อ้างอิงเนื้อหาจาก Sabiston Textbook of Surgery ฉบับที่ 22 โดยเขียนใหม่ทั้งหมด
 
-สถานะ: เปิดแล้ว 2 จาก 121 บท (บทที่ 1 Surgical Education ภาษาอังกฤษ พร้อม PDF สรุป และบทที่ 94 The Appendix)
+สถานะ: เปิดแล้ว 3 จาก 121 บท (บทที่ 1 Surgical Education ภาษาอังกฤษ พร้อม PDF สรุป, บทที่ 57 Heart Transplantation ไทย/อังกฤษ พร้อม PDF สรุป และบทที่ 94 The Appendix)
 
 ## โครงสร้างไฟล์
 
@@ -22,6 +22,7 @@
 
 1. สร้าง `chapters/NNN/chapter.js` ที่ลงท้ายด้วย `Book.add("chN", {topics, views, labels, names, titles, new2})` ดูบทที่ 94 เป็นตัวอย่าง
 2. ใน `chapters/list.js` เพิ่ม `file` และ `sections` ให้บทนั้น
+3. ภาพที่วาดตาม Figure หรือ Table ในเล่ม บอกแค่เลข เช่น `Figure 57.3` ใน `src` ของหัวข้อ (แสดงใต้เนื้อหา ไม่มีเสียงอ่าน) อย่าใส่เลข Figure, Table หรือเลขหน้าในประโยคที่ให้เสียงอ่าน
 
 ## ภาพจากหนังสือ
 

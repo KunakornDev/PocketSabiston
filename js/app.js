@@ -86,6 +86,7 @@ function home(){
  drawToc();if(!hold)scrollTo(0,0);
 }
 // ---------- one topic ----------
+// src of a topic: lines under the text that say where its pictures come from
 // lecture text: "{view:part|view:part}words spoken while pointing there{view:part}next words"
 const pieces=t=>t.split(/(?=\{)/).map(s=>{const m=s.match(/^\{([^}]*)\}([\s\S]*)$/);return`<span data-c="${m?m[1]:''}">${esc(m?m[2]:s)}</span>`}).join('');
 const lines=t=>String(t||'').split('|').filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
@@ -103,7 +104,7 @@ function topic(o){
  if(ch.read)return reading();
  const D=Book.data[ch.id],T=D.topics[sec[0]]||{},n=secs(ch).indexOf(sec),pv=near(-1),nx=near(1);
  document.title=`${sec[1]} | Pocket Sabiston`;$('#where').textContent=`${nm(ch)}  ${ch.title}`;
- const text=(T.text||[]).map(([k,t])=>`<p class="${k}">${pieces(t)}</p>`).join(''),cr=(T.views||[]).map(v=>D.credits?.[v]).filter(Boolean).map(c=>`<p class="cred">${esc(c)}</p>`).join('');
+ const text=(T.text||[]).map(([k,t])=>`<p class="${k}">${pieces(t)}</p>`).join(''),cr=[...new Set([...(T.views||[]).map(v=>D.credits?.[v]).filter(Boolean),...T.src||[]])].map(c=>`<p class="cred">${esc(c)}</p>`).join('');
  const link=(x,w,cl)=>x?`<a href="#${key(x.c,x.s)}" class="${cl}"><small>${w}</small>${x.c!==ch?`${nm(x.c)} `:''}${esc(x.s[1])}</a>`:'';
  $('#main').innerHTML=`<article class="topic"><p class="crumb"><span>${BI(`หัวข้อ ${n+1} จาก ${secs(ch).length}`,`Topic ${n+1} of ${secs(ch).length}`)}${sec[2]?` · ${BI('หน้า','page')} ${esc(sec[2])}`:''}</span>${pdfBtn(ch,1)}</p><h1>${esc(sec[1])}</h1>
  ${T.views?`<div class="pics"><div class="stage" style="--r:${Draw.ratio(T,D)}"></div><div class="lec">${text}${cr}</div></div>`:text?`<div class="lec" style="margin-top:14px">${text}</div>`:''}

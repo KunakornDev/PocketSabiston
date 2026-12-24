@@ -399,7 +399,7 @@ life:{views:['cme','hab'],text:[
 
 notes:{views:['src','key'],text:[
 ['n','{src:all}These four points were added while summarizing. They are not part of the chapter.'],
-['b','{src:nas}Page e3 dates the Next Accreditation System to 1999. ACGME documents date the six competencies to 1999, and the first phase of that system, with Milestones, to July 2013. The chapter’s own reference 15 was published in 2012.'],
+['b','{src:nas}The chapter dates the Next Accreditation System to 1999. ACGME documents date the six competencies to 1999, and the first phase of that system, with Milestones, to July 2013. The chapter’s own source for it was published in 2012.'],
 ['b','{src:ccc}Page e4 says that the ACGME mandated clinical competency committees in 2019. ACGME material from 2013 already lists them.'],
 ['b','{src:pro}Page e8 says that cardiac trainees demanded protracted training time, but the pathway it describes is shorter. The wording may be an error. {src:ref}References 80 and 107 do not match the statements they support.'],
 ['b','{key:ban}The authors single out five references. Bansal shows that where surgeons train affects later patient outcomes. {key:bar}Barr covers the history of US residencies. {key:bil}Bilimoria is the FIRST trial. {key:bra}Brasel is the first EPA pilot in general surgery. {key:ten}And Ten Cate introduces competency-based education.']]},
