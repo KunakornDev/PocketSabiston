@@ -143,6 +143,8 @@ function build(st,T,D){
 function point(st,cue){
  const[v,k]=(cue||'').split(':'),p=st.querySelector('.ptr');if(!v){p.style.opacity=0;st.querySelectorAll('.view.f').forEach(e=>e.classList.remove('f'));return}
  let w;st.querySelectorAll('.view').forEach(e=>{const m=e.dataset.n===v;e.classList.toggle('show',m);e.classList.remove('f');if(m)w=e});if(!w)return;
+ // looped motion inside a picture (svg data-loop=seconds) runs only while the picture is shown; with reduced motion it stands still at that second
+ st.querySelectorAll('svg[data-loop]').forEach(q=>{const r=!calm&&w.contains(q);if(calm&&!q._still){q._still=1;q.setCurrentTime(+q.dataset.loop)}r?q.unpauseAnimations():q.pauseAnimations()});
  st.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
  const on=[];w.querySelectorAll('[data-k]').forEach(e=>{const m=e.dataset.k.split(' ').includes(k);e.classList.toggle('on',m);if(m)on.push(e)});if(!calm){on.forEach(e=>e.querySelectorAll('.cue').forEach(a=>{try{a.beginElementAt(+(a.dataset.d||0))}catch(_){}}));const sv=on[0]&&on[0].closest('svg');sv&&sv.querySelectorAll('.cue.auto').forEach(a=>{if(!a._on){a._on=1;try{a.beginElementAt(+(a.dataset.d||0))}catch(_){}}})}
  const L=st._l[cue]||[],s=w.querySelector('svg'),ctm=s&&zoom(s,L[3]||st._z[v]||s._f),box=p.parentElement.getBoundingClientRect();
