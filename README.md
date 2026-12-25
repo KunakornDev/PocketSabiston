@@ -5,7 +5,7 @@
 เว็บเรียนศัลยศาสตร์ทีละบท ไทย/อังกฤษ มีภาพวาด ลูกศรชี้ และเสียงอ่าน ทำแนวเดียวกับ Pocket Sx
 อ้างอิงเนื้อหาจาก Sabiston Textbook of Surgery ฉบับที่ 22 โดยเขียนใหม่ทั้งหมด
 
-สถานะ: เปิดแล้ว 25 จาก 121 บท (บทที่ 1-18 รวมเป็นบทเดียวแบบสรุปสั้น มีแต่ข้อความ ไทย/อังกฤษ พร้อม PDF, บทที่ 19 Principles of Preoperative and Operative Surgery ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 20 Anesthesiology Principles, Pain Management, and Sedation ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 21 Prehabilitation and Rehabilitation ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 22 Enhanced Recovery After Surgery (ERAS) ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 23 Wound Healing ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 57 Heart Transplantation ไทย/อังกฤษ พร้อม PDF สรุป และบทที่ 94 The Appendix)
+สถานะ: เปิดแล้ว 26 จาก 121 บท (บทที่ 1-18 รวมเป็นบทเดียวแบบสรุปสั้น มีแต่ข้อความ ไทย/อังกฤษ พร้อม PDF, บทที่ 19 Principles of Preoperative and Operative Surgery ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 20 Anesthesiology Principles, Pain Management, and Sedation ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 21 Prehabilitation and Rehabilitation ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 22 Enhanced Recovery After Surgery (ERAS) ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 23 Wound Healing ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 25 Surgical Site Infections ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 57 Heart Transplantation ไทย/อังกฤษ พร้อม PDF สรุป และบทที่ 94 The Appendix)
 
 ## โครงสร้างไฟล์
 
