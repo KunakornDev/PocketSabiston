@@ -97,7 +97,7 @@ a.chap{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-item
 @media(max-width:600px){.cw>.pdf{flex-direction:column;gap:1px;width:50px;min-height:50px;padding:4px 0;font-size:12.5px;right:32px;top:27px;white-space:normal;text-align:center}.cw>a.chap+.pdf{right:4px;top:17px}.cw:has(>.pdf)>a.chap{padding-right:64px}.cw:has(>.pdf)>.chap>summary{grid-template-columns:76px minmax(0,1fr) 50px 20px;column-gap:10px}.chap b{font-size:18.5px;overflow-wrap:anywhere}}
 
 /* motion inside pictures: runs only in the picture on show, and only while its part is pointed at unless it is part of the picture itself */
-@keyframes a-fl{to{stroke-dashoffset:-16px}}@keyframes a-gr{from{transform:scale(.12);opacity:0}}@keyframes a-pu{50%{transform:scale(var(--s,1.14))}}@keyframes a-bl{50%{opacity:.28}}
+@keyframes a-fl{to{stroke-dashoffset:calc(var(--d,16)*-1px)}}@keyframes a-gr{from{transform:scale(.12);opacity:0}}@keyframes a-pu{50%{transform:scale(var(--s,1.14))}}@keyframes a-bl{50%{opacity:.28}}
 @keyframes a-dr{from{stroke-dashoffset:1}}@keyframes a-ri{from{transform:scaleY(0)}}@keyframes a-fr{from{transform:translate(var(--dx,0),var(--dy,0))}}@keyframes a-sw{to{transform:translate(var(--dx,0),var(--dy,0))}}
 @keyframes a-be{0%,42%,100%{transform:none}12%{transform:scale(.93)}26%{transform:scale(1.02)}}@keyframes a-nu{50%{transform:translate(calc(var(--ax)*8px),calc(var(--ay)*8px))}}@keyframes a-fa{from{opacity:0}}
 .view.show .a-flow{animation:a-fl var(--t,1.3s) linear infinite}.view.show .a-flow.rev{animation-direction:reverse}
