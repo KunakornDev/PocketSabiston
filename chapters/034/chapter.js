@@ -585,7 +585,7 @@ V('bm','BMI','The same BMI, two different bodies',820,()=>K('bmi','BMI = weight 
 V('od','Obesity','Obese, and short of nutrients',760,()=>M(500,660,man({w:1.75,s:1.45,m:'flat',c:'#5b8fb0',d:'#35607d'}))
  +K('vit','Vitamin D, folate, B12 and iron run low',250,360,[['D','#e0a92a'],['folate','#4c8a3a'],['B12','#b8483f'],['iron','#a4532a']].map(([q,c],i)=>tag(140,120+i*76,q,c,{w:150})+dn(240,120+i*76,BU)).join('')+t(150,430,'often deficient',{s:28}))
  +K('mus','Sarcopenia and osteopenia are common',900,300,M(860,130,muscle(.4,.86))+t(860,190,'sarcopenia',{c:RD})+M(860,250,B(-90,-20,180,40,'#efe2c4','#9c8757',18,4)+[-58,-20,20,58].map((x,i)=>C(x,i%2?-3:4,9,BG,'#c9b687',2)).join(''))+t(860,314,'osteopenia',{c:GO}))
- +K('dt','Past strict diets cost lean mass',900,470,M(860,400,plate('',.62))+t(860,464,'past strict diets',{s:28}))
+ +K('dt','Past strict diets cost lean mass',900,470,M(860,400,plate('',.62))+t(860,484,'past strict diets',{s:28}))
  +K('fix','Before elective surgery',880,740,pan(60,560,250,170,'#eaf5ec','#b4d6bb')+t(185,604,'vitamins,|minerals early',{s:28})+t(185,696,'better eating',{s:28})+pan(690,560,250,170,'#eaf5ec','#b4d6bb')+t(815,620,'more physical|activity',{s:28})+t(815,706,'then operate',{s:28,c:GN,w:700})));
 T('bmi','bm od',1,[
 ['b','{bm:bmi}BMI คือน้ำหนักเป็นกิโลกรัมหารด้วยส่วนสูงเป็นเมตรยกกำลังสอง ใช้มากที่สุด {bm:sam}แต่แยกไม่ออกว่าเป็นไขมัน กล้ามเนื้อ หรือกระดูก','{bm:bmi}BMI, weight in kilograms divided by height in meters squared, is the most used measure. {bm:sam}But it cannot tell fat from muscle or bone.'],
