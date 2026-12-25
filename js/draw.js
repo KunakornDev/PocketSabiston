@@ -146,7 +146,9 @@ function point(st,cue){
  // looped motion inside a picture (svg data-loop=seconds) runs only while the picture is shown; with reduced motion it stands still at that second
  st.querySelectorAll('svg[data-loop]').forEach(q=>{const r=!calm&&w.contains(q);if(calm&&!q._still){q._still=1;q.setCurrentTime(+q.dataset.loop)}r?q.unpauseAnimations():q.pauseAnimations()});
  st.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
- const on=[];w.querySelectorAll('[data-k]').forEach(e=>{const m=e.dataset.k.split(' ').includes(k);e.classList.toggle('on',m);if(m)on.push(e)});if(!calm){on.forEach(e=>e.querySelectorAll('.cue').forEach(a=>{try{a.beginElementAt(+(a.dataset.d||0))}catch(_){}}));const sv=on[0]&&on[0].closest('svg');sv&&sv.querySelectorAll('.cue.auto').forEach(a=>{if(!a._on){a._on=1;try{a.beginElementAt(+(a.dataset.d||0))}catch(_){}}})}
+ const on=[];w.querySelectorAll('[data-k]').forEach(e=>{const m=e.dataset.k.split(' ').includes(k);e.classList.toggle('on',m);if(m)on.push(e)});
+ // data-at: a piece of a scene that is there only in some steps (names of parts; all = as the picture opens), so a scene can change step by step and stay changed
+ w.querySelectorAll('[data-at]').forEach(e=>e.classList.toggle('at',e.dataset.at.split(' ').includes(k||'all')));if(!calm){on.forEach(e=>e.querySelectorAll('.cue').forEach(a=>{try{a.beginElementAt(+(a.dataset.d||0))}catch(_){}}));const sv=on[0]&&on[0].closest('svg');sv&&sv.querySelectorAll('.cue.auto').forEach(a=>{if(!a._on){a._on=1;try{a.beginElementAt(+(a.dataset.d||0))}catch(_){}}})}
  const L=st._l[cue]||[],s=w.querySelector('svg'),ctm=s&&zoom(s,L[3]||st._z[v]||s._f),box=p.parentElement.getBoundingClientRect();
  st.querySelector('.cap b').textContent=L[0]||st._t[v]||'';if(!on.length){p.style.opacity=0;return}
  w.classList.add('f');w.classList.toggle('soft',!on.some(e=>e.getAttribute('d')));const sh=w.querySelector('.shade');if(sh)sh.setAttribute('d',sh.dataset.box+on.map(e=>e.getAttribute('d')).join(''));

@@ -7,7 +7,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,KEY='pocketsabi
 const ICON={play:'<path d="M8 5l11 7-11 7z"/>',pause:'<path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/>'},tick='<span class="dot"><svg viewBox="0 0 24 24"><path d="M5 13l4 4 10-10"/></svg></span>';
 let mem={done:{},last:'',at:0,rate:1};try{mem={...mem,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
-let route='',ch=null,sec=null,P=[],cur=-1,run=0,state='idle',own=false,sound=true,rate=mem.rate||1,mpc=Voice.MS()/rate,heard=0,sub=0,tm=[],query='',hold=false;
+let route='',ch=null,sec=null,P=[],cur=-1,run=0,state='idle',own=false,sound=true,rate=mem.rate||1,mpc=Voice.MS()/rate,heard=0,sub=0,tm=[],query='',hold=false,keep=null,wait=0;
 // ---------- routes: #home, #ch1, #ch1-wall ----------
 const secs=c=>c.sections,key=(c,s)=>`${c.id}-${s[0]}`,isDone=k=>!!mem.done[k];
 const find=r=>{const[a,b]=r.split('-'),c=Book.chapters.find(c=>c.id===a);if(!c)return null;return{c,s:secs(c).find(s=>s[0]===b)||secs(c)[0]}};
@@ -15,7 +15,7 @@ const near=d=>{const L=Book.chapters.filter(c=>!c.read===!ch.read).flatMap(c=>se
 async function go(r,o={}){
  r=r||'home';const f=find(r);route=f?key(f.c,f.s):'home';if(location.hash.slice(1)!==route)location.hash=route;
  halt();toc(false);if(!f){ch=sec=null;home();return}
- ch=f.c;sec=f.s;if(!Book.data[ch.id]){$('#main').innerHTML=`<p class="msg">${BI('กำลังเปิดบทเรียน','Opening the lesson')}</p>`;try{await load(ch)}catch(e){if(route===key(f.c,f.s))$('#main').innerHTML=`<p class="msg">${BI('เปิดบทนี้ไม่ได้ ลองโหลดหน้าใหม่อีกครั้ง','This chapter could not open. Please reload the page')}</p>`;return}if(route!==key(f.c,f.s))return}
+ ch=f.c;sec=f.s;if(!Book.data[ch.id]){if(!hold)$('#main').innerHTML=`<p class="msg">${BI('กำลังเปิดบทเรียน','Opening the lesson')}</p>`;try{await load(ch)}catch(e){if(route===key(f.c,f.s))$('#main').innerHTML=`<p class="msg">${BI('เปิดบทนี้ไม่ได้ ลองโหลดหน้าใหม่อีกครั้ง','This chapter could not open. Please reload the page')}</p>`;return}if(route!==key(f.c,f.s))return}
  topic(o);
 }
 // a chapter with read:1 is a plain reading page (appendix): no voice, no pictures, and it is never the "continue" lesson
@@ -55,9 +55,15 @@ const row=(c,q)=>{const meta=`${c.pg} ${BI('หน้า','pages')}${c.on?' · o
 const chapList=q=>(only?`<p class="picked"><span>${BI(`${only.length} บทของอวัยวะที่เลือก`,`${only.length} ${only.length>1?'chapters':'chapter'} for this organ`)}</span><button id="allch">${BI('ดูสารบัญทั้งเล่ม','Show the full contents')}</button></p>`:'')+(Book.parts.map(p=>{const C=only?p.chapters.filter(c=>only.includes(c.no)):p.chapters,b=C.map(c=>row(c,only?'':q)).join('');
  return b&&`<section class="part"><header><img src="img/${p.pic}.webp" alt="" width="52" height="52" loading="lazy"><h3 lang="en">${p.no}. ${esc(p.part)}</h3></header><div class="rows2">${b}</div></section>`}).join('')||`<p class="msg">${BI('ไม่เจอบทหรือหัวข้อนี้ ลองคำอื่น','Nothing found. Try another word')}</p>`);
 const redraw=()=>{$('#chaps').innerHTML=chapList(query);const b=$('#allch');if(b)b.onclick=()=>{only=null;redraw()}};
-// the box that chooses the language: the contents and any open chapter are read again in the new one
+// the language is chosen by the switch at the top of every page or by the box on the first screen: the contents and any open chapter are read again in the new one
 const langBox=()=>`<label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3z"/></svg><span>${BI('ภาษา','Language')}</span><select id="lang"><option value="th" lang="th" ${Lang.en?'':'selected'}>ภาษาไทย</option><option value="en" lang="en" ${Lang.en?'selected':''}>English</option></select><svg class="dn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></label>`;
-function setLang(v){halt();Lang.set(v);Voice.relang();mpc=Voice.MS()/rate;query='';Book.data={};const s=document.createElement('script');s.src='chapters/list.js';document.body.append(s)}
+// the reader stays at the same sentence, with the same boxes open, when the language changes
+const marks=()=>$$('#main h1,#main h2,#main summary,#main .wait,#main .lec span,#main .drug,#main .refs li'),seen=e=>e.getClientRects().length;
+const place=()=>{const s=$('.stage'),low=s&&innerWidth<860?s.getBoundingClientRect().bottom:64,M=marks(),i=M.findIndex(e=>seen(e)&&e.getBoundingClientRect().top>=low-6);return{route,cur,y:scrollY,i,n:M.length,top:i<0?0:M[i].getBoundingClientRect().top,open:$$('#main details').map(d=>d.open),box:document.activeElement?.id==='lang'}};
+const back=k=>{if(k.route!==route)return;const D=$$('#main details');if(D.length===k.open.length)D.forEach((d,i)=>d.open=k.open[i]);if(k.cur>0&&P[k.cur]){cur=k.cur;P[cur].classList.add('on');show(cur,0)}
+ const M=marks(),e=M.length===k.n&&M[k.i];scrollTo(0,k.y<10?0:e&&seen(e)?scrollY+e.getBoundingClientRect().top-k.top:k.y);if(k.box)$('#lang')?.focus({preventScroll:true})};
+$('#lg').onclick=()=>setLang(Lang.en?'th':'en');
+function setLang(v){keep??=place();wait++;halt();Lang.set(v);Voice.relang();mpc=Voice.MS()/rate;query='';Book.data={};const s=document.createElement('script');s.src='chapters/list.js';document.body.append(s)}
 // the operative field on the first screen: every organ is its own picture and opens its chapters. No names are drawn; screen readers get them from aria-label.
 const HOLE='M330 2C300 88 262 130 176 156C96 182 62 248 56 358C48 620 50 1010 54 1364C56 1476 118 1532 236 1534C400 1538 600 1538 764 1534C882 1532 944 1476 946 1364C950 1010 952 620 944 358C938 248 904 182 824 156C738 130 700 88 670 2C560 -4 440 -4 330 2Z';
 const WALL={id:'wall',name:'Abdominal wall',ch:[37,79,80,81]},SKIN={id:'skin',name:'Skin and soft tissue',ch:[35,43,45,63,64]};
@@ -76,7 +82,7 @@ const field=()=>{const top=['breast','groin'],off=['brain','limb','hand'],A=COVE
  ${[[-40,-30,45],[1040,-30,135],[1040,1550,225],[-40,1550,315]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r-45}) scale(2)"><path d="M-8 -8C10 -2 22 4 34 26M-8 -8C-2 10 4 22 26 34" fill="none" stroke="#5c6c72" stroke-width="9" stroke-linecap="round"/><path d="M-8 -8C10 -2 22 4 34 26M-8 -8C-2 10 4 22 26 34" fill="none" stroke="#e8eef0" stroke-width="5" stroke-linecap="round"/><circle cx="6" cy="6" r="6" fill="#c3ced2" stroke="#5c6c72" stroke-width="2.500"/></g>`).join('')}</svg>`};
 const pick=v=>{only=v.split(' ').map(Number);query='';$('#find').value='';redraw();$('.list').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})};
 function home(){
- only=null;
+ if(!hold)only=null;
  const f=mem.last&&find(mem.last),c0=Book.chapters[0],held=L=>L.reduce((n,c)=>n+(c.n||1),0),A=held(all()),O=held(Book.chapters);document.title='Pocket Sabiston';$('#where').textContent='';$('#bar').hidden=true;
  $('#main').innerHTML=`<section class="hero"><div class="ht"><h1>Pocket Sabiston</h1><p class="sub">${BI(`ศัลยศาสตร์ ${A} บท กดอวัยวะในภาพเพื่อเปิดบทนั้น หรือไล่ตามสารบัญ`,`${A} chapters of surgery. Press an organ to open its chapters, or follow the contents`)}</p><a class="go" data-play href="#${f?mem.last:key(c0,secs(c0)[0])}"><svg viewBox="0 0 24 24">${ICON.play}</svg><span>${f?`${BI('เรียนต่อ','Continue')}: ${esc(f.s[1])}`:`${BI('เริ่มบทที่','Start chapter')} ${c0.no} ${esc(c0.title)}`}</span></a>${langBox()}<p class="prog"><b>${O}</b> ${BI(`จาก ${A} บทเปิดเรียนแล้ว`,`of ${A} chapters open`)}<span class="pct"><i style="width:${Math.max(1.500,O/A*100)}%"></i></span></p></div>${field()}</section>
  <section class="list"><h2>${BI('สารบัญทั้งเล่ม','Full contents')}</h2><input type="search" id="find" placeholder="${BI('ค้นหาชื่อบท เลขบท หรือหัวข้อ','Search by chapter name, number or topic')}" aria-label="${BI('ค้นหาชื่อบท เลขบท หรือหัวข้อ','Search by chapter name, number or topic')}"><div id="chaps"></div></section>
@@ -153,5 +159,5 @@ Voice.on.line=id=>{const i=+id;if(i>=P.length)return;if(cur>=0&&cur!==i&&heard>8
 Voice.on.position=(id,ms,part)=>{if(+id!==cur||!P[cur])return;heard=ms;const c=cues(cur);if(c.length>1){const k=Math.min(c.length-1,Math.floor((part??ms/(say(cur).length*mpc))*c.length));if(k>sub)show(cur,k)}};
 Voice.on.sound=v=>{sound=v;tell()};
 Voice.ready.then(async()=>{const s=$('#slot');s.hidden=false;own=await Voice.button(s);s.hidden=!own;if(own)sound=false;if(sec&&state==='idle')tell()});
-return{async start(){const y=scrollY,again=!!route;hold=again;await go(location.hash.slice(1)||'home');hold=false;if(again&&route==='home'){scrollTo(0,y);$('#lang')?.focus({preventScroll:true})}}}
+return{async start(){hold=!!route;await go(location.hash.slice(1)||'home');hold=false;wait=Math.max(0,wait-1);if(keep){back(keep);if(!wait)keep=null}}}
 })();

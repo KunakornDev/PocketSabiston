@@ -5,13 +5,13 @@
 เว็บเรียนศัลยศาสตร์ทีละบท ไทย/อังกฤษ มีภาพวาด ลูกศรชี้ และเสียงอ่าน ทำแนวเดียวกับ Pocket Sx
 อ้างอิงเนื้อหาจาก Sabiston Textbook of Surgery ฉบับที่ 22 โดยเขียนใหม่ทั้งหมด
 
-สถานะ: เปิดแล้ว 25 จาก 121 บท (บทที่ 1-18 รวมเป็นบทเดียวแบบสรุปสั้น มีแต่ข้อความ ไทย/อังกฤษ พร้อม PDF, บทที่ 19 Principles of Preoperative and Operative Surgery ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 20 Anesthesiology Principles, Pain Management, and Sedation ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 21 Prehabilitation and Rehabilitation ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 22 Enhanced Recovery After Surgery (ERAS) ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 23 Wound Healing ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 57 Heart Transplantation ไทย/อังกฤษ พร้อม PDF สรุป และบทที่ 94 The Appendix)
+สถานะ: เปิดแล้ว 31 จาก 121 บท (บทที่ 1-18 รวมเป็นบทเดียวแบบสรุปสั้น มีแต่ข้อความ ไทย/อังกฤษ พร้อม PDF, บทที่ 19 Principles of Preoperative and Operative Surgery ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 20 Anesthesiology Principles, Pain Management, and Sedation ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 21 Prehabilitation and Rehabilitation ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 22 Enhanced Recovery After Surgery (ERAS) ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 23 Wound Healing ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 24 The Evolving Role of the Microbiome in Surgical Practice ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 25 Surgical Site Infections ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 26 Surgical Complications: Overview and Grading ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 27 Surgery in the Geriatric Patient ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 28 Surgery in the Pregnant Patient ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 30 Surgical Palliative Care ไทย/อังกฤษ พร้อม PDF สรุป, บทที่ 57 Heart Transplantation ไทย/อังกฤษ พร้อม PDF สรุป และบทที่ 94 The Appendix)
 
 ## โครงสร้างไฟล์
 
 - `index.html` หน้าหลัก
 - `css/app.css` หน้าตาเว็บ
-- `js/` การทำงานของเว็บ (`app.js` เมนูและตัวเล่น, `cover.js` อวัยวะบนหน้าปกและบทที่ผูกไว้, `draw.js` ภาพ, `voice.js` เสียง, `lang.js` ภาษา)
+- `js/` การทำงานของเว็บ (`app.js` เมนูและตัวเล่น, `cover.js` อวัยวะบนหน้าปกและบทที่ผูกไว้, `draw.js` ภาพ, `voice.js` เสียง, `lang.js` ภาษา เปิดเว็บเป็นอังกฤษทุกครั้ง เลือกไทยได้ที่ปุ่ม EN/ไทย มุมขวาบนทุกหน้า หรือช่องภาษาในหน้าแรก)
 - `chapters/list.js` สารบัญ 121 บท
 - `chapters/NNN/chapter.js` เนื้อหาแต่ละบท (`chapters/001-018/` คือบทที่ 1-18 รวมกัน ใส่ `n:18` ใน `chapters/list.js` เพื่อให้นับจำนวนบทถูก)
 - `pdf/en/NNN.pdf` PDF สรุปรายบทที่เขียนเอง ใส่ `pdf:"pdf/en/NNN.pdf"` ใน `chapters/list.js` แล้วปุ่มดาวน์โหลดจะขึ้นเอง
