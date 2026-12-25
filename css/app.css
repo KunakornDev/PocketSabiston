@@ -130,3 +130,7 @@ a.chap{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-item
 .view .s-to{transition:transform var(--t,1.2s) cubic-bezier(.4,0,.2,1)}.view .on .s-to,.view .on.s-to{transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg)) scale(var(--sc,1),calc(var(--sc,1)*var(--syy,1)))}
 @keyframes s-ne{from{transform:rotate(var(--r0,-90deg))}}.view .on .s-ne{animation:s-ne 1.6s cubic-bezier(.3,.7,.3,1) both}.view .s-fd{transition:opacity 1s .2s}.view .on .s-fd{opacity:.35}
 .view .s-fx{transition:opacity .9s}.view .on .s-fx,.view.f .sc .on .s-fx{opacity:.12}
+/* data-at: pieces of a scene that are there only in some steps; they never dim. Added with chapter 24 */
+.view [data-at]{opacity:0;transition:opacity .8s}.view [data-at].at{opacity:1}.view .at .s-to,.view .at.s-to{transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg)) scale(var(--sc,1),calc(var(--sc,1)*var(--syy,1)))}
+/* the stage keeps its width-to-height ratio in --r; inside a picture --r is an angle, so it starts again at 0 (without this, s-to pieces that set no --r never moved) */
+.view{--r:0deg}
