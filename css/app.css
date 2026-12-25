@@ -10,6 +10,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 /* top bar and contents */
 #top{position:sticky;top:0;z-index:6;height:var(--top);display:flex;align-items:center;gap:6px;padding-inline:6px 16px;background:var(--band);color:#fff}
 #brand{font:700 19px/1 Trirong,serif;color:#fff;text-decoration:none;padding:12px 4px}#where{flex:1;text-align:right;font-size:14px;color:#cfe6e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the language switch at the top right of every page: the language in use is the white half */
+#lg{flex:none;padding:0;margin:0 -4px 0 8px;color:#fff}#lg span{display:flex;height:30px;padding:2px;border:1.5px solid #ffffff80;border-radius:10px}#lg b{display:grid;place-items:center;min-width:34px;padding:0 6px;border-radius:7px;font:600 13.5px/1 Sarabun,"Noto Sans Thai",sans-serif;color:#d9ecea}:root[lang=en] #lg [lang=en],:root[lang=th] #lg [lang=th]{background:#fff;color:#0e5a60}#lg:focus-visible{outline:0}#lg:focus-visible span{outline:3px solid var(--gold);outline-offset:2px}@media(hover:hover){#lg:hover span{background:#ffffff1f;border-color:#fff}}@media(max-width:600px){#top{padding-right:12px}#lg{margin-left:0}}@media(max-width:359px){#where{visibility:hidden}}
 #toc{background:var(--bg);overflow-y:auto;padding:12px 12px 120px}
 #toc summary,.chap>summary{cursor:pointer;font-weight:700;padding:10px 8px;line-height:1.35}
 .secs{list-style:none;padding:0}.secs a{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:center;min-height:44px;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--ink);line-height:1.35;font-size:16px}
