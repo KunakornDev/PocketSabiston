@@ -138,7 +138,7 @@ v('lap',BI('ทีละขั้น','Step by step'),'Laparoscopic appendectomy
  ['s2','2. Divide the mesoappendix','stapler, LigaSure or harmonic',mes+hln('M486 420L700 500',OR,9,'stroke-dasharray="17 11"')+tool(880,240,610,452)],
  ['s3','3. Secure the base','two loops, a third distal, cut between',loop(486,526)+loop(516,530)+loop(600,544,'#6b3fa0')+hln('M560 470L548 606',OR,9,'stroke-dasharray="14 9"')],
  ['s4','4. Out in a bag','then check the pelvis','<path d="M544 200H880V640H536Z" fill="#f3f8f7"/><path d="M544 486C560 500 560 566 540 584" fill="#8e1c22" stroke="#5b1a1f" stroke-width="5"/>'+loop(486,526)+loop(516,530)+`<path d="M640 330C620 470 640 590 740 594C840 590 862 470 846 330Z" fill="#cfe8f4" fill-opacity=".9" stroke="#2e7fa8" stroke-width="6"/>${ln2('M690 400C700 470 740 520 790 540','#8e3b35',56)}${ln2('M690 400C700 470 740 520 790 540','#e2725f',46)}<ellipse cx="743" cy="330" rx="104" ry="20" fill="none" stroke="#2e7fa8" stroke-width="9"/>`]];
- return svg('0 0 1000 900',P.map(([k,t,s,o],i)=>{const x=i%2*500+16,y=(i>>1)*450+4;return shw(k,[x+w*.6,y+H*.56],`<rect x="${x}" y="${y}" width="${w}" height="${H.toFixed(0)}" rx="12" fill="#e6f0ef"/>`+pic(AN.appF,x,y,w,{box:B,over:o.replace(/#f3f8f7/g,'#e6f0ef')})+tx(x+w/2,y+H+34,t+'|'+s,'middle'))}).join(''),'aria-label="Steps of laparoscopic appendectomy"')},{s1:'Lift the appendix',s2:'Divide the mesoappendix',s3:'Secure the base, then divide',s4:'Remove it in a bag'});
+ return svg('0 0 1000 916',P.map(([k,t,s,o],i)=>{const x=i%2*500+16,y=(i>>1)*450+4;return shw(k,[x+w*.6,y+H*.56],`<rect x="${x}" y="${y}" width="${w}" height="${H.toFixed(0)}" rx="12" fill="#e6f0ef"/>`+pic(AN.appF,x,y,w,{box:B,over:o.replace(/#f3f8f7/g,'#e6f0ef')})+tx(x+w/2,y+H+34,t+'|'+s,'middle'))}).join(''),'aria-label="Steps of laparoscopic appendectomy"')},{s1:'Lift the appendix',s2:'Divide the mesoappendix',s3:'Secure the base, then divide',s4:'Remove it in a bag'});
 g('ovl',BI('Open หรือ lap','Open or lap'),BI('Laparoscopic เทียบกับ open','Laparoscopic compared with open'),{w:[180,420],fs:17,rows:[
  ['gen',[BI('ภาพรวม','Overall'),BI('morbidity รวมต่ำกว่า open','lower overall morbidity than open')],'Overall morbidity'],
  ['wou',[BI('แผล','Wound'),BI('แผลแทรกซ้อนน้อยกว่า ปวดน้อยกว่า','fewer wound problems, less pain')],'Wound'],
@@ -195,70 +195,170 @@ v('pmpV',BI('ภาพ','Picture'),'Pseudomyxoma peritonei',()=>{fs(33);const bl
  +lb(170,960,'Appendix',330,886)})},{src:'A mucinous tumor perforates the appendix',muc:'Mucinous ascites and tumor cells',crs:'Cytoreduction with heated chemotherapy'});
 bars('pmpB',BI('อัตรารอด','Survival'),BI('5-year survival หลัง CRS/HIPEC','Five-year survival after CRS/HIPEC'),{max:100,x:400,rows:[['fav','Low grade|favorable, complete',[80,90],'80–90%','#4b8f94','Low grade, favorable, complete cytoreduction'],['low','Low grade',62.5,'62.5%',TE],['hig','High grade',37.7,'37.7%',OR]]});
 
-// ---------- figures of the book, cropped from the chapter; each outline was traced on the figure itself ----------
-const {E,R,S}=Fig,credits={};
-// fig(id, {f, w, h, no, pg, src}, button, title, {part:[caption, x, y of the arrow tip, zoom box, outline]})
-const fig=(id,o,n,t,L)=>{if(o.alt&&!Fig.has(o.f))return;v(id,n,t,Fig.view(o,L),{});for(const k in L)GL[`${id}:${k}`]=Fig.has(o.f)?L[k].slice(0,4):[L[k][0]];credits[id]=`Fig ${o.no}: Sabiston Textbook of Surgery, 22nd ed., p. ${o.pg}${o.src?`. ${BI('เดิมจาก','Originally from')} ${o.src}`:''}`};
-fig('f1',{f:'094/f1',w:1042,h:823,no:'94.1',pg:1417},'Fig 94.1',BI('Ultrasound: appendix ปกติเทียบกับอักเสบ','Ultrasound: normal and inflamed appendix'),{
- nt:['Normal appendix, cut across',300,186,'0 0 511 331',E(240,141,78,63)],
- nl:['Normal appendix, lengthwise: thin wall',930,228,'527 0 515 331','M586 130C592 84 640 64 700 74L880 102C940 114 990 136 1030 166L1012 262C950 238 900 224 830 214L660 200C610 190 584 166 586 130Z'],
- in:['Appendicitis: distended, thick wall',846,664,'527 347 515 476',E(762,582,120,114)],
- dop:['Ring of fire: more blood flow in the wall',320,650,'0 347 511 476',E(234,562,122,132)]});
-fig('f2',{f:'094/f2',w:1500,h:666,no:'94.2',pg:1418},'Fig 94.2',BI('CT: appendicitis แบบชัดเจน','CT: classic acute appendicitis'),{
- a:['Target sign: thick wall, fluid inside',322,222,'120 60 520 360',E(302,202,27,30)],
- b:['The same appendix on the coronal view',1222,548,'1010 330 440 310',S('1124,466 1140,455 1168,462 1196,482 1217,512 1230,546 1222,560 1208,552 1190,526 1162,503 1136,486')],
- fat:['Fat stranding, fluid around the tip',1240,556,'1010 330 440 310',E(1184,512,74,62,20)]});
-fig('f3',{f:'094/f3',w:1500,h:556,no:'94.3',pg:1419},'Fig 94.3',BI('CT: abscess และ phlegmon','CT: abscess and phlegmon'),{
- a:['Periappendiceal abscess',248,196,'40 20 460 330',E(209,166,51,43,-20)],
- b:['The same abscess on the coronal view',858,378,'672 190 380 300',E(833,352,35,37)],
- c:['Phlegmon: no cavity to drain',1286,440,'1140 270 330 250',S('1234,382 1258,366 1288,370 1302,392 1297,420 1286,444 1270,438 1257,414 1241,400')],
- bl:['The mass presses on the bladder',1376,452,'1140 270 330 250','M1306 370C1330 356 1380 360 1392 396C1398 430 1384 462 1340 472C1306 476 1282 464 1282 446C1292 430 1306 408 1306 370Z']});
-fig('absF',{f:'094/f4',w:1045,h:1295,no:'94.4',pg:1420,flow:1,alt:1},'Fig 94.4',BI('Appendicitis ที่มี abscess หรือ phlegmon','Appendicitis with abscess or phlegmon'),{
- ct:['CT confirms appendicitis',770,196,null,R([529,24,787,206])],
- dr:['Abscess: is image-guided drainage feasible?',536,630,null,R([295,312,554,400],[295,459,554,641])],
- phl:['Phlegmon',1000,392,null,R([762,312,1021,400])],
- pab:['Antibiotics alone',1000,540,null,R([762,459,1021,547])],
- yes:['Yes: CT drainage and antibiotics',288,970,null,R([94,748,235,836],[36,895,294,1029])],
- no:['Drainage is not feasible',738,828,null,R([614,748,755,836])],
- non:['Not toxic: antibiotics, image again in 3–5 days',650,1180,null,R([396,942,607,1029],[348,1089,655,1271])],
- tox:['Toxic: laparoscopic drainage, antibiotics',1016,1180,null,R([785,942,950,1029],[715,1089,1021,1271])]});
-fig('f5',{f:'094/f5',w:1500,h:2454,no:'94.5',pg:1423,src:'Ortega JM, Ricardo AE. In: Moody FG, ed. Atlas of Ambulatory Surgery. WB Saunders; 1999'},'Fig 94.5',BI('Open appendectomy ทีละขั้น','Open appendectomy step by step'),{
- inc:['Oblique, transverse or midline incision',226,318,'-40 10 480 440',E(112,260,48,40)+E(195,277,26,52)],
- cec:['Cecum',850,770,'440 20 1060 1230',E(772,640,168,206)],
- aca:['Anterior cecal artery',896,600,'560 330 640 480',E(858,545,46,104,8)],
- sup:['Superior ileocecal recess',1062,352,'760 80 640 520',E(1000,330,84,46,-32)],
- inf:['Inferior ileocecal recess',1052,650,'760 380 640 480',E(1006,610,50,82,28)],
- fold:['Ileocecal fold',966,650,'760 380 640 480',E(944,606,28,66,18)],
- mes:['Divide the mesoappendix between clamps',1082,838,'760 600 740 660',E(1018,800,92,66)],
- lig:['Tie the base, then divide above it',632,1752,'60 1270 740 880',E(570,1715,74,52)],
- pur:['Purse-string or Z stitch around the stump',1268,1650,'750 1270 660 650',E(1172,1558,116,116)],
- inv:['The stump is turned in',1190,2134,'700 1830 760 624',E(1126,2092,84,60)]});
-fig('f6',{f:'094/f6',w:1500,h:871,no:'94.6',pg:1424},'Fig 94.6',BI('ภาพจริง: laparoscopic appendectomy','Laparoscopic appendectomy, real views'),{
- a:['A. Appendix lifted up',548,252,'0 0 742 429',S('206,66 234,32 290,16 340,20 392,6 440,12 482,72 512,146 534,212 566,284 520,298 470,288 450,220 428,152 402,102 376,66 340,104 284,110 234,102')],
- mes:['Mesoappendix',452,290,'0 0 742 429',S('386,98 406,112 430,158 450,230 462,296 410,312 352,308 358,240 372,160')],
- b:['B. Harmonic scalpel divides the mesoappendix',1106,262,'757 0 743 429',E(1062,208,62,68)],
- c:['C. Endoloops on the base',376,694,'0 443 742 428',E(324,672,66,34)],
- d:['D. Tied stump after removal',1150,752,'757 443 743 428',E(1118,706,46,64)]});
-fig('prgF',{f:'094/f7',w:1335,h:1516,no:'94.7',pg:1424,flow:1,alt:1},'Fig 94.7',BI('คนท้องที่สงสัย appendicitis','Suspected appendicitis in pregnancy'),{
- per:['Is there diffuse peritonitis?',928,192,null,R([551,102,945,199])],
- or:['Yes: resuscitate, antibiotics, OR',788,512,null,R([52,284,145,381],[52,425,808,521])],
- us:['No: ultrasound first',1122,560,null,R([1044,284,1138,381],[1045,470,1139,567])],
- oth:['Another diagnosis: treat it',412,848,null,R([153,628,583,724],[146,760,429,857])],
- pos:['Ultrasound confirms: appendectomy',916,850,null,R([604,628,998,724],[670,762,933,859])],
- mri:['Ultrasound negative: MRI',1122,858,null,R([1026,628,1159,724],[1045,768,1139,865])],
- mp:['MRI positive: appendectomy',392,1200,null,R([146,951,540,1048],[146,1112,410,1209])],
- obs:['MRI negative: observe',1068,1130,null,R([885,935,1279,1032],[907,1076,1075,1173])],
- hom:['Better: discharge',884,1436,null,R([680,1245,890,1342],[680,1384,890,1480])],
- dlx:['Worse: diagnostic laparoscopy',1262,1436,null,R([906,1245,1100,1342],[906,1384,1269,1480])]});
-fig('f8',{f:'094/f8',w:1000,h:722,no:'94.8',pg:1425,src:'Parks NA, Schroeppel TJ. Surg Clin North Am. 2011;91:141-154'},'Fig 94.8',BI('MRI ในคนท้อง','MRI in pregnancy'),{
- app:['Thickened appendix',362,196,'190 70 400 290',E(337,174,37,29,-30)],
- ute:['Gravid uterus with the fetus',668,276,null,E(555,192,160,110,4)]});
-fig('f9',{f:'094/f9',w:1001,h:663,no:'94.9',pg:1426},'Fig 94.9',BI('CT: mucocele','CT: mucocele'),{
- muc:['Mucocele: dilated, mucus-filled appendix',296,360,'130 170 440 320',E(271,330,31,43,-25)]});
-fig('f10',{f:'094/f10',w:1001,h:1521,no:'94.10',pg:1428},'Fig 94.10',BI('CT: pseudomyxoma peritonei','CT: pseudomyxoma peritonei'),{
- top:['Mucinous ascites in the upper abdomen',880,470,'0 0 1001 738',S('566,158 660,150 770,152 850,192 902,268 920,360 912,440 880,506 820,500 750,498 704,490 684,430 676,350 650,298 600,272 556,284 522,320 496,350 510,284 534,220')],
- liv:['Mucinous ascites beside the liver',176,290,'0 0 1001 738',S('84,300 104,232 152,180 230,150 310,136 366,130 334,166 296,202 236,226 184,242 172,296 160,334 118,366 86,388 80,346')],
- bot:['Mucinous ascites around the bowel',872,1218,'0 755 1001 766',S('566,776 680,800 790,858 876,944 922,1050 926,1140 906,1210 870,1238 820,1238 786,1222 780,1160 772,1100 772,1020 754,958 716,932 676,926 652,872 610,826 560,808')]});
+// ---------- figures of the book, drawn again as diagrams: no scan or photograph of the book is reproduced ----------
+const credits={bug:'Table 94.1',neoC:'Table 94.2',absF:'Figure 94.4',prgF:'Figure 94.7',f1:'Figure 94.1',f2:'Figure 94.2',f3:'Figure 94.3',f5:'Figure 94.5',f6:'Figure 94.6',f8:'Figure 94.8',f9:'Figure 94.9',f10:'Figure 94.10'};
+{
+// greys of a drawn CT: fat dark, muscle and bowel wall mid grey, bone and contrast white, fluid in between, air black
+const FM='#0d1417',FA='#2c3539',MU='#7c858b',BO='#eceee9',MA='#b3b8b2',WA='#9aa2a7',LU='#444f55',AI='#030506',VE='#dfe4e7',FL='#59646a',YE='#ffd23f',CAV='#232b2f';
+const frame=(k,x,y,w,h,cap,tip,sc=1)=>shw(k,tip,`<rect x="${x-5}" y="${y-5}" width="${w+10}" height="${h+10}" rx="18" fill="none" stroke="${TE}" stroke-width="6"/>`+tx(x+w/2,y+h+42,cap,'middle','#26130f',sc));
+const halo=(k,tip,x,y,a,b=a,r=0)=>hid(k,tip,`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${r} ${x} ${y})" fill="${YE}" fill-opacity=".14" stroke="${YE}" stroke-width="7"/>`);
+const put=(x,y,w,W,s)=>`<g transform="translate(${x} ${y}) scale(${(w/W).toFixed(4)})">${s}</g>`;
+const RL=(w)=>`<text x="20" y="40" class="nw" style="font-size:25px;font-weight:700;fill:#fff">R</text><text x="${w-38}" y="40" class="nw" style="font-size:25px;font-weight:700;fill:#fff">L</text>`;
+const lp=(x,y,a,b,r=0,air=0)=>`<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${LU}" stroke="${WA}" stroke-width="5"/>${air?`<path d="M${x-a*.62} ${y-b*.2}Q${x} ${y-b*1.1} ${x+a*.62} ${y-b*.2}Z" fill="${AI}"/>`:''}</g>`;
+const strand=(x,y,r,n=12)=>`<g stroke="#8d969b" stroke-width="3.500" stroke-linecap="round" opacity=".85">${Array.from({length:n},(_,i)=>{const a=i*2*Math.PI/n+.2,r1=r+5+(i%3)*3,r2=r+17+(i%2)*9;return`<path d="M${(x+r1*Math.cos(a)).toFixed(0)} ${(y+r1*Math.sin(a)).toFixed(0)}L${(x+r2*Math.cos(a+.25)).toFixed(0)} ${(y+r2*Math.sin(a+.25)).toFixed(0)}"/>`}).join('')}</g>`;
+// a slice across the lower abdomen, seen from the feet: 480 by 360
+const axLow=(extra='',o={})=>`<rect width="480" height="360" rx="14" fill="${FM}"/><ellipse cx="240" cy="182" rx="220" ry="154" fill="${FA}" stroke="#737c81" stroke-width="3"/><ellipse cx="240" cy="178" rx="186" ry="122" fill="${CAV}" stroke="${MU}" stroke-width="15"/>
+ <path d="M146 268C170 322 310 322 334 268C316 292 164 292 146 268Z" fill="${MU}"/><path d="M224 286L240 324L256 286Z" fill="${BO}"/><circle cx="240" cy="262" r="30" fill="${BO}"/><circle cx="240" cy="262" r="20" fill="${MA}"/>
+ <ellipse cx="190" cy="250" rx="22" ry="30" fill="${MU}"/><ellipse cx="290" cy="250" rx="22" ry="30" fill="${MU}"/>
+ <path d="M70 196C78 246 110 284 156 296" fill="none" stroke="${BO}" stroke-width="13" stroke-linecap="round"/><path d="M410 196C402 246 370 284 324 296" fill="none" stroke="${BO}" stroke-width="13" stroke-linecap="round"/>
+ <ellipse cx="118" cy="250" rx="26" ry="13" transform="rotate(38 118 250)" fill="${MU}"/><ellipse cx="362" cy="250" rx="26" ry="13" transform="rotate(-38 362 250)" fill="${MU}"/>
+ <circle cx="222" cy="220" r="9" fill="${VE}"/><circle cx="258" cy="220" r="9" fill="${VE}"/><circle cx="207" cy="230" r="7" fill="#a9b1b6"/><circle cx="273" cy="230" r="7" fill="#a9b1b6"/>
+ ${o.gut===0?'':lp(246,112,36,22,0,1)+lp(306,146,30,20,24)+lp(214,170,24,17,-20)+lp(270,184,24,15,8,1)+lp(334,194,26,18,-30)+lp(376,150,24,30,10,1)}${o.cec===0?'':lp(108,190,34,28,10,1)}${extra}${RL(480)}`;
+// a slice from front to back through the belly (coronal): 400 by 480
+const cor=(extra='',o={})=>`<rect width="400" height="480" rx="14" fill="${FM}"/><path d="M66 0C48 120 40 250 56 360C66 420 96 468 116 480H284C304 468 334 420 344 360C360 250 352 120 334 0Z" fill="${FA}" stroke="#737c81" stroke-width="3"/>
+ <path d="M92 0C78 120 72 240 86 340C94 400 118 452 136 480H264C282 452 306 400 314 340C328 240 322 120 308 0Z" fill="${CAV}"/>
+ <path d="M92 0H216C208 62 172 98 122 106C100 108 86 92 88 62Z" fill="#8b9499"/><path d="M238 0H308C316 42 310 82 290 98C266 102 246 72 238 0Z" fill="#7f888d"/>
+ <path d="M190 120C182 210 168 290 156 350L172 358C184 300 194 220 198 128Z" fill="#5c676d"/><path d="M210 120C218 210 232 290 244 350L228 358C216 300 206 220 202 128Z" fill="#5c676d"/>
+ <path d="M84 300C96 342 122 374 150 388" fill="none" stroke="${BO}" stroke-width="14" stroke-linecap="round"/><path d="M316 300C304 342 278 374 250 388" fill="none" stroke="${BO}" stroke-width="14" stroke-linecap="round"/>
+ <circle cx="110" cy="446" r="25" fill="${BO}"/><circle cx="290" cy="446" r="25" fill="${BO}"/>
+ <path d="M112 128C104 190 104 240 114 286" fill="none" stroke="${WA}" stroke-width="42" stroke-linecap="round"/><path d="M112 128C104 190 104 240 114 286" fill="none" stroke="${LU}" stroke-width="32" stroke-linecap="round"/><path d="M104 150h16M102 196h16M104 242h16" stroke="${WA}" stroke-width="4"/>
+ <path d="M292 118C300 200 298 262 286 318" fill="none" stroke="${WA}" stroke-width="30" stroke-linecap="round"/><path d="M292 118C300 200 298 262 286 318" fill="none" stroke="${LU}" stroke-width="20" stroke-linecap="round"/>
+ ${lp(200,140,30,18,0,1)+lp(238,180,26,17,30)+lp(170,196,24,16,-24)+lp(214,232,28,17,8,1)+lp(252,270,24,16,-28)+(o.low===0?'':lp(196,290,24,15,16))}
+ ${o.bl===0?'':`<ellipse cx="200" cy="436" rx="46" ry="30" fill="${FL}" stroke="${WA}" stroke-width="4"/>`}${extra}${RL(400)}`;
+// a slice across the upper abdomen: 480 by 360; the cavity around the organs is full of mucin
+const axUp=()=>`<rect width="480" height="360" rx="14" fill="${FM}"/><ellipse cx="240" cy="182" rx="220" ry="154" fill="${FA}" stroke="#737c81" stroke-width="3"/><ellipse cx="240" cy="178" rx="190" ry="126" fill="${FL}" stroke="${MU}" stroke-width="12"/>
+ ${[[62,150],[82,104],[122,70],[358,70],[398,104],[418,150],[60,214],[420,214]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="${BO}"/>`).join('')}
+ <path d="M92 180C84 128 122 86 176 84C206 82 226 96 236 120C246 150 240 186 226 212C206 244 168 262 134 252C108 244 96 216 92 180Z" fill="#a0a8ad"/>
+ ${[[90,150,13],[98,196,12],[116,232,13],[150,256,12],[190,250,11],[120,100,12],[160,84,11]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${FL}"/>`).join('')}
+ <path d="M356 118C388 124 404 158 398 196C392 228 366 242 346 228C358 196 354 160 342 136Z" fill="#a0a8ad"/><circle cx="398" cy="170" r="11" fill="${FL}"/><circle cx="386" cy="218" r="10" fill="${FL}"/>
+ ${lp(300,132,38,24,-10,1)}<path d="M146 268C170 322 310 322 334 268C316 292 164 292 146 268Z" fill="${MU}"/><path d="M224 286L240 324L256 286Z" fill="${BO}"/><circle cx="240" cy="262" r="30" fill="${BO}"/><circle cx="240" cy="262" r="20" fill="${MA}"/>
+ <circle cx="252" cy="218" r="11" fill="${VE}"/><ellipse cx="222" cy="214" rx="12" ry="8" fill="#a9b1b6"/><ellipse cx="316" cy="238" rx="26" ry="18" fill="#a9b1b6"/><ellipse cx="170" cy="240" rx="0" ry="0"/>
+ <g fill="none" stroke="#7a858a" stroke-width="2.500" opacity=".9"><path d="M70 130C80 150 78 180 70 200M260 70C290 84 330 84 360 72M400 130C410 160 408 200 396 230M250 150C262 170 262 196 252 210"/></g>${RL(480)}`;
+
+// ----- Figure 94.1: ultrasound -----
+v('f1','Ultrasound',BI('Ultrasound: ปกติเทียบกับอักเสบ (ภาพวาด)','Ultrasound: normal and inflamed (drawing)'),()=>{fs(30);
+ const U=s=>`<rect width="470" height="300" rx="14" fill="#0b1013"/><path d="M150 12H320L452 288H18Z" fill="#1a2327"/><g fill="none" stroke="#33414a" stroke-width="3"><path d="M96 70Q235 96 374 70M70 124Q235 150 400 124M40 236Q235 266 430 236"/></g><g stroke="#27333a" stroke-width="2">${Array.from({length:26},(_,i)=>`<path d="M${60+(i*53)%350} ${40+(i*71)%230}h${6+i%5*3}"/>`).join('')}</g>${s}`;
+ const ringA=(x,y,R,w,flu)=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${flu}" stroke="#d5dce0" stroke-width="${w}"/>`;
+ const nt=U(ringA(235,168,26,5,'#3b474d')+`<path d="M223 168h24" stroke="#8b979d" stroke-width="3" stroke-linecap="round"/>`),
+ nl=U(`<path d="M120 196C190 176 270 160 340 150" fill="none" stroke="#d5dce0" stroke-width="36" stroke-linecap="round"/><path d="M120 196C190 176 270 160 340 150" fill="none" stroke="#3b474d" stroke-width="26" stroke-linecap="round"/><ellipse cx="96" cy="204" rx="52" ry="40" fill="#4f5c63" stroke="#aab4b9" stroke-width="5"/><path d="M70 196Q96 174 122 196" fill="none" stroke="#0b1013" stroke-width="12" stroke-linecap="round"/>`),
+ inn=U(ringA(235,160,78,22,'#10181c')+`<circle cx="235" cy="160" r="66" fill="none" stroke="#8a969c" stroke-width="5"/><path d="M168 160H302M168 146v28M302 146v28" stroke="${YE}" stroke-width="4"/>`),
+ dop=U(`<rect x="110" y="40" width="250" height="230" fill="none" stroke="#e8eef0" stroke-width="2.500" stroke-dasharray="7 6"/>`+ringA(235,158,72,20,'#10181c')+Array.from({length:18},(_,i)=>{const a=i*Math.PI/9,c=['#e5242a','#ff7a1a','#ffd23f','#e5242a','#ff7a1a','#2f6fe0'][i%6];return`<path d="M${(235+72*Math.cos(a)).toFixed(0)} ${(158+72*Math.sin(a)).toFixed(0)}A72 72 0 0 1 ${(235+72*Math.cos(a+.24)).toFixed(0)} ${(158+72*Math.sin(a+.24)).toFixed(0)}" fill="none" stroke="${c}" stroke-width="15" stroke-linecap="round"/>`}).join(''));
+ return svg('0 0 1000 800',put(20,16,470,470,nt)+put(510,16,470,470,nl)+put(20,400,470,470,dop)+put(510,400,470,470,inn)
+ +frame('nt',20,16,470,300,'Normal: a small ring, thin wall',[262,196])+frame('nl',510,16,470,300,'Normal, lengthwise: a thin tube',[800,190])
+ +frame('dop',20,400,470,300,'Doppler: color all around the wall',[322,598])+frame('in',510,400,470,300,'Appendicitis: wide, thick wall',[832,590])
+ +tx(500,790,'Drawings of ultrasound pictures, not real scans','middle','#4b686b',.8),'aria-label="Drawings of ultrasound pictures of a normal and an inflamed appendix"')},
+ {nt:['Normal appendix, cut across',null,null,'0 0 510 380'],nl:['Normal appendix, lengthwise: thin wall',null,null,'490 0 510 380'],in:['Appendicitis: distended, thick wall',null,null,'490 384 510 380'],dop:['Ring of fire: more blood flow in the wall',null,null,'0 384 510 380']});
+
+// ----- Figure 94.2: CT of acute appendicitis -----
+v('f2','CT',BI('CT: appendicitis แบบชัดเจน (ภาพวาด)','CT: classic acute appendicitis (drawing)'),()=>{fs(30);
+ const A=axLow(strand(160,150,22)+`<circle cx="160" cy="150" r="22" fill="${VE}"/><circle cx="160" cy="150" r="11" fill="${FL}"/>`),
+ B=cor(strand(196,372,20,10)+`<ellipse cx="204" cy="384" rx="20" ry="12" fill="${FL}"/><path d="M118 300C140 322 166 344 196 366" fill="none" stroke="${VE}" stroke-width="22" stroke-linecap="round"/><path d="M118 300C140 322 166 344 196 366" fill="none" stroke="${FL}" stroke-width="9" stroke-linecap="round"/>`,{low:0});
+ return svg('0 0 1000 560',put(16,16,560,480,A)+put(600,16,384,400,B)
+ +frame('a',16,16,560,420,'Cut across: a ring with fluid inside',[214,196])+frame('b',600,16,384,461,'From the front: a thick tube',[760,345])
+ +halo('a',null,203,191,44)+halo('b',null,751,336,62,26,40)+halo('fat',[806,392],792,380,40,34)
+  +tx(296,538,'Drawings of CT slices, not real scans','middle','#4b686b',.8),'aria-label="Drawings of CT slices of acute appendicitis"')},
+ {a:['Target sign: thick wall, fluid inside',null,null,'0 0 600 500'],b:['The same appendix seen from the front',null,null,'570 0 430 540'],fat:['Hazy fat, and fluid around the tip',null,null,'560 150 440 380']});
+
+// ----- Figure 94.3: abscess and phlegmon -----
+v('f3','Abscess, phlegmon',BI('CT: abscess และ phlegmon (ภาพวาด)','CT: abscess and phlegmon (drawing)'),()=>{fs(28);
+ const cav=(x,y,a,b)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${FL}" stroke="${VE}" stroke-width="7"/><path d="M${x-a*.5} ${y-b*.45}Q${x} ${y-b*1.05} ${x+a*.5} ${y-b*.45}Z" fill="${AI}"/>`,
+ A=axLow(strand(150,148,46,14)+cav(150,148,46,38)),B=cor(strand(160,340,40,12)+cav(160,340,40,34),{low:0}),
+ C=cor(`<path d="M128 330C150 306 196 310 214 336C232 360 220 396 190 404C160 410 124 396 118 366C116 352 120 340 128 330Z" fill="#8f989d" stroke="#b9c1c5" stroke-width="3" stroke-dasharray="5 5"/><g fill="none" stroke="#6f797e" stroke-width="3"><path d="M140 346Q166 334 196 350M136 372Q166 362 204 378"/></g>${strand(168,358,48,12)}<path d="M176 420C200 400 246 408 250 436C250 458 226 468 200 466C172 464 150 452 156 436C162 428 170 426 176 420Z" fill="${FL}" stroke="${WA}" stroke-width="4"/>`,{low:0,bl:0});
+ return svg('0 0 1000 470',put(12,14,424,480,A)+put(450,14,265,400,B)+put(729,14,265,400,C)
+ +frame('a',12,14,424,318,'Abscess, cut across',[166,168],.86)+frame('b',450,14,265,318,'Same, front view',[578,262],.86)+frame('c',729,14,265,318,'Phlegmon: no cavity',[862,270],.86)
+ +halo('a',null,144,145,58,50)+halo('b',null,556,239,40,36)+halo('c',null,840,252,48,42)+halo('bl',[880,312],870,304,42,30)
+ +tx(500,424,'an abscess is a cavity of pus; a phlegmon has none','middle','#4b686b',.86)+tx(500,456,'Drawings of CT slices, not real scans','middle','#4b686b',.8),'aria-label="Drawings of CT slices of an appendiceal abscess and a phlegmon"')},
+ {a:['Periappendiceal abscess',null,null,'0 0 450 400'],b:['The same abscess seen from the front',null,null,'436 0 300 400'],c:['Phlegmon: no cavity to drain',null,null,'715 0 285 400'],bl:['The mass presses on the bladder',null,null,'715 0 285 400']});
+
+// ----- Figure 94.5: open appendectomy -----
+v('f5',BI('ทีละขั้น','Step by step'),BI('Open appendectomy ทีละขั้น','Open appendectomy step by step'),()=>{fs(27);
+ const clamp=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0L150 -9M0 0L150 9" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M0 0L150 -9M0 0L150 9" stroke="#59666f" stroke-width="9" stroke-linecap="round"/><circle cx="158" cy="-24" r="13" fill="none" stroke="#59666f" stroke-width="7"/><circle cx="158" cy="24" r="13" fill="none" stroke="#59666f" stroke-width="7"/></g>`,
+ mes='<path d="M512 258C498 340 470 420 462 478L780 544C740 502 690 470 650 470C610 430 570 350 512 258Z" fill="#f6dfa8" fill-opacity=".8" stroke="#cfa95a" stroke-width="4"/>',
+ fold='<path d="M434 246L506 262C494 340 482 410 474 478L448 480C448 400 446 320 434 246Z" fill="#fff6e6" fill-opacity=".85" stroke="#c9a16a" stroke-width="4"/>',
+ sfold='<path d="M560 50C500 80 430 122 366 148C410 152 456 138 486 112Z" fill="#fff6e6" fill-opacity=".85" stroke="#c9a16a" stroke-width="4"/>',
+ AC='M566 46C500 84 430 126 362 152C320 170 290 196 262 236M362 152C352 190 340 220 322 250',aca=ln2(AC,'#fff',11)+ln2(AC,'#c5162c',6),
+ B=[180,0,700,620],W=652,X=332,Y=6,k=W/B[2],H=W*B[3]/B[2],P=(x,y)=>[+(X+(x-B[0])*k).toFixed(0),+(Y+(y-B[1])*k).toFixed(0)],
+ big=pic(AN.appF,X,Y,W,{box:B,over:sfold+aca+mes+fold+clamp(612,410,-30)+clamp(640,452,-18)+hln('M556 372L644 506',OR,8,'stroke-dasharray="15 10"')}),
+ lab=(q,t,lx,ly,px,py,a='end')=>{const[x1,y1]=P(px,py);return shw(q,[x1,y1],lb(lx,ly,t,x1,y1,a))},
+ b2=[330,400,330,250],w2=316,h2=w2*b2[3]/b2[2],k3=w2/b2[2],Y2=606,
+ tie=(x,c='#1f5fa8')=>`<ellipse cx="${x}" cy="528" rx="9" ry="42" transform="rotate(8 ${x} 528)" fill="none" stroke="#fff" stroke-width="12"/><ellipse cx="${x}" cy="528" rx="9" ry="42" transform="rotate(8 ${x} 528)" fill="none" stroke="${c}" stroke-width="7"/>`,
+ stepB=tie(498)+hln('M540 474L528 590',OR,8,'stroke-dasharray="13 9"'),
+ bgR=x=>`<path d="M${x} 400H672V652H${x}Z" fill="#e6f0ef"/>`,
+ stump=bgR(474)+'<path d="M452 497H512V559H452Z" fill="#e9a493" stroke="#8e3b35" stroke-width="5" stroke-linejoin="round"/><ellipse cx="512" cy="528" rx="9" ry="31" fill="#8e1c22"/>',
+ stepC=stump+tie(486)+`<ellipse cx="447" cy="528" rx="17" ry="64" fill="none" stroke="#fff" stroke-width="11" stroke-dasharray="12 10"/><ellipse cx="447" cy="528" rx="17" ry="64" fill="none" stroke="#3a2a6b" stroke-width="6" stroke-dasharray="12 10"/><path d="M447 592C470 612 500 616 530 600" fill="none" stroke="#3a2a6b" stroke-width="5" stroke-linecap="round"/><path d="M530 600C548 590 560 572 558 556" fill="none" stroke="#59666f" stroke-width="7" stroke-linecap="round"/>`,
+ stepD=bgR(452)+'<path d="M434 476C450 492 455 512 453 528C455 546 450 566 434 582Z" fill="#eeb3a2"/><g fill="none" stroke="#3a2a6b" stroke-width="6" stroke-linecap="round"><path d="M430 504L450 522M426 528H450M430 552L450 534"/></g><circle cx="453" cy="528" r="8" fill="#3a2a6b" stroke="#fff" stroke-width="3"/><path d="M453 528l22 -12M453 528l22 12" stroke="#3a2a6b" stroke-width="5" stroke-linecap="round"/>'+ar2(620,528,500,528,OR,9),
+ small=(i,o)=>pic(AN.appF,16+i*334,Y2,w2,{box:b2,over:o}),cap=(i,t)=>tx(16+i*334+w2/2,Y2+h2+36,t,'middle'),
+ belly=`<rect x="16" y="6" width="300" height="${H.toFixed(0)}" rx="12" fill="#e6f0ef"/><path d="M70 6C62 130 44 270 60 420C66 480 80 540 96 ${(H+6).toFixed(0)}H236C252 540 266 480 272 420C288 270 270 130 262 6Z" fill="#efc7a8"/><ellipse cx="166" cy="270" rx="7" ry="9" fill="#a86f50"/><circle cx="84" cy="392" r="7" fill="#a86f50"/><circle cx="248" cy="392" r="7" fill="#a86f50"/>`
+ +`<g fill="none" stroke-linecap="round"><path d="M75 321L149 383" stroke="#fff" stroke-width="13"/><path d="M75 321L149 383" stroke="${RD}" stroke-width="7" stroke-dasharray="13 9"/><path d="M84 366H160" stroke="#fff" stroke-width="13"/><path d="M84 366H160" stroke="${OR}" stroke-width="7" stroke-dasharray="13 9"/><path d="M166 296V446" stroke="#fff" stroke-width="13"/><path d="M166 296V446" stroke="${TE}" stroke-width="7" stroke-dasharray="13 9"/></g>`;
+ return svg('0 0 1000 900',belly+`<rect x="${X}" y="${Y}" width="${W}" height="${H.toFixed(0)}" rx="12" fill="#e6f0ef"/>`+big
+ +shw('inc',[111,351],tx(166,46,'three incisions','middle')+tx(34,96,'R','start','#4b686b')+tx(298,96,'L','end','#4b686b')+tx(166,540,'oblique · transverse|midline','middle','#4b686b',.86))
+ +shw('cec',P(250,430),tx(P(240,470)[0],P(240,470)[1],'Cecum','middle'))+shw('aca',P(300,212),tx(P(196,300)[0],P(196,300)[1],'Anterior|cecal artery','start')+`<path d="M${P(250,280).join(' ')}L${P(296,218).join(' ')}" stroke="#26130f" stroke-width="3"/>`)
+ +lab('sup','Superior|ileocecal recess',972,44,440,128)+lab('inf','Inferior|ileocecal recess',972,126,494,352)+lab('fold','Ileocecal fold',972,208,474,420)+lab('mes','Clamp and divide|the mesoappendix',972,268,640,440)
+ +`<g class="nw">${tx(P(456,30)[0],P(456,30)[1],'ileum','middle','#fff',.9)}</g>`
+ +[0,1,2].map(i=>`<rect x="${16+i*334}" y="${Y2}" width="${w2}" height="${h2.toFixed(0)}" rx="12" fill="#e6f0ef"/>`).join('')+small(0,stepB)+small(1,stepC)+small(2,stepD)
+ +shw('lig',[+(16+(516-b2[0])*k3).toFixed(0),+(Y2+(548-b2[1])*k3).toFixed(0)],cap(0,'Tie the base, cut above it'))+shw('pur',[+(350+(420-b2[0])*k3).toFixed(0),+(Y2+(592-b2[1])*k3).toFixed(0)],cap(1,'Purse-string or Z stitch'))+shw('inv',[+(684+(462-b2[0])*k3).toFixed(0),+(Y2+(540-b2[1])*k3).toFixed(0)],cap(2,'Stump turned in')),'aria-label="Open appendectomy step by step"')},
+ {inc:['Oblique, transverse or midline incision',null,null,'0 0 360 600'],cec:['Cecum',null,null,'316 -10 684 620'],aca:['Anterior cecal artery',null,null,'316 -10 684 620'],sup:['Superior ileocecal recess',null,null,'316 -10 684 620'],inf:['Inferior ileocecal recess',null,null,'316 -10 684 620'],fold:['Ileocecal fold',null,null,'316 -10 684 620'],mes:['Divide the mesoappendix between clamps',null,null,'316 -10 684 620'],
+ lig:['Tie the base, then divide above it',null,null,'0 580 540 330'],pur:['Purse-string or Z stitch around the stump',null,null,'230 580 540 330'],inv:['The stump is turned in',null,null,'460 580 540 330']});
+
+// ----- Figure 94.6: laparoscopic appendectomy, the four camera views -----
+v('f6',BI('มุมกล้อง','Camera views'),BI('สี่มุมกล้องของการผ่าตัด (ภาพวาด)','Four camera views of the operation (drawing)'),()=>{fs(28);const R=196;
+ const eye=(cx,cy,s)=>`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#b9554f"/><g transform="translate(${cx} ${cy})">`
+  +`<path d="M-230 40C-150 -10 -60 0 -10 60C30 110 20 190 -10 240H-230Z" fill="#e79584" stroke="#a9584c" stroke-width="5"/><path d="M-200 80C-140 60 -80 80 -50 130" fill="none" stroke="#f6c6b8" stroke-width="9" stroke-linecap="round" opacity=".8"/>`
+  +`<path d="M-230 -230H230V-120C120 -150 -20 -150 -230 -110Z" fill="#8f3d3a"/><path d="M-160 -150C-100 -170 60 -176 180 -150" fill="none" stroke="#c9736b" stroke-width="5" opacity=".7"/>${s}</g>`
+  +`<path fill-rule="evenodd" d="M${cx-R-46} ${cy-R-46}h${2*R+92}v${2*R+92}h${-2*R-92}ZM${cx-R} ${cy}a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0Z" fill="#f3f8f7"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#11282b" stroke-width="12"/>`,
+ app=(d='M-36 52C10 10 60 -40 96 -96')=>`<path d="${d}" fill="none" stroke="#a9584c" stroke-width="44" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#eea392" stroke-width="35" stroke-linecap="round"/>`,
+ meso=`<path d="M-24 66C30 40 80 -10 108 -84C140 -20 150 60 130 150C80 130 20 110 -24 66Z" fill="#f2d68f" stroke="#c9a04e" stroke-width="5"/><g fill="none" stroke="#c5162c" stroke-width="5" stroke-linecap="round"><path d="M128 130C110 70 100 10 104 -60M112 60L60 44M108 0L76 -18"/></g>`,
+ shaft=(x1,y1,x2,y2,c='#59666f')=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#fff" stroke-width="24" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="17" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="#c3ced2" stroke-width="5" stroke-linecap="round"/>`,
+ grasp=shaft(190,-190,118,-128)+`<path d="M118 -128L92 -116M118 -128L104 -98" stroke="#59666f" stroke-width="12" stroke-linecap="round"/>`,
+ loopL=(x,y,c='#1f5fa8')=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="27" transform="rotate(-48 ${x} ${y})" fill="none" stroke="#fff" stroke-width="12"/><ellipse cx="${x}" cy="${y}" rx="9" ry="27" transform="rotate(-48 ${x} ${y})" fill="none" stroke="${c}" stroke-width="7"/>`,
+ sA=meso+app()+grasp,
+ sB=meso+`<path d="M10 58C30 46 52 26 72 4" fill="none" stroke="#b9554f" stroke-width="15" stroke-linecap="round"/>`+app()+grasp+shaft(214,112,124,42,'#3d4a52')+`<path d="M124 42L74 4" stroke="#d9a520" stroke-width="12" stroke-linecap="round"/><path d="M124 42L80 22" stroke="#3d4a52" stroke-width="9" stroke-linecap="round"/><g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"><path d="M62 -8l-8 -14M82 -10l2 -16M48 6l-14 -6"/></g>`,
+ sC=app()+grasp+loopL(-23,37)+loopL(-7,19)+loopL(37,-30,'#6b3fa0')+`<path d="M-10 -26L38 18" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M-10 -26L38 18" stroke="${OR}" stroke-width="6" stroke-dasharray="9 7" stroke-linecap="round"/>`,
+ sD=app('M-36 52C-28 44 -20 34 -10 22')+`<ellipse cx="-4" cy="16" rx="15" ry="13" transform="rotate(-48 -4 16)" fill="#8e1c22" stroke="#5b1a1f" stroke-width="4"/>`+loopL(-26,40)+loopL(-15,28);
+ const C=[[250,206],[750,206],[250,656],[750,656]],cap=(i,t)=>tx(C[i][0],C[i][1]+R+40,t,'middle');
+ return svg('0 0 1000 910',eye(...C[0],sA)+eye(...C[1],sB)+eye(...C[2],sC)+eye(...C[3],sD)
+ +shw('a',[C[0][0]+40,C[0][1]-30],cap(0,'A. Appendix lifted'))+halo('mes',[C[0][0]+96,C[0][1]+40],C[0][0]+84,C[0][1]+36,70,96,-14)
+ +shw('b',[C[1][0]+70,C[1][1]+30],cap(1,'B. Mesoappendix divided'))+shw('c',[C[2][0]+10,C[2][1]+22],cap(2,'C. Loops on the base'))+shw('d',[C[3][0]+4,C[3][1]+26],cap(3,'D. Tied stump'))
+ +`<g class="nw">${tx(C[0][0]-150,C[0][1]+112,'cecum','start','#fff',.82)}</g>`,'aria-label="Drawings of four camera views of a laparoscopic appendectomy"')},
+ {a:['A. Appendix lifted up',null,null,'20 -20 480 470'],mes:['Mesoappendix',null,null,'20 -20 480 470'],b:['B. Harmonic scalpel divides the mesoappendix',null,null,'520 -20 480 470'],c:['C. Endoloops on the base',null,null,'20 430 480 470'],d:['D. Tied stump after removal',null,null,'520 430 480 470']});
+
+// ----- Figure 94.8: MRI in pregnancy -----
+v('f8','MRI',BI('MRI ตัดขวางในคนท้อง (ภาพวาด)','MRI slice in pregnancy (drawing)'),()=>{fs(30);
+ const M=`<rect width="480" height="360" rx="14" fill="#06090a"/><ellipse cx="240" cy="182" rx="222" ry="156" fill="#aeb6ba" stroke="#d9dfe2" stroke-width="3"/><ellipse cx="240" cy="178" rx="190" ry="126" fill="#3a4347" stroke="#59646a" stroke-width="13"/>
+ <path d="M150 276C176 324 304 324 330 276C312 298 168 298 150 276Z" fill="#59646a"/><circle cx="240" cy="270" r="27" fill="#c9cfd2"/><circle cx="240" cy="270" r="18" fill="#8d969b"/><ellipse cx="196" cy="262" rx="19" ry="24" fill="#59646a"/><ellipse cx="284" cy="262" rx="19" ry="24" fill="#59646a"/>
+ <ellipse cx="252" cy="160" rx="130" ry="98" fill="#eef2f4" stroke="#7b858a" stroke-width="13"/><path d="M146 116C164 84 214 66 262 66C230 84 196 106 176 150C160 146 148 134 146 116Z" fill="#8a9499"/>
+ <circle cx="300" cy="140" r="34" fill="#6f797e"/><path d="M276 164C250 176 222 196 214 222C236 240 290 238 318 214C332 198 326 176 310 168Z" fill="#6f797e"/><path d="M228 214C212 220 200 212 196 200" fill="none" stroke="#6f797e" stroke-width="12" stroke-linecap="round"/><circle cx="300" cy="140" r="20" fill="#8d979c"/>
+ ${[[90,206,22,15,30],[396,196,20,26,0],[404,138,16,20,10]].map(([x,y,a,b,r])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${r} ${x} ${y})" fill="#252c30" stroke="#737d82" stroke-width="5"/>`).join('')}
+ <circle cx="96" cy="148" r="30" fill="#dfe5e8" opacity=".55"/><circle cx="96" cy="148" r="19" fill="#59646a" stroke="#8d979c" stroke-width="3"/><circle cx="96" cy="148" r="8" fill="#eef2f4"/>${RL(480)}`;
+ const k=740/480,P=(x,y)=>[+(130+x*k).toFixed(0),+(14+y*k).toFixed(0)],a=P(96,148),u=P(300,150);
+ return svg('0 0 1000 720',put(130,14,740,480,M)+halo('app',[a[0]+34,a[1]+22],a[0],a[1],60)+hid('ute',[u[0]+30,u[1]+40],`<ellipse cx="${P(252,160)[0]}" cy="${P(252,160)[1]}" rx="${(136*k).toFixed(0)}" ry="${(104*k).toFixed(0)}" fill="none" stroke="${YE}" stroke-width="7"/>`)
+ +shw('app',null,hln(`M250 588L${a[0]-6} ${a[1]+34}`,'#26130f',3)+tx(250,622,'thickened appendix','middle'))+shw('ute',null,hln(`M700 588L${u[0]+40} ${u[1]+70}`,'#26130f',3)+tx(700,622,'uterus with the fetus','middle'))
+ +tx(500,668,'the uterus fills the abdomen and pushes the bowel aside','middle','#4b686b',.86)+tx(500,706,'Drawing of an MRI slice seen from the feet, not a real scan','middle','#4b686b',.8),'aria-label="Drawing of an MRI slice of a pregnant patient with appendicitis"')},
+ {app:['Thickened appendix',null,null,'60 0 620 440'],ute:['Gravid uterus with the fetus']});
+
+// ----- Figure 94.9: CT of a mucocele -----
+v('f9','CT',BI('CT: mucocele (ภาพวาด)','CT: mucocele (drawing)'),()=>{fs(30);
+ const S=axLow(`<ellipse cx="164" cy="156" rx="40" ry="27" transform="rotate(-24 164 156)" fill="#5f6a70" stroke="#aeb6ba" stroke-width="4"/><g fill="${BO}"><rect x="128" y="164" width="12" height="5" rx="2" transform="rotate(50 134 166)"/><rect x="188" y="124" width="12" height="5" rx="2" transform="rotate(40 194 126)"/><rect x="170" y="176" width="10" height="5" rx="2" transform="rotate(-20 175 178)"/></g>`);
+ const k=740/480,P=(x,y)=>[+(130+x*k).toFixed(0),+(14+y*k).toFixed(0)],m=P(164,156);
+ return svg('0 0 1000 720',put(130,14,740,480,S)+halo('muc',[m[0]+26,m[1]+16],m[0],m[1],82,62,-24)
+ +shw('muc',null,hln(`M330 588L${m[0]} ${m[1]+62}`,'#26130f',3)+tx(330,622,'mucocele: an oval, mucus-filled appendix','middle'))
+ +tx(500,668,'bright flecks in its wall are calcium; the fat around it is clean','middle','#4b686b',.86)+tx(500,706,'Drawing of a CT slice seen from the feet, not a real scan','middle','#4b686b',.8),'aria-label="Drawing of a CT slice of a mucocele of the appendix"')},
+ {muc:['Mucocele: dilated, mucus-filled appendix',null,null,'60 40 640 460']});
+
+// ----- Figure 94.10: CT of pseudomyxoma peritonei -----
+v('f10','CT',BI('CT: pseudomyxoma peritonei (ภาพวาด)','CT: pseudomyxoma peritonei (drawing)'),()=>{fs(30);
+ const low=`<rect width="480" height="360" rx="14" fill="${FM}"/><ellipse cx="240" cy="182" rx="220" ry="154" fill="${FA}" stroke="#737c81" stroke-width="3"/><ellipse cx="240" cy="178" rx="190" ry="126" fill="${FL}" stroke="${MU}" stroke-width="12"/>
+ <path d="M146 268C170 322 310 322 334 268C316 292 164 292 146 268Z" fill="${MU}"/><path d="M224 286L240 324L256 286Z" fill="${BO}"/><circle cx="240" cy="262" r="30" fill="${BO}"/><circle cx="240" cy="262" r="20" fill="${MA}"/><ellipse cx="190" cy="250" rx="22" ry="30" fill="${MU}"/><ellipse cx="290" cy="250" rx="22" ry="30" fill="${MU}"/>
+ <circle cx="230" cy="220" r="9" fill="${VE}"/><circle cx="252" cy="220" r="9" fill="#a9b1b6"/>
+ ${lp(214,150,26,17,-10,1)+lp(264,148,24,17,14)+lp(240,186,26,15,0,1)+lp(196,188,20,14,-30)+lp(288,188,20,14,30)+lp(240,118,22,14,0)}
+ <g fill="none" stroke="#7a858a" stroke-width="2.500" opacity=".9"><path d="M80 130C96 160 96 200 84 230M400 130C384 160 384 200 396 230M150 80C190 96 290 96 330 80M120 250C140 236 160 232 176 240M360 250C340 236 320 232 304 240"/></g>${RL(480)}`;
+ return svg('0 0 1000 470',put(12,14,480,480,axUp())+put(508,14,480,480,low)
+ +frame('top',12,14,480,360,'Upper abdomen',[392,180])+frame('bot',508,14,480,360,'Lower abdomen',[904,150])
+ +halo('top',null,400,190,44,76)+halo('liv',[118,150],104,176,40,92,8)+halo('bot',null,892,180,46,84,-6)
+ +tx(500,458,'grey mucin fills the abdomen and surrounds the bowel · drawings, not real scans','middle','#4b686b',.74),'aria-label="Drawings of CT slices of pseudomyxoma peritonei"')},
+ {top:['Mucinous ascites in the upper abdomen',null,null,'0 0 510 420'],liv:['Mucinous ascites beside the liver',null,null,'0 0 510 420'],bot:['Mucinous ascites around the bowel',null,null,'490 0 510 420']});
+}
+
 
 const topics={
 anat:{views:['anaA','anaC','anaB'],text:[
@@ -304,9 +404,9 @@ lab:{views:['lab','sco'],text:[
 img:{views:['mod','us','f2','f1'],text:[
 ['b',BI('{mod:ct}ในผู้ใหญ่ CT เป็นตัวหลัก sensitivity 95% specificity 94% ตอนนี้แนะนำแบบ low-dose ใส่ contrast','{mod:ct}In adults CT is the main study, with a sensitivity of 95% and a specificity of 94%. Low-dose CT with contrast is now recommended.')],
 ['b',BI('{us:siz}ใน CT ดูว่า appendix กว้างเกิน 7 มิลลิเมตร {us:wal}ผนังหนาและ enhance เป็น target sign {us:fat}ไขมันรอบ ๆ มี stranding {us:flu}ถ้ามีน้ำหรืออากาศอยู่รอบ appendix ให้สงสัยว่าทะลุ','{us:siz}On CT, look for a diameter over 7 millimeters, {us:wal}a thick enhancing wall that makes a target sign, {us:fat}and stranding in the fat around it. {us:flu}Fluid or air around the appendix suggests perforation.')],
-['b',BI('{f2:a}ใน CT จริง ตัดขวาง appendix ที่อักเสบเห็นเป็นวงกลม ผนังหนา ข้างในมีน้ำ นี่คือ target sign {f2:b}คนไข้คนเดียวกันตัดแบบ coronal เห็นเป็นท่อยาวที่หนาตัว {f2:fat}ไขมันรอบ ๆ ขุ่น และมีน้ำรอบปลาย','{f2:a}On a real CT in cross-section, the inflamed appendix is a round ring with a thick wall and fluid inside. This is the target sign. {f2:b}In the same patient, the coronal view shows it as a long, thickened tube. {f2:fat}The fat around it is hazy, with fluid around the tip.')],
+['b',BI('{f2:a}ในภาพวาด CT ตัดขวาง appendix ที่อักเสบเห็นเป็นวงกลม ผนังหนา ข้างในมีน้ำ นี่คือ target sign {f2:b}คนไข้คนเดียวกันตัดแบบ coronal เห็นเป็นท่อยาวที่หนาตัว {f2:fat}ไขมันรอบ ๆ ขุ่น และมีน้ำรอบปลาย','{f2:a}In this drawing of a CT slice, the inflamed appendix is a round ring with a thick wall and fluid inside. This is the target sign. {f2:b}In the same patient, the coronal view shows it as a long, thickened tube. {f2:fat}The fat around it is hazy, with fluid around the tip.')],
 ['b',BI('{mod:us}Ultrasound เหมาะกับเด็กและคนท้องเพราะไม่มีรังสี แต่ผลขึ้นกับคนทำ {us:nor}ตัวปกติผนังบาง {us:lum}ตัวที่อักเสบจะโต ไม่ขยับ และกดไม่แฟบ','{mod:us}Ultrasound suits children and pregnant women because it has no radiation, but it depends on the operator. {us:nor}A normal appendix has a thin wall. {us:lum}An inflamed one is large, does not move and does not compress.')],
-['b',BI('{f1:nt}ใน ultrasound จริง appendix ปกติตัดขวางเห็นเป็นวง {f1:nl}ตัดตามยาวเห็นเป็นท่อ ผนังบางทั้งสองมุม {f1:in}ตัวที่อักเสบโป่งและผนังหนา {f1:dop}ผนังมีเลือดมาเลี้ยงมากขึ้น พอเปิด Doppler จึงเห็นสีล้อมเป็นวง เรียกว่า ring of fire','{f1:nt}On a real ultrasound, a normal appendix cut across is a ring. {f1:nl}Lengthwise it is a tube, with a thin wall in both views. {f1:in}The inflamed one is distended with a thick wall. {f1:dop}Blood flow in the wall is increased, so Doppler paints a ring of color called the ring of fire.')],
+['b',BI('{f1:nt}ในภาพวาด ultrasound appendix ปกติตัดขวางเห็นเป็นวง {f1:nl}ตัดตามยาวเห็นเป็นท่อ ผนังบางทั้งสองมุม {f1:in}ตัวที่อักเสบโป่งและผนังหนา {f1:dop}ผนังมีเลือดมาเลี้ยงมากขึ้น พอเปิด Doppler จึงเห็นสีล้อมเป็นวง เรียกว่า ring of fire','{f1:nt}On ultrasound, drawn here, a normal appendix cut across is a ring. {f1:nl}Lengthwise it is a tube, with a thin wall in both views. {f1:in}The inflamed one is distended with a thick wall. {f1:dop}Blood flow in the wall is increased, so Doppler paints a ring of color called the ring of fire.')],
 ['n',BI('{mod:us}ถ้า ultrasound หา appendix ไม่เจอ ถือว่ายังสรุปไม่ได้ ไม่ใช่ผลลบ {mod:ct}ต่างจาก CT ถ้าไม่เห็น appendix และไม่มีการอักเสบรอบ ๆ ก็ไม่น่าใช่ appendicitis','{mod:us}If ultrasound cannot find the appendix, the study is inconclusive, not negative. {mod:ct}CT is different: if the appendix is not seen and nothing around it is inflamed, appendicitis is unlikely.')],
 ['b',BI('{mod:mri}MRI เก็บไว้ใช้ในคนท้อง ทำโดยไม่ใส่ contrast เกณฑ์คือกว้างเกิน 7 มิลลิเมตร ผนังหนาเกิน 2 มิลลิเมตร และมีการอักเสบ','{mod:mri}MRI is kept for pregnancy and done without contrast. The criteria are a diameter over 7 millimeters, a wall over 2 millimeters, and inflammation.')],
 ['n',BI('{mod:xr}ฟิล์มธรรมดาแทบไม่ช่วย เห็น fecalith แค่ราว 5% {mod:xr}ถ้าเห็น free air ให้คิดถึงที่อื่นทะลุ เช่น ulcer หรือ diverticulitis เพราะ appendicitis ที่ทะลุมักไม่มี free air','{mod:xr}Plain films rarely help and show a fecalith in only about 5%. {mod:xr}If there is free air, think of another perforation, such as an ulcer or diverticulitis, because a perforated appendix usually does not produce it.')]]},
@@ -316,7 +416,7 @@ cls:{views:['cmp','f3','seq'],text:[
 ['b',BI('{cmp:tx}ต้องแยกให้ได้เพราะรักษาต่างกัน กลุ่ม uncomplicated เลือกไม่ผ่าได้ {cmp:tx2}กลุ่ม complicated ควรผ่า จึงห้ามเผลอให้แค่ antibiotic {cmp:pro2}ยกเว้นรายที่เป็น abscess หรือ phlegmon ซึ่งมีหัวข้อแยกต่างหาก','{cmp:tx}The distinction matters because treatment differs. Uncomplicated disease may avoid surgery. {cmp:tx2}Complicated disease should have surgery, so do not treat it with antibiotics alone by mistake. {cmp:pro2}Abscess and phlegmon are the exception and have their own topic.')],
 ['n',BI('{seq:a1|seq:a2|seq:a3|seq:a4}เดิมสอนกันว่าทุกรายจะไล่ไปจนทะลุถ้าไม่ผ่า ตอนนี้ไม่เชื่อแบบนั้นแล้ว หลักฐานชี้ว่าสองแบบนี้น่าจะเป็นคนละกลไก ไม่ใช่โรคเดียวที่ค่อย ๆ แย่ลง','{seq:a1|seq:a2|seq:a3|seq:a4}The old teaching was that every case marches on to perforation without surgery. That is no longer believed. The two forms seem to have different mechanisms, not one disease getting steadily worse.')],
 ['b',BI('{cmp:sgn2}Abscess, free air, free fluid และ appendicolith ชี้ไปทาง complicated {cmp:sgn}แต่ไม่มีสิ่งเหล่านี้ก็ยังตัด complicated ออกไม่ได้','{cmp:sgn2}Abscess, free air, free fluid and an appendicolith point to complicated disease. {cmp:sgn}Their absence does not rule it out.')],
-['b',BI('{f3:a}ตัวอย่างในเล่ม รายนี้เป็น abscess ข้าง appendix {f3:c}ส่วนรายนี้เป็น phlegmon ทั้งสองรายอยู่ในกลุ่ม complicated','{f3:a}Two examples from the book: this patient has an abscess beside the appendix, {f3:c}and this one has a phlegmon. Both count as complicated.')],
+['b',BI('{f3:a}ดูสองตัวอย่าง รายนี้เป็น abscess ข้าง appendix {f3:c}ส่วนรายนี้เป็น phlegmon ทั้งสองรายอยู่ในกลุ่ม complicated','{f3:a}Look at two examples. This patient has an abscess beside the appendix, {f3:c}and this one has a phlegmon. Both count as complicated.')],
 ['n',BI('{cmp:all}มี score ชื่อ SAS-US กับ SAS-CT ที่รวมอาการ lab และภาพ ช่วย rule out complicated ได้ดี แต่ยังรอ external validation','{cmp:all}Two scores, SAS-US and SAS-CT, combine clinical, lab and imaging findings. They rule out complicated disease well but still await external validation.')]]},
 
 unc:{views:['rx','tri'],text:[
@@ -336,7 +436,7 @@ com:{views:['cpl'],text:[
 
 abs:{views:['absD','f3','absF'],text:[
 ['b',BI('{absD:abs}Abscess คือโพรงหนองที่ระบายได้ {absD:phl}Phlegmon คือก้อนอักเสบที่ไม่มีอะไรให้ระบาย {absF:ct}แยกสองอย่างนี้จาก CT ก่อน','{absD:abs}An abscess is a cavity of pus that can be drained. {absD:phl}A phlegmon is an inflamed mass with nothing to drain. {absF:ct}Tell them apart on CT first.')],
-['b',BI('{f3:a}ดู abscess จริง คนไข้ปวดท้องมา 2 สัปดาห์และคลำได้ก้อน CT ตัดขวางเห็นโพรงกว้างราว 4 ถึง 5 เซนติเมตร {f3:b}ตัดแบบ coronal เห็นโพรงเดียวกันอีกมุม รายนี้หายด้วย percutaneous drainage กับ antibiotic','{f3:a}Here is a real abscess. The patient had 2 weeks of abdominal pain and a palpable mass. The cross-section shows a cavity about 4 to 5 centimeters wide. {f3:b}The coronal view shows the same cavity from another side. Percutaneous drainage and antibiotics cured it.')],
+['b',BI('{f3:a}ตัวอย่าง abscess คนไข้ปวดท้องมา 2 สัปดาห์และคลำได้ก้อน ภาพวาด CT ตัดขวางเห็นโพรงหนองข้าง appendix {f3:b}ตัดแบบ coronal เห็นโพรงเดียวกันอีกมุม รายนี้หายด้วย percutaneous drainage กับ antibiotic','{f3:a}Here is an abscess. The patient had 2 weeks of abdominal pain and a palpable mass. The drawing of the CT cross-section shows the cavity of pus beside the appendix. {f3:b}The coronal view shows the same cavity from another side. Percutaneous drainage and antibiotics cured it.')],
 ['b',BI('{f3:c}รายนี้เป็น phlegmon คือก้อนอักเสบที่ไม่มีโพรง หายด้วย antibiotic อย่างเดียว {f3:bl}สังเกตว่าก้อนเบียด bladder ด้วย','{f3:c}This one is a phlegmon, an inflamed mass without a cavity, and antibiotics alone cured it. {f3:bl}Notice how the mass presses on the bladder.')],
 ['b',BI('{absF:phl}ถ้าเป็น phlegmon {absF:pab}ให้ antibiotic 4 ถึง 7 วัน ถ้าไม่ดีขึ้น ทำภาพซ้ำ เพราะอาจกลายเป็น abscess ที่ระบายได้แล้ว','{absF:phl}For a phlegmon, {absF:pab}give antibiotics for 4 to 7 days. If there is no improvement, image again, since a drainable abscess may have formed.')],
 ['b',BI('{absF:dr}ถ้าเป็น abscess ถามก่อนว่าเจาะผ่านภาพได้ไหม {absD:drn}ถ้าได้ ใส่ drain {absF:yes}แล้วให้ antibiotic ต่ออีก 4 วันหลังคุมแหล่งติดเชื้อได้','{absF:dr}For an abscess, ask whether it can be drained under imaging. {absD:drn}If so, place a drain {absF:yes}and continue antibiotics for 4 days once the source is controlled.')],
@@ -366,16 +466,16 @@ rare:{views:['stp','rar'],text:[
 op:{views:['ovl','inc','f5','anaA'],text:[
 ['b',BI('{ovl:gen}หลักฐานตอนนี้หนุนแบบ laparoscopic {ovl:wou}แผลแทรกซ้อนน้อยกว่า ปวดน้อยกว่า {ovl:rec}ฟื้นเร็วกว่าเล็กน้อย {ovl:who}และใช้ได้ทั้งใน complicated คนสูงอายุ และคนท้อง','{ovl:gen}The evidence now favors laparoscopy. {ovl:wou}Wound problems and pain are less, {ovl:rec}recovery is slightly shorter, {ovl:who}and it works in complicated disease, the elderly and pregnancy.')],
 ['n',BI('{ovl:abs}ข้อที่ต้องจำไว้คือ intraabdominal abscess ใกล้เคียงกันหรือสูงกว่าเล็กน้อย {ovl:loo}ข้อดีที่แผลเล็กให้ไม่ได้ คือได้มองทั้งท้อง','{ovl:abs}Remember that intraabdominal abscess is similar or slightly more common. {ovl:loo}What a small open wound cannot give you is a view of the whole abdomen.')],
-['b',BI('{inc:mcb}ถ้าทำแบบ open เลือกแผลเฉียงแหวกกล้ามเนื้อแบบ McArthur-McBurney {inc:rkd}แผลขวางแบบ Rockey-Davis {inc:mid}หรือ midline สั้น ๆ {f5:inc}ในภาพของเล่ม เส้นประสามเส้นคือแผลทั้งสามแบบนี้','{inc:mcb}For open surgery, choose the oblique muscle-splitting McArthur-McBurney incision, {inc:rkd}the transverse Rockey-Davis, {inc:mid}or a short midline. {f5:inc}In the book’s figure, the three dashed lines are these three incisions.')],
+['b',BI('{inc:mcb}ถ้าทำแบบ open เลือกแผลเฉียงแหวกกล้ามเนื้อแบบ McArthur-McBurney {inc:rkd}แผลขวางแบบ Rockey-Davis {inc:mid}หรือ midline สั้น ๆ {f5:inc}ในภาพทีละขั้น เส้นประสามเส้นคือแผลทั้งสามแบบนี้','{inc:mcb}For open surgery, choose the oblique muscle-splitting McArthur-McBurney incision, {inc:rkd}the transverse Rockey-Davis, {inc:mid}or a short midline. {f5:inc}In the step-by-step drawing, the three dashed lines are these three incisions.')],
 ['b',BI('{anaA:tae}จับ cecum ที่ taeniae ดึงขึ้นมาในแผลจนเห็นโคน {f5:mes}หนีบ mesoappendix แล้วแบ่งพร้อม appendiceal artery {f5:lig}จากนั้นตัดด้วย stapler หรือ crush เหนือโคนนิดหนึ่งแล้วผูกด้วยไหมละลาย','{anaA:tae}Grasp the cecum by its taeniae and bring it into the wound until you see the base. {f5:mes}Clamp the mesoappendix and divide it with the appendiceal artery. {f5:lig}Then divide with a stapler, or crush just above the base and tie with an absorbable ligature.')],
 ['n',BI('{f5:pur}Stump จะจี้ หรือเย็บ purse-string หรือ Z stitch รอบ ๆ {f5:inv}แล้วฝังเข้าไปก็ได้ {f5:lig}แต่ผูกธรรมดาเป็นวิธีที่แนะนำมากกว่า','{f5:pur}The stump can be cauterized, or stitched around with a purse-string or Z stitch {f5:inv}and turned in, {f5:lig}but simple ligation is preferred.')],
-['n',BI('{f5:sup}ภาพเดียวกันมีจุดสังเกตรอบ cecum ด้วย superior ileocecal recess อยู่เหนือ ileum {f5:inf}inferior ileocecal recess อยู่ใต้ ileum {f5:fold}ติดกับ ileocecal fold {f5:aca}ส่วน anterior cecal artery พาดอยู่หน้า cecum {f5:cec}ซึ่งเป็นที่ที่ appendix ออกมา','{f5:sup}The same figure marks the landmarks around the cecum. The superior ileocecal recess lies above the ileum, {f5:inf}the inferior ileocecal recess lies below it, {f5:fold}next to the ileocecal fold. {f5:aca}The anterior cecal artery runs over the front of the cecum, {f5:cec}where the appendix arises.')]]},
+['n',BI('{f5:sup}ภาพเดียวกันมีจุดสังเกตรอบ cecum ด้วย superior ileocecal recess อยู่เหนือ ileum {f5:inf}inferior ileocecal recess อยู่ใต้ ileum {f5:fold}ติดกับ ileocecal fold {f5:aca}ส่วน anterior cecal artery พาดอยู่หน้า cecum {f5:cec}ซึ่งเป็นที่ที่ appendix ออกมา','{f5:sup}The same drawing marks the landmarks around the cecum. The superior ileocecal recess lies above the ileum, {f5:inf}the inferior ileocecal recess lies below it, {f5:fold}next to the ileocecal fold. {f5:aca}The anterior cecal artery runs over the front of the cecum, {f5:cec}where the appendix arises.')]]},
 
 lap:{views:['prt','lap','f6'],text:[
 ['b',BI('{prt:bla}ทำ bladder ให้ว่างก่อน จะสวนหรือให้ปัสสาวะก่อนเข้าห้องก็ได้ {prt:team}นอนหงาย กางแขนขวา เก็บแขนซ้าย ศัลยแพทย์กับผู้ช่วยยืนฝั่งซ้าย','{prt:bla}Empty the bladder first, by catheter or by voiding just before. {prt:team}The patient lies supine, right arm out and left arm tucked, with the surgeon and assistant on the left.')],
 ['b',BI('{prt:cam}เข้าท้องด้วย open Hasson หรือ optical trocar {prt:llq}port ทำงานอันแรกอยู่ left lower quadrant {prt:spu}อันที่สองอยู่ suprapubic {prt:sup}หรือ midline เหนือสะดือ ตามถนัด','{prt:cam}Enter with an open Hasson or an optical trocar. {prt:llq}One working port goes in the left lower quadrant. {prt:spu}The other is suprapubic {prt:sup}or in the midline above the umbilicus, as you prefer.')],
 ['b',BI('{lap:s1}ยก appendix ขึ้นด้วย atraumatic grasper {lap:s2}แบ่ง mesoappendix ด้วย stapler, LigaSure หรือ harmonic {lap:s3}ปิดและตัดโคนด้วย stapler หรือ Endoloop {lap:s4}ใส่ถุงแล้วเอาออก','{lap:s1}Lift the appendix with an atraumatic grasper. {lap:s2}Divide the mesoappendix with a stapler, LigaSure or harmonic scalpel. {lap:s3}Secure and divide the base with a stapler or Endoloops. {lap:s4}Put it in a bag and take it out.')],
-['b',BI('{f6:a}ภาพจริงจากกล้อง ยก appendix ขึ้นก่อน {f6:mes}แผ่นที่ขึงอยู่คือ mesoappendix {f6:b}แบ่งด้วย harmonic scalpel {f6:c}รัดโคนด้วย Endoloop {f6:d}หลังเอา appendix ออกแล้ว เหลือ stump ที่ผูกไว้','{f6:a}Now the real camera views. First the appendix is lifted. {f6:mes}The sheet stretched beside it is the mesoappendix. {f6:b}The harmonic scalpel divides it. {f6:c}Endoloops close the base. {f6:d}Once the appendix is out, the tied stump is what remains.')],
+['b',BI('{f6:a}ดูขั้นตอนเดียวกันจากมุมกล้อง ยก appendix ขึ้นก่อน {f6:mes}แผ่นที่ขึงอยู่คือ mesoappendix {f6:b}แบ่งด้วย harmonic scalpel {f6:c}รัดโคนด้วย Endoloop {f6:d}หลังเอา appendix ออกแล้ว เหลือ stump ที่ผูกไว้','{f6:a}Now the same steps as the camera sees them. First the appendix is lifted. {f6:mes}The sheet stretched beside it is the mesoappendix. {f6:b}The harmonic scalpel divides it. {f6:c}Endoloops close the base. {f6:d}Once the appendix is out, the tied stump is what remains.')],
 ['n',BI('{lap:s3}ถ้าใช้ loop ให้สองเส้นอยู่ที่โคน เส้นที่สามอยู่ถัดออกไป กันของใน lumen หก แล้วตัดตรงกลาง','{lap:s3}With loops, two stay on the base and a third goes further out to stop spillage. Cut between them.')],
 ['n',BI('{lap:s4}ก่อนถอน trocar ดูดและล้าง pelvis ตามจำเป็น','{lap:s4}Before removing the trocars, suction and irrigate the pelvis as needed.')]]},
 
@@ -384,7 +484,7 @@ preg:{views:['prgU','prgB','prgF','f8'],text:[
 ['n',BI('{prgU:lo|prgU:up|prgU:hi}มดลูกดัน appendix สูงขึ้น จุดกดเจ็บจึงย้าย {prgU:ute}คลื่นไส้อาเจียนก็เหมือนแพ้ท้อง ส่วน WBC กับ CRP สูงเล็กน้อยได้เองในคนท้อง','{prgU:lo|prgU:up|prgU:hi}The uterus pushes the appendix up, so the tenderness moves. {prgU:ute}Nausea and vomiting look like normal pregnancy, and the white count and CRP can be slightly high on their own.')],
 ['b',BI('{prgB:com}ถ้าเป็น complicated เสี่ยง preterm labor 11% {prgB:com2}fetal loss 6% {prgB:neg}แต่ผ่าแล้วไม่ใช่ก็เสี่ยงใกล้กัน 10% {prgB:neg2}กับ 4% {prgB:unc}ต่ำสุดคือ uncomplicated 6% {prgB:unc2}กับ 2%','{prgB:com}With complicated disease, preterm labor is 11% {prgB:com2}and fetal loss 6%. {prgB:neg}A negative operation carries almost the same risk, 10% {prgB:neg2}and 4%. {prgB:unc}Uncomplicated disease has the lowest, 6% {prgB:unc2}and 2%.')],
 ['b',BI('{prgF:per}ถ้ามี diffuse peritonitis {prgF:or}resuscitate ให้ antibiotic แล้วเข้า OR {prgF:us}ถ้าไม่มี เริ่มที่ ultrasound แบบ graded compression {prgF:mri}ไม่ชัดก็ทำ MRI ไม่ใส่ gadolinium {prgF:obs}ถ้า MRI ลบ ให้สังเกตอาการ {prgF:dlx}แย่ลงค่อยทำ diagnostic laparoscopy','{prgF:per}If there is diffuse peritonitis, {prgF:or}resuscitate, give antibiotics and go to the OR. {prgF:us}If not, start with graded compression ultrasound. {prgF:mri}If it is unclear, do an MRI without gadolinium. {prgF:obs}If MRI is negative, observe. {prgF:dlx}If she gets worse, do a diagnostic laparoscopy.')],
-['b',BI('{f8:app}ตัวอย่าง MRI ตัดขวางในคนท้อง ตรงนี้คือ appendix ที่หนาตัว {f8:ute}ข้าง ๆ คือมดลูกกับเด็กในครรภ์','{f8:app}Here is an MRI cross-section in a pregnant patient. This is the thickened appendix. {f8:ute}Beside it is the uterus with the fetus.')],
+['b',BI('{f8:app}ภาพวาด MRI ตัดขวางในคนท้อง ตรงนี้คือ appendix ที่หนาตัว {f8:ute}ข้าง ๆ คือมดลูกกับเด็กในครรภ์','{f8:app}This drawing shows an MRI cross-section in a pregnant patient. This is the thickened appendix. {f8:ute}Beside it is the uterus with the fetus.')],
 ['n',BI('{prgF:mri}การใช้ MRI ลด negative appendectomy ได้ 47% โดยอัตราทะลุไม่ได้เพิ่มขึ้นชัดเจน ถ้าไม่มี MRI ใช้ CT ได้ โดยคุยเรื่องความเสี่ยงซึ่งน้อยมาก ใช้รังสีต่ำที่สุด และเลี่ยง IV contrast','{prgF:mri}Using MRI cut negative appendectomies by 47% without a significant rise in perforation. If MRI is not available, CT can be used after explaining the risk, which is minimal, with the lowest dose possible and no IV contrast.')],
 ['b',BI('{prgU:por}ผ่าแบบ laparoscopic ได้และปลอดภัยถ้าชำนาญ ให้ดูความสูงของมดลูกก่อนเลือกจุดเข้าและจุดลง trocar','{prgU:por}Laparoscopic surgery is safe in experienced hands. Check the height of the uterus before choosing the entry and trocar sites.')]]},
 
@@ -397,7 +497,7 @@ neo:{views:['neoC','risk','muc','f9'],text:[
 ['b',BI('{neoC:all}เนื้องอกของ appendix พบน้อย ราว 6 ต่อล้านคนต่อปี แต่ใน specimen ที่ตัดออกมาเจอได้ถึง 3.7% {neoC:epi|neoC:nen|neoC:non}จึงต้องส่ง pathology ทุกราย','{neoC:all}Neoplasms of the appendix are rare, about 6 per million a year, but up to 3.7% of appendectomy specimens contain one. {neoC:epi|neoC:nen|neoC:non}So send every specimen to pathology.')],
 ['b',BI('{risk:age}สงสัยมากขึ้นเมื่ออายุเกิน 40 หรือภูมิคุ้มกันต่ำ {risk:abs}หรือมี abscess หรือ phlegmon {muc:dia}ใน CT ให้ดู lumen ที่กว้างเกิน 2 เซนติเมตร {muc:cal}ผนังมี calcification {risk:ct}และไม่มี fat stranding','{risk:age}Suspect one more when the patient is over 40 or immunocompromised, {risk:abs}or has an abscess or phlegmon. {muc:dia}On CT, look for a lumen over 2 centimeters, {muc:cal}a calcified wall, {risk:ct}and no fat stranding.')],
 ['b',BI('{muc:muc}Mucocele คือ appendix ที่โป่งเต็มไปด้วย mucus เป็นแค่คำบรรยาย ไม่ใช่ diagnosis มีได้ทั้ง benign และเนื้องอก {muc:rup}มองด้วยตาแยกไม่ออก จึงห้ามทำแตก เพราะ mucin จะกระจายใน peritoneum','{muc:muc}A mucocele is an appendix distended with mucus. It is a description, not a diagnosis, and may be benign or neoplastic. {muc:rup}The eye cannot tell which, so never let it rupture, because mucin would seed the peritoneum.')],
-['b',BI('{f9:muc}ใน CT จริง mucocele คือ appendix ที่โป่งเป็นก้อนรี ข้างในเป็น mucus','{f9:muc}On a real CT, the mucocele is an appendix dilated into an oval mass and filled with mucus.')],
+['b',BI('{f9:muc}ในภาพวาด CT mucocele คือ appendix ที่โป่งเป็นก้อนรี ข้างในเป็น mucus','{f9:muc}On CT, drawn here, the mucocele is an appendix dilated into an oval mass and filled with mucus.')],
 ['b',BI('{muc:per}ระหว่างผ่า มองหา mucin หรือ nodule ที่ peritoneum ถ้าเจอ ให้ biopsy ส่งตรวจ','{muc:per}During surgery, look for mucin or nodules on the peritoneum. If you find any, biopsy them.')],
 ['n',BI('{risk:all}เมื่อ pathology ยืนยันแล้ว ให้ทำ colonoscopy หารอยโรคร่วมใน colon ทำ CT หรือ MRI ของท้องกับ pelvis และเข้า tumor board','{risk:all}Once pathology confirms it, do a colonoscopy for synchronous disease, a CT or MRI of the abdomen and pelvis, and take the case to a tumor board.')]]},
 
@@ -417,7 +517,7 @@ net:{views:['netP','netB','netF'],text:[
 
 pmp:{views:['pmpV','f10','pmpB'],text:[
 ['b',BI('{pmpV:src}เริ่มจาก tumor ที่สร้าง mucin ทะลุผนัง appendix {pmpV:muc}เซลล์กับ mucin กระจายจนเป็น mucinous ascites ต้นเหตุที่พบบ่อยที่สุดคือ LAMN','{pmpV:src}It begins when a mucin-producing tumor breaks through the appendix. {pmpV:muc}Cells and mucin spread and form mucinous ascites. The most common source is LAMN.')],
-['b',BI('{f10:top}ใน CT จริง ท้องส่วนบนเต็มไปด้วย mucinous ascites {f10:liv}มีทั้งข้างตับ {f10:bot}และท้องส่วนล่างก็แทรกอยู่รอบลำไส้','{f10:top}On a real CT, mucinous ascites fills the upper abdomen, {f10:liv}also beside the liver, {f10:bot}and lower down it lies around the bowel.')],
+['b',BI('{f10:top}ในภาพวาด CT ท้องส่วนบนเต็มไปด้วย mucinous ascites {f10:liv}มีทั้งข้างตับ {f10:bot}และท้องส่วนล่างก็แทรกอยู่รอบลำไส้','{f10:top}On CT, drawn here, mucinous ascites fills the upper abdomen, {f10:liv}also beside the liver, {f10:bot}and lower down it lies around the bowel.')],
 ['b',BI('{pmpV:crs}รักษาด้วย cytoreductive surgery ร่วมกับ HIPEC คือเก็บก้อนออกให้หมดเท่าที่ทำได้ แล้วให้ chemotherapy อุ่นใน peritoneum','{pmpV:crs}Treatment is cytoreductive surgery with HIPEC: remove all visible disease as far as possible, then give heated chemotherapy inside the peritoneum.')],
 ['b',BI('{pmpB:low}กลุ่ม low grade มี 5-year survival 62.5% {pmpB:fav}ถ้า biology ดีและเก็บออกได้หมด อาจถึง 80 ถึง 90% {pmpB:hig}กลุ่ม high grade เหลือ 37.7%','{pmpB:low}Low-grade disease has a 5-year survival of 62.5%. {pmpB:fav}With favorable biology and complete cytoreduction it may reach 80 to 90%. {pmpB:hig}High-grade disease falls to 37.7%.')],
 ['n',BI('{pmpB:all}ผลขึ้นกับสามอย่าง คือชนิดของเซลล์ ปริมาณโรค และเก็บออกได้หมดแค่ไหน {pmpV:muc}ถ้าก้อนสร้าง mucin น้อย จะเรียกว่า peritoneal carcinomatosis แทน ภาพถ่ายมักประเมินโรคต่ำไป จึงมักต้องส่องกล้องดูก่อนตัดสินใจ','{pmpB:all}Outcome depends on three things: histology, the amount of disease, and how completely it is removed. {pmpV:muc}If the tumor makes little mucin, the term is peritoneal carcinomatosis. Imaging often underestimates it, so diagnostic laparoscopy is often needed before deciding.')]]},
@@ -439,3 +539,7 @@ recall:{recall:[
 
 Book.add("ch94",{topics,views:GV,labels:GL,names:GN,titles:GT,new2:own,credits});
 }
+// Words made a little smaller so they stay inside their boxes: {picture:{number of the text:size factor}}, applied by Stage.refit
+Book.data.ch94.fit=Object.assign(Book.data.ch94.fit||{},{"netF":{"7":0.95,"8":0.95}});
+// Arrow tips moved off the words, inside the picture and next to their part (measured on the finished pages, phone and desktop)
+{const L=Book.data.ch94.labels,T={"bug:pse":[405,164],"bug:kle":[374,271],"bug:ent":[364,385],"cov:gne":[169,172],"sgn:obt":[535,848],"ddx:chi":[126,92],"ddx:fem":[129,195],"lab:wbc":[99,184],"lab:ua":[99,244],"sco:alv":[139,172],"us:flu":[630,512],"us:nor":[206,292],"cpl:op":[119,75],"cpl:pos":[119,338],"absF:ct":[432,73],"f3:bl":[860,287],"absF:pab":[565,273],"nor:ser":[159,133],"nor:mes":[159,192],"rar:nop":[128,201],"f5:aca":[452,203],"f5:cec":[429,391],"prt:llq":[597,597],"prgU:ute":[415,485],"prgU:lo":[177,599],"prgB:com":[590,75],"prgB:neg":[591,232],"prgB:unc":[521,419],"prgF:per":[417,32],"prgF:or":[190,104],"prgF:us":[519,111],"spc:thi":[338,225],"risk:abs":[149,222],"neoT:ade":[180,93],"neoT:mad":[183,252],"neoT:gob":[174,340]};for(const k in T)if(L[k])L[k]=[L[k][0],T[k][0],T[k][1],L[k][3]]}
