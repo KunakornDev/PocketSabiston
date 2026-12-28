@@ -694,7 +694,7 @@ topics.exits={views:["way"],text:[
 topics.bladder={views:["cys"],text:[
  ['b',BI('{cys:amy}การระบายลง bladder มีข้อดีใหญ่ข้อหนึ่ง คือวัด amylase ในปัสสาวะเป็น marker ของ rejection ได้','{cys:amy}Bladder drainage had one big advantage. Amylase could be measured in the urine as a marker of rejection.')],
  ['n',BI('{cys:amy}ซึ่งสำคัญมากในยุคที่ acute rejection ยังเกิด 50% ถึง 70% หรือมากกว่าในปีแรก','{cys:amy}That mattered when acute rejection still struck 50% to 70% or more of grafts in the first year.')],
- ['b',BI('{cys:uti}แต่ bladder ไม่ใช่ทางออกตามธรรมชาติของ enzyme ผู้ป่วยจึงเกิด urinary infection {cys:bur}chemical cystitis กับ urethritis {cys:aci}และ refractory acidosis','{cys:uti}But the bladder is not a natural outlet for enzymes. Patients developed urinary infections, {cys:bur}chemical cystitis and urethritis, {cys:aci}and refractory acidosis.')],
+ ['b',BI('{cys:uti}แต่ bladder ไม่ใช่ทางออกตามธรรมชาติของ enzyme ผู้ป่วยจึงเกิด urinary infection, {cys:bur}chemical cystitis กับ urethritis {cys:aci}และ refractory acidosis','{cys:uti}But the bladder is not a natural outlet for enzymes. Patients developed urinary infections, {cys:bur}chemical cystitis and urethritis, {cys:aci}and refractory acidosis.')],
  ['b',BI('{cys:con}หลายคนต้องผ่าตัดอีกครั้งเพื่อย้ายทางระบายไปที่ลำไส้','{cys:con}Many needed another operation to move the drainage to the bowel.')]]};src.bladder=1;
 topics.vein={views:["vei"],text:[
  ['b',BI('{vei:por}Portal drainage ส่ง insulin ไปตับก่อนเหมือนร่างกายปกติ {vei:sys}ส่วน systemic drainage ส่งตรงเข้า vena cava','{vei:por}Portal drainage sends insulin to the liver first, as in a normal body. {vei:sys}Systemic drainage sends it straight into the vena cava.')],
@@ -1041,7 +1041,7 @@ topics.biopsy={views:["bxr"],text:[
 topics.banff={views:["ban", "fib"],text:[
  ['b',BI('{ban:n1}ระบบ Banff แบ่งผล biopsy เป็นเจ็ดกลุ่ม สองกลุ่มแรกคือปกติ {ban:n2}และ indeterminate','{ban:n1}The Banff system sorts every biopsy into seven groups. The first two are normal {ban:n2}and indeterminate.')],
  ['b',BI('{ban:n3}T-cell-mediated {ban:n4}และ antibody-mediated rejection แต่ละแบบมี grade I ถึง III และแบบ chronic active','{ban:n3}T-cell-mediated {ban:n4}and antibody-mediated rejection each have grades I to III, plus a chronic active form.')],
- ['n',BI('{ban:n5}ที่เหลือคือ graft fibrosis {ban:n6}islet pathology {ban:n7}และรอยโรคอื่น','{ban:n5}The rest are graft fibrosis, {ban:n6}islet disease, {ban:n7}and any other lesion.')],
+ ['n',BI('{ban:n5}ที่เหลือคือ graft fibrosis, {ban:n6}islet pathology {ban:n7}และรอยโรคอื่น','{ban:n5}The rest are graft fibrosis, {ban:n6}islet disease, {ban:n7}and any other lesion.')],
  ['b',BI('{fib:s1}Fibrosis แบ่งตามสัดส่วนพังผืดใน core ระยะ I น้อยกว่า 30% {fib:s2}ระยะ II 30% ถึง 60% {fib:s3}ระยะ III มากกว่า 60%','{fib:s1}Fibrosis is staged by how much of the core is scar. Stage I is under 30%, {fib:s2}stage II is 30% to 60%, {fib:s3}and stage III is over 60%.')]]};src.banff=1;
 topics.rejtx={views:["rtx"],text:[
  ['b',BI('{rtx:fir}ครั้งแรกหรือแบบเบา หรือ biopsy เป็น grade I ให้ steroid pulse และเก็บ T-cell-depleting antibody ไว้ก่อน','{rtx:fir}A first or mild episode, or a biopsy showing grade I, gets steroid pulses. T-cell-depleting antibodies are saved for later.')],
@@ -1080,7 +1080,7 @@ topics.future={views:["fu1", "fu2"],text:[
  ['b',BI('{fu1:rob}Robotic surgery อาจลดความปวดและวันนอนโรงพยาบาล {fu1:ai}AI อาจช่วยวินิจฉัยและจับคู่ donor ได้ดีขึ้น','{fu1:rob}Robotic surgery may reduce pain and shorten the stay. {fu1:ai}Artificial intelligence may improve diagnosis and donor matching.')],
  ['b',BI('{fu1:per}Machine perfusion อาจเก็บตับอ่อนได้นานขึ้นและทดสอบก่อนใช้ {fu1:nrp}Regional perfusion อาจเพิ่ม graft จาก DCD donor','{fu1:per}Machine perfusion may store a pancreas longer and test it before use. {fu1:nrp}Regional perfusion may bring more grafts from donors after circulatory death.')],
  ['n',BI('{fu2:dru}Costimulation blockade {fu2:tre}และ regulatory T cell อาจทำให้ใช้ยาน้อยลงได้','{fu2:dru}Costimulation blockade {fu2:tre}and regulatory T cells may allow lighter drug regimens.')],
- ['n',BI('{fu2:xen}แหล่งเนื้อเยื่อใหม่คืออวัยวะจากสัตว์ {fu2:ste}islet จาก stem cell {fu2:enc}encapsulated islet {fu2:pri}และวันหนึ่งอาจเป็นตับอ่อนที่ผลิตขึ้นเอง','{fu2:xen}New sources of tissue include other species, {fu2:ste}islets grown from stem cells, {fu2:enc}encapsulated islets, {fu2:pri}and one day a manufactured pancreas.')]]};src.future=1;
+ ['n',BI('{fu2:xen}แหล่งเนื้อเยื่อใหม่คืออวัยวะจากสัตว์ {fu2:ste}islet จาก stem cell, {fu2:enc}encapsulated islet {fu2:pri}และวันหนึ่งอาจเป็นตับอ่อนที่ผลิตขึ้นเอง','{fu2:xen}New sources of tissue include other species, {fu2:ste}islets grown from stem cells, {fu2:enc}encapsulated islets, {fu2:pri}and one day a manufactured pancreas.')]]};src.future=1;
 
 // ---------- notes and review ----------
 topics.notes={text:[

@@ -609,17 +609,17 @@ topics.life={views:["life"],text:[
  ['n',BI('{life:soc}และทำให้ถูกกีดกันหรือถูกเลือกปฏิบัติทางสังคมได้','{life:soc}They can also lead to social exclusion and discrimination.')]]};src.life=1;
 topics.step={views:["step"],text:[
  ['b',BI('{step:she}ผู้ที่เหมาะสมมี impaired awareness of hypoglycemia (IAH) และ severe hypoglycemic episode (SHE) ซ้ำ ๆ','{step:she}Suitable candidates have impaired awareness of hypoglycemia (IAH) and recurrent severe hypoglycemic episodes (SHEs).')],
- ['n',BI('{step:edu}ก่อนอื่นต้องผ่านการดูแลเป็นขั้น: ความรู้เรื่อง hypoglycemia รวม behavioral therapy {step:ana}insulin analogue {step:tec}และ diabetes technology','{step:edu}They first go through structured steps: hypoglycemia-specific education with behavioral therapies, {step:ana}insulin analogues, {step:tec}and diabetes technologies.')],
+ ['n',BI('{step:edu}ก่อนอื่นต้องผ่านการดูแลเป็นขั้น: ความรู้เรื่อง hypoglycemia รวม behavioral therapy, {step:ana}insulin analogue {step:tec}และ diabetes technology','{step:edu}They first go through structured steps: hypoglycemia-specific education with behavioral therapies, {step:ana}insulin analogues, {step:tec}and diabetes technologies.')],
  ['n',BI('{step:sup}ทุกขั้นอยู่ในการดูแลของ specialist hypoglycemia service','{step:sup}A specialist hypoglycemia service supervises every step.')],
  ['b',BI('{step:door}ถ้ายังมี SHE อยู่ จึงพิจารณา islet หรือ pancreas transplantation','{step:door}If severe episodes still persist, an islet or pancreas transplant is reasonable.')]]};src.step=1;
 topics.iak={views:["iak"],text:[
  ['b',BI('{iak:yrs}เป็น type 1 diabetes มาอย่างน้อย 5 ปี {iak:kid}มี kidney transplant ที่ stable {iak:cp}และไม่มี stimulated C-peptide','{iak:yrs}Type 1 diabetes for at least 5 years, {iak:kid}a stable kidney transplant, {iak:cp}and no stimulated C-peptide.')],
  ['n',BI('{iak:cp}C-peptide ถูกสร้างพร้อม insulin ถ้ากระตุ้นแล้วไม่มี แปลว่าไม่เหลือ beta cell ที่ทำงาน (เหตุผลนี้เป็นความรู้พื้นฐาน ไม่ได้มาจากเล่ม)','{iak:cp}C-peptide is made together with insulin. If none appears after stimulation, no working beta cells are left. This reason is background, not from the book.')],
  ['b',BI('{iak:iah}ผู้ป่วยมี IAH {iak:she}และมี SHE ภายในปีที่ผ่านมา ทั้งที่ได้รับการดูแลจาก endocrinologist หรือ diabetologist','{iak:iah}The person has impaired awareness of hypoglycemia, {iak:she}and has had severe episodes within the past year despite care from an endocrinologist or diabetologist.')],
- ['n',BI('{iak:hba}ผู้ที่คุมน้ำตาลให้ได้และคงไว้ไม่ได้โดยไม่เกิดน้ำตาลต่ำก็เหมาะสม ในเล่มพิมพ์เป้าหมาย HbA1c ว่า ≥7.5% ซึ่งมีข้อสังเกตในหมายเหตุ','{iak:hba}Also suitable are people who cannot reach and keep glycemic control without lows. The book prints the HbA1c goal as ≥7.5%, a sign that is questioned in the notes.')]]};src.iak='*';
+ ['n',BI('{iak:hba}ผู้ที่คุมน้ำตาลให้ได้และคงไว้ไม่ได้โดยไม่เกิดน้ำตาลต่ำก็เหมาะสม ในเล่มพิมพ์เป้าหมาย HbA1c ว่า 7.5% ขึ้นไป ซึ่งมีข้อสังเกตในหมายเหตุ','{iak:hba}Also suitable are people who cannot reach and keep glycemic control without lows. The book prints the HbA1c goal as 7.5% or higher, a sign that is questioned in the notes.')]]};src.iak='*';
 topics.noti={views:["noti"],text:[
  ['b',BI('{noti:bmi}Body mass index (BMI) เกิน 30 เป็นข้อเสียต่อการปลูกถ่าย','{noti:bmi}A body mass index above 30 counts against the transplant.')],
- ['b',BI('{noti:gfr}Glomerular filtration rate (GFR) ≤40 ก็เช่นกัน','{noti:gfr}So does a glomerular filtration rate of 40 or lower.')],
+ ['b',BI('{noti:gfr}Glomerular filtration rate (GFR) ไม่เกิน 40 ก็เช่นกัน','{noti:gfr}So does a glomerular filtration rate of 40 or lower.')],
  ['b',BI('{noti:pra}ประวัติ panel-reactive antibody (PRA) เกิน 50% แปลว่าระบบภูมิคุ้มกันถูกกระตุ้นไว้แล้ว','{noti:pra}A history of panel-reactive antibodies above 50% means the immune system is already primed.')],
  ['b',BI('{noti:hla}Anti-HLA antibody ต่อ kidney donor เป็นอันตรายต่อไตที่ปลูกไว้แล้ว','{noti:hla}Anti-HLA antibodies against the kidney donor threaten the kidney that is already there.')],
  ['n',BI('{noti:com}Comorbidity ที่สำคัญก็เป็นข้อเสียเช่นกัน {noti:sum}ในเล่มใช้คำว่าไม่ใช่ candidate ในอุดมคติ','{noti:com}Significant comorbidities also count against it. {noti:sum}The book calls these patients not ideal.')]]};src.noti=1;
@@ -643,7 +643,7 @@ topics.part={views:["part"],text:[
  ['n',BI('{part:non}ถ้าไม่เหลือการทำงานเลย ปัญหาเดิมก็กลับมา กราฟในภาพมาจากแบบจำลองง่าย ๆ ไม่ใช่ข้อมูลผู้ป่วย','{part:non}Without any function, the old problem returns. The curves here come from a simple model, not from patients.')]]};src.part=1;
 topics.cit7={views:["cit7"],text:[
  ['n',BI('{cit7:ppl}CIT-07 รับผู้ใหญ่ที่เป็น type 1 diabetes 48 คน จาก 8 ศูนย์ในอเมริกาเหนือ','{cit7:ppl}CIT-07 enrolled 48 adults with type 1 diabetes at eight centers in North America.')],
- ['b',BI('{cit7:tim}Primary end point มีสองส่วนและต้องได้ทั้งคู่ {cit7:hba}HbA1c <7% ที่ 1 ปี {cit7:she}และไม่มี SHE ตั้งแต่ day 28 ถึง day 365','{cit7:tim}The primary end point had two parts, and both had to be met. {cit7:hba}HbA1c below 7% at 1 year, {cit7:she}and no severe hypoglycemia from day 28 to day 365.')],
+ ['b',BI('{cit7:tim}Primary end point มีสองส่วนและต้องได้ทั้งคู่ {cit7:hba}HbA1c ต่ำกว่า 7% ที่ 1 ปี {cit7:she}และไม่มี SHE ตั้งแต่ day 28 ถึง day 365','{cit7:tim}The primary end point had two parts, and both had to be met. {cit7:hba}HbA1c below 7% at 1 year, {cit7:she}and no severe hypoglycemia from day 28 to day 365.')],
  ['b',BI('{cit7:ppl}ผู้เข้าร่วม 87.5% ทำได้ตามนี้','{cit7:ppl}It was met by 87.5% of the participants.')]]};src.cit7=1;
 topics.euro={views:["euro"],text:[
  ['n',BI('{euro:grp}Multicenter randomized controlled trial จากยุโรปแบ่งผู้ป่วย 50 คนเป็นสองกลุ่ม','{euro:grp}A European multicenter randomized trial assigned 50 patients to two groups.')],
@@ -740,7 +740,7 @@ topics.sumup={views:["sumv"],text:[
  ['n',BI('{sumv:hop}ผู้เขียนคาดว่า islet transplantation จะมีบทบาทสำคัญในการดูแล type 1 diabetes','{sumv:hop}The authors expect islets to take an important role in the care of type 1 diabetes.')]]};src.sumup=1;
 topics.notes={views:["nts"],text:[
  ['n',BI('{nts:pct}ข้อเหล่านี้ผู้สรุปเพิ่มเอง ผลสำเร็จของ phase III trial หลักเขียนว่า 87% ในที่หนึ่ง และ 87.5% ในอีกที่','{nts:pct}These points were added by the summarizer. The success rate of the main phase III trial is printed as 87% in one place and 87.5% in another.')],
- ['b',BI('{nts:hba}เกณฑ์ islet after kidney พิมพ์เป้าหมาย HbA1c ว่า ≥7.5% แต่เป้าหมายการรักษาควรเป็นเพดานบน เครื่องหมายจึงน่าจะกลับกัน','{nts:hba}For islets after kidney, the HbA1c goal is printed as ≥7.5%. A treatment goal should be an upper limit, so the sign looks reversed.')],
+ ['b',BI('{nts:hba}เกณฑ์ islet after kidney พิมพ์เป้าหมาย HbA1c ว่า 7.5% ขึ้นไป แต่เป้าหมายการรักษาควรเป็นเพดานบน เครื่องหมายจึงน่าจะกลับกัน','{nts:hba}For islets after kidney, the HbA1c goal is printed as 7.5% or higher. A treatment goal should be an upper limit, so the sign looks reversed.')],
  ['n',BI('{nts:abb}Islet transplant alone ย่อว่า ITA เกือบทั้งบท แต่บางที่เขียน IAT และใช้คำย่อ IAH โดยไม่ได้บอกคำเต็ม','{nts:abb}Islet transplant alone is shortened as ITA in most places and as IAT in others. IAH is used without being spelled out.')],
  ['n',BI('{nts:neo}Neoplasm ที่แจกแจงชนิดรวมได้ 77 จาก 189 อีก 112 ไม่ได้บอกชนิด','{nts:neo}The neoplasms listed by type add up to 77, so 112 of the 189 are not described.')],
  ['n',BI('{nts:reg}ในเล่มบอกว่า FDA อนุมัติ islet หนึ่งผลิตภัณฑ์แล้ว แต่ก็บอกว่าในสหรัฐยังเป็น investigational','{nts:reg}The text says the FDA has licensed one islet product, and also that islet transplantation in the United States remains investigational.')],
@@ -770,3 +770,5 @@ const XP=BI('ภาพเสริม','Extra picture'),XB=BI('ภาพเส�
 for(const k in topics)if(src[k])topics[k].src=[src[k]===1?XP:src[k]==='*'?XB:src[k].replace('+',' · '+XP)];
 Book.add("ch55",{topics,views:GV,labels:LB,names:GN,titles:GT,new2:own});
 }
+// Arrow tips moved off the words, inside the picture and next to their part (measured on the finished pages, phone and desktop)
+{const L=Book.data.ch55.labels,T={"unaw:bell":[343,130],"unaw:qol":[838,553],"two:cell":[639,165],"fewer:why":[162,553],"ph3:who":[522,95],"road:edm":[639,278],"road:min":[658,194],"road:cit":[851,236],"donor:sug":[94,206],"donor:enz":[104,369],"drug:gmp":[551,563],"drug:open":[942,549],"three:imm":[303,587],"life:soc":[655,533],"step:door":[885,140],"mass:hba":[615,481],"mass:zero":[917,424],"cit7:tim":[28,493],"cit6:y1":[439,335],"count:sym":[856,96],"long:ind":[330,360],"long:safe":[168,584],"twel:hba":[203,541],"qol:fear":[275,110],"qol:avo":[588,77],"qol:wor":[876,107],"qol:up":[727,536],"neo:skin":[676,387],"neo:thy":[325,465],"neo:ptl":[325,520],"neo:bre":[325,637],"world:can":[314,96],"usa:one":[899,104],"lim:go":[592,529],"nts:pct":[153,21]};for(const k in T)if(L[k])L[k]=[L[k][0],T[k][0],T[k][1],L[k][3]]}
