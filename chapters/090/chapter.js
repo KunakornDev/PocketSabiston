@@ -83,7 +83,7 @@ const flow=(d,c,w=5,t=1.1)=>`<path class="a-flow" style="--t:${t}s" d="${d}" fil
 const samp=(q,n=7,c=1)=>q.slice(0,c?q.length:q.length-1).flatMap((_,i)=>{const[a,b,d,e]=seg(q,i,c);return Array.from({length:n},(_,j)=>{const u=j/n,m=1-u,z=k=>m*m*m*a[k]+3*m*m*u*b[k]+3*m*u*u*d[k]+u*u*u*e[k];return[z(0),z(1)]})});
 const inP=(Z,x,y)=>{let c=false;for(let i=0,j=Z.length-1;i<Z.length;j=i++){const[a,b]=Z[i],[d,e]=Z[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
 // share of the outline O that lies inside the region S
-const share=(O,S,st=7)=>{let a=0,b=0;const X=O.map(q=>q[0]),Y=O.map(q=>q[1]);for(let y=Math.min(...Y);y<Math.max(...Y);y+=st)for(let x=Math.min(...X);x<Math.max(...X);x+=st)if(inP(O,x,y)){b++;if(inP(S,x,y))a++}return a/b};
+const share=(O,S,st=7)=>{let a=0,b=0;const X=O.map(q=>q[0]),Y=O.map(q=>q[1]);const x0=Math.min(...X),x1=Math.max(...X),y1=Math.max(...Y),xs=(Z,y)=>{const r=[];for(let i=0,j=Z.length-1;i<Z.length;j=i++){const[a,b]=Z[i],[d,e]=Z[j];if((b>y)!==(e>y))r.push((d-a)*(y-b)/(e-b)+a)}return r},odd=(r,x)=>{let c=false;for(const q of r)if(x<q)c=!c;return c};for(let y=Math.min(...Y);y<y1;y+=st){const o=xs(O,y),s=xs(S,y);for(let x=x0;x<x1;x+=st)if(odd(o,x)){b++;if(odd(s,x))a++}}return a/b};
 const bis=(f,a,b,n=13)=>{for(let i=0;i<n;i++){const m=(a+b)/2;f(m)>0?b=m:a=m}return(a+b)/2};
 const xat=(L,y)=>{if(y<=L[0][1])return L[0][0];for(let i=1;i<L.length;i++)if(y<=L[i][1]){const[a,b]=L[i-1],[c,d]=L[i];return a+(c-a)*(y-b)/(d-b||1)}return L[L.length-1][0]};
 // one side of an organ grows by kl while the other shrinks by kr, about a point on the dividing line L
@@ -123,7 +123,7 @@ const LV=(o={})=>{const L0=o.line||LN[o.div||'C'],w=o.want?grow(o.div||'C',LQ,LN
  for(const[x,y,r,t,k]of o.tum||[]){const[a,b]=w([x,y]);if(o.gone&&!inP(S,a,b))continue;s+=tum(a,b,r,t||'C',k||{})}
  if(o.keep)s+=clip(O,p(Z(S),FL,'none',0,'opacity=".2"'))+clip(Z(S),p(O,'none',FL,13))+clip(O,ln(Z(L).replace('Z',''),FL,8))+clip(Z(S),p(O,'none',FLd,2.4));
  if(o.seg)for(const k in SGN){if(+k===1&&!o.caud)continue;const[a,b]=w(SGN[k]);s+=T(a,b+10,k,{f:34,w:700,c:W,h:0})}
- return{s,at:(x,y)=>w([x,y]),share:share(q.length?samp(q):[],S),O,Z:Z(S),w,L}};
+ return{s,at:(x,y)=>w([x,y]),get share(){return share(q.length?samp(q):[],S)},O,Z:Z(S),w,L}};
 // a bite taken out of the surface with a teal rim, or a planned one (dashed)
 const bite=(x,y,a,b,pl)=>pl?ov(x,y,a,b,TE,TE,4,'fill-opacity=".14" stroke-dasharray="10 7"'):ov(x,y,a,b,'#e9a48f','#5b2418',3)+ov(x+a*.06,y+b*.08,a*.72,b*.7,'#d6826a')+ov(x,y,a+4,b+4,'none',TE,4);
 // ---------- one slice through the upper abdomen, 640 x 440, seen from the feet: the patient's right is on the left of the picture ----------
