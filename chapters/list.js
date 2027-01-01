@@ -9610,7 +9610,7 @@ Book.list([
   ["tools", BI("ชุดเครื่องมือ","The instrument set"), "1918"],
   ["field", BI("เตรียม bypass","Setting up bypass"), "1918–1919"],
   ["cool", BI("ลดอุณหภูมิ","Cooling"), "1918"],
-  ["expose", BI("เปิดให้เห็น right pulmonary artery","Exposing the right artery"), "1918"],
+  ["expose", BI("เปิดให้เห็น right pulmonary artery","Exposing the right artery"), "1918–1919"],
   ["clamp", BI("เมื่อถึง 20 องศา","At 20 degrees"), "1918"],
   ["inside", BI("มองเข้าไปข้างใน","Looking inside"), "1918–1919"],
   ["plane", BI("หา plane ให้ถูก","Finding the plane"), "1917–1918"],
