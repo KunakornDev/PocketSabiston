@@ -9579,7 +9579,7 @@ Book.list([
   ["presf", BI("ความดันลดทันที","The pressure falls at once"), "1915"],
   ["long", BI("ให้ยานานแค่ไหน","How long to treat"), "1915"],
   ["cancer", BI("มะเร็งกับลิ่มเลือด","Cancer and clots"), "1915"],
-  ["later", BI("หนึ่งปีต่อมา","A year later"), "1915"],
+  ["later", BI("หลายปีต่อมา","Years later"), "1915"],
   ["defin", BI("อย่างไรเรียกว่าเรื้อรัง","What makes it chronic"), "1915"],
   ["howm", BI("มีผู้ป่วยเท่าไร","How many patients"), "1915"],
   ["risk", BI("ใครเสี่ยง","Who is at risk"), "1915–1916"],
