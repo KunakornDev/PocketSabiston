@@ -5,7 +5,6 @@
 // 2. five places, one color each: ochre = wall, blue = pleura, pink = lung, mint = airway, violet = mediastinum;
 // 3. three questions: where is it, what is lost (air, blood flow or room), can it come out;
 // 4. other colors: plum = tumor, sky = air in the wrong place, straw = pleural fluid, olive = pus, cream = chyle, red = oxygenated blood, navy = blood low in oxygen, yellow = nerve, teal = what the team does.
-const GV={},LB={},GN={},GT={},topics={},src={};let CUR='';
 {
 const GV={},LB={},GN={},GT={},topics={},src={};let CUR='';
 const DK='#11282b',TE='#0e5a60',MID='#4b8f94',PALE='#e8f3f2',W='#ffffff',BG='#f3f8f7',GR='#526f71',LG='#c9d6d6',RD='#b3152a',RP='#fdeaea';
