@@ -4,3 +4,4 @@
 !pdf/**/*.pdf
 # this repository is public: never add pictures of the book
 fig/*/
+__pycache__/

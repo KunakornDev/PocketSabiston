@@ -6,7 +6,9 @@ h1,h2,h3{font-family:Trirong,"Noto Serif Thai",serif;font-weight:700;line-height
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}a{color:var(--red)}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}main:focus{outline:0}
 .ic{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;padding:0}.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.msg{padding:32px 16px;color:var(--mute)}
+.msg{padding:32px 16px;color:var(--mute)}.msg .go{border:0}
+/* seen only when reached with the Tab key */
+#skip{position:fixed;left:8px;top:-60px;z-index:10;background:var(--gold);color:#2a1502;font-weight:700;border-radius:10px;padding:0 16px}#skip::after{content:attr(aria-label)}#skip:focus{top:6px}
 /* top bar and contents */
 #top{position:sticky;top:0;z-index:6;height:var(--top);display:flex;align-items:center;gap:6px;padding-inline:6px 16px;background:var(--band);color:#fff}
 #brand{font:700 19px/1 Trirong,serif;color:#fff;text-decoration:none;padding:12px 4px}#where{flex:1;text-align:right;font-size:14px;color:#cfe6e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -18,7 +20,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .secs a:not([aria-current]):hover{background:var(--tint)}.secs [aria-current]{background:var(--band);color:#fff;font-weight:600}
 .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}.dot svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;opacity:0}.done .dot{background:var(--red);border-color:var(--red)}.done .dot svg{opacity:1;stroke:var(--bg)}
 #find{width:100%;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-@media(max-width:1179px){#toc{position:fixed;inset:0 auto 0 0;width:min(340px,88vw);z-index:9;transform:translateX(-102%);visibility:hidden;transition:transform .22s,visibility .22s}#toc.open{transform:none;visibility:visible}#veil{position:fixed;inset:0;background:#0008;z-index:8}}
+@media(max-width:1179px){#toc{position:fixed;inset:0 auto 0 0;width:min(340px,88vw);z-index:9;transform:translateX(-102%);visibility:hidden;transition:transform .22s,visibility .22s}#toc.open{transform:none;visibility:visible;transition:transform .22s}#veil{position:fixed;inset:0;background:#0008;z-index:8}}
 @media(min-width:1180px){#app{display:grid;grid-template-columns:300px minmax(0,1fr)}#toc{position:sticky;top:var(--top);height:calc(100vh - var(--top));border-right:1px solid var(--line)}#menu{display:none}#top{padding-left:18px}}
 /* home: the first screen is the drape, with a window over the patient */
 .hero{background:var(--band);color:#fff;display:grid;align-items:center;gap:8px 24px;padding:26px max(18px,5vw) 30px}

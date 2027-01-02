@@ -19,6 +19,9 @@
 - `fig/list.js` รายชื่อภาพจากหนังสือ (ในชุดสาธารณะเว้นว่าง) และ `js/fig.js` ตัวแสดงภาพ
 - `img/` รูปภาพ (`img/an/` ภาพกายวิภาคในบทเรียน, `img/cover/` อวัยวะแต่ละชิ้นบนหน้าปก กระดูกแขน มือ ขา ปั้นใหม่เอง)
 
+- `tools/` สคริปต์ตรวจเว็บ: `python3 tools/site_test.py both` ทดสอบทุกปุ่มบน Chrome และ WebKit, `python3 tools/site_test.py walk chrome 390 th` เปิดทุกหัวข้อและทุกลูกศร
+- `audit/status.md` ผลตรวจเนื้อหาเทียบเล่มทีละบท
+
 ## เพิ่มบทใหม่
 
 1. สร้าง `chapters/NNN/chapter.js` ที่ลงท้ายด้วย `Book.add("chN", {topics, views, labels, names, titles, new2})` ดูบทที่ 94 เป็นตัวอย่าง

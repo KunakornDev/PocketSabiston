@@ -1,5 +1,5 @@
 // Book.list(chapters) comes from chapters/list.js; Book.add(id, content) comes from each chapter's own file, loaded when it is opened.
-const Book={parts:[],chapters:[],data:{},list(p){this.parts=p;this.chapters=p.flatMap(x=>x.chapters).filter(c=>c.sections);App.start()},add(id,d){this.data[id]=d}};
+const Book={parts:[],chapters:[],data:{},list(p){this.data={};this.parts=p;this.chapters=p.flatMap(x=>x.chapters).filter(c=>c.sections);App.start()},add(id,d){this.data[id]=d}};
 const App=(()=>{
 const PDFEN=true; // a chapter with pdf:"pdf/NNN.pdf" gets a download button; its English copy is in pdf/en/. pdf:"pdf/en/NNN.pdf" is English for both languages
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -10,12 +10,13 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
 let route='',ch=null,sec=null,P=[],cur=-1,run=0,state='idle',own=false,sound=true,rate=mem.rate||1,mpc=Voice.MS()/rate,heard=0,sub=0,tm=[],query='',hold=false,keep=null,wait=0;
 // ---------- routes: #home, #ch1, #ch1-wall ----------
 const secs=c=>c.sections,key=(c,s)=>`${c.id}-${s[0]}`,isDone=k=>!!mem.done[k];
-const find=r=>{const[a,b]=r.split('-'),c=Book.chapters.find(c=>c.id===a);if(!c)return null;return{c,s:secs(c).find(s=>s[0]===b)||secs(c)[0]}};
+const find=r=>{const[a,b]=r.split('-'),c=Book.chapters.find(c=>c.id===a);if(!c){const n=+(/^ch(\d+)$/.exec(r)||[])[1],j=n&&Book.chapters.find(c=>c.n>=n);return j?{c:j,s:secs(j).find(s=>s[2].includes(`(Ch. ${n})`))||secs(j)[0]}:null}return{c,s:secs(c).find(s=>s[0]===b)||secs(c)[0]}};
 const near=d=>{const L=Book.chapters.filter(c=>!c.read===!ch.read).flatMap(c=>secs(c).map(s=>({c,s}))),i=L.findIndex(x=>x.c===ch&&x.s===sec);return L[i+d]};
 async function go(r,o={}){
- r=r||'home';const f=find(r);route=f?key(f.c,f.s):'home';if(location.hash.slice(1)!==route)location.hash=route;
+ r=r||'home';const f=find(r);route=f?key(f.c,f.s):'home';
+ const h=location.hash.slice(1);if(h!==route)(h||'home')===r?history.replaceState(null,'','#'+route):location.hash=route; // an address that stands for another (#ch94) is replaced, so the back button does not return to it
  halt();toc(false);if(!f){ch=sec=null;home();return}
- ch=f.c;sec=f.s;if(!Book.data[ch.id]){if(!hold)$('#main').innerHTML=`<p class="msg">${BI('กำลังเปิดบทเรียน','Opening the lesson')}</p>`;try{await load(ch)}catch(e){if(route===key(f.c,f.s))$('#main').innerHTML=`<p class="msg">${BI('เปิดบทนี้ไม่ได้ ลองโหลดหน้าใหม่อีกครั้ง','This chapter could not open. Please reload the page')}</p>`;return}if(route!==key(f.c,f.s))return}
+ ch=f.c;sec=f.s;if(!Book.data[ch.id]){if(!hold)$('#main').innerHTML=`<p class="msg">${BI('กำลังเปิดบทเรียน','Opening the lesson')}</p>`;try{await load(ch)}catch(e){if(route===key(f.c,f.s)){$('#main').innerHTML=`<div class="msg"><p>${BI('เปิดบทนี้ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง','This chapter could not open. Check the connection and try again')}</p><button class="go" id="again">${BI('ลองอีกครั้ง','Try again')}</button></div>`;$('#again').onclick=()=>go(r,o)}return}if(route!==key(f.c,f.s))return}
  topic(o);
 }
 // a chapter with read:1 is a plain reading page (appendix): no voice, no pictures, and it is never the "continue" lesson
@@ -24,8 +25,14 @@ const load=c=>new Promise((ok,no)=>{const s=document.createElement('script');s.s
 addEventListener('hashchange',()=>{const r=location.hash.slice(1)||'home';if(r!==route)go(r)});
 // ---------- contents ----------
 const item=c=>s=>{const k=key(c,s);return`<li><a href="#${k}" class="${isDone(k)?'done':''}" ${k===route?'aria-current="page"':''}>${tick}<span>${esc(s[1])}</span></a></li>`};
+// words of the search box: each has to be in the name of the topic or of its chapter, in any order
+const words=q=>q.split(/\s+/).filter(Boolean),low=c=>c._l??={t:`${c.no} ${c.title}`.toLowerCase(),s:secs(c).map(s=>String(s[1]).toLowerCase())};
+const named=(c,q)=>words(q).every(w=>low(c).t.includes(w))||c.n>=+q,hits=(c,q)=>{if(named(c,q))return secs(c);const W=words(q),L=low(c),T=W.filter(w=>!L.t.includes(w));return q.length>1?secs(c).filter((s,i)=>T.every(w=>L.s[i].includes(w))):[]};
+// the topics of a folded chapter are written only when it is unfolded (the whole book has more than 10,000)
+const fill=d=>{const l=d.querySelector(':scope>.secs');if(!l||l.childElementCount)return;const c=Book.chapters.find(c=>c.id===d.dataset.ch);if(c)l.innerHTML=items(c,d.dataset.q||'')||items(c,'')};
+document.addEventListener('toggle',e=>{if(e.target.open&&e.target.dataset?.ch)fill(e.target)},true);
 // a long chapter can set groups:{first topic id:"group name"}; each group folds, and the one being studied is open
-const items=(c,q)=>{const L=secs(c).filter(s=>!q||s[1].toLowerCase().includes(q)||c.title.toLowerCase().includes(q));if(!c.groups||q)return L.map(item(c)).join('');
+const items=(c,q)=>{const L=q?hits(c,q):secs(c);if(!c.groups||q)return L.map(item(c)).join('');
  const g=[];L.forEach(s=>{if(c.groups[s[0]]||!g.length)g.push({n:c.groups[s[0]]||'',s:[]});g.at(-1).s.push(s)});const now=Math.max(0,g.findIndex(x=>x.s.some(s=>key(c,s)===(route==='home'?mem.last:route))));
  return g.map((x,i)=>`<li class="grp"><details ${i===now?'open':''}><summary>${esc(x.n)}<small>${x.s.filter(s=>isDone(key(c,s))).length}/${x.s.length}</small></summary><ol class="secs">${x.s.map(item(c)).join('')}</ol></details></li>`).join('')};
 // ---------- PDF summary of a chapter (c.pdf in list.js) ----------
@@ -39,31 +46,36 @@ document.addEventListener('click',async e=>{const a=e.target.closest('a[data-pdf
  try{const[d,r]=await Promise.all([files,fetch(pdfOf(c))]);if(!d||!r.ok)throw{code:d?'fetch':'unavailable'};await d.save({filename:pdfName(c),data:await r.blob()});say(BI('บันทึกแล้ว','Saved'),2500)}
  catch(x){x?.code==='declined'?say(was,0):say(x?.code==='host_unavailable'?BI('เปิดใน browser ก่อน','Open in a browser first'):BI('ลองใหม่','Try again'),3500)}});
 const pct=c=>Math.round(secs(c).filter(s=>isDone(key(c,s))).length/secs(c).length*100);
-const drawToc=()=>{$('#toc').innerHTML=Book.chapters.map(c=>c.read?`<a class="allch" href="#${key(c,secs(c)[0])}" ${c===ch?'aria-current="page"':''}>${nm(c)}: ${esc(c.title)}</a>`:`<details ${c===ch||Book.chapters.length===1?'open':''}><summary>${c.no}. ${esc(c.title)}</summary><ol class="secs">${items(c)}</ol></details>`).join('')+`<a class="allch" href="#home">${BI('ดูบททั้งหมด','See all chapters')}</a>`;$('#toc [aria-current]')?.scrollIntoView({block:'nearest'})};
-const toc=o=>{const t=$('#toc'),was=t.classList.contains('open');t.classList.toggle('open',o);$('#veil').hidden=!o;$('#menu').setAttribute('aria-expanded',o);if(o)(t.querySelector('[aria-current]')||t.querySelector('summary'))?.focus();else if(was)$('#menu').focus()};
+const drawToc=()=>{$('#toc').innerHTML=Book.chapters.map(c=>c.read?`<a class="allch" href="#${key(c,secs(c)[0])}" ${c===ch?'aria-current="page"':''}>${nm(c)}: ${esc(c.title)}</a>`:`<details data-ch="${c.id}" ${c===ch?'open':''}><summary>${c.no}. ${esc(c.title)}</summary><ol class="secs">${c===ch?items(c):''}</ol></details>`).join('')+`<a class="allch" href="#home">${BI('ดูบททั้งหมด','See all chapters')}</a>`;inToc()};
+// the topic being studied is brought to the middle of the contents
+const inToc=()=>{const t=$('#toc'),a=t.querySelector('[aria-current]');if(a){const r=a.getBoundingClientRect(),q=t.getBoundingClientRect();if(r.top<q.top+8||r.bottom>q.bottom-90)t.scrollTop+=r.top-q.top-q.height/2+r.height/2}};
+const toc=o=>{const t=$('#toc'),was=t.classList.contains('open');t.classList.toggle('open',o);$('#veil').hidden=!o;$('#menu').setAttribute('aria-expanded',o);if(o){inToc();(t.querySelector('[aria-current]')||t.querySelector('summary'))?.focus({preventScroll:true})}else if(was)$('#menu').focus()};
+$('#skip').onclick=()=>$('#main').focus();
 $('#menu').onclick=()=>toc(!$('#toc').classList.contains('open'));$('#veil').onclick=()=>toc(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#toc').classList.contains('open')){e.preventDefault();toc(false)}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(a.dataset.org)return pick(a.dataset.org);go(a.getAttribute('href').slice(1),{play:a.dataset.play!=null})});
 // ---------- home ----------
 let only=null;
 const all=()=>Book.parts.flatMap(p=>p.chapters),byNo=n=>all().find(c=>c.no===n);
+// left: how many topics a search may still unfold, so that one letter does not write the whole book at once
+let left=0,only1=false;
 const row=(c,q)=>{const meta=`${c.pg} ${BI('หน้า','pages')}${c.on?' · online only':''}${c.en&&!Lang.en?' · บทเรียนภาษาอังกฤษ':''}${only&&!c.sections?` · ${BI('ยังไม่เปิดเรียน','not open yet')}`:''}`;
  if(!c.sections)return q&&!`${c.no} ${c.title}`.toLowerCase().includes(q)?'':`<div class="wait" id="w${c.no}"><span class="no">${c.no}</span><span lang="en">${esc(c.title)}<small>${meta}</small></span></div>`;
- const li=items(c,q),own=q&&`${c.no} ${c.title}`.toLowerCase().includes(q);if(q&&!li&&!own)return'';
- return`<div class="cw"><details class="chap" ${q?'open':''}><summary><span class="no${c.n?' rng':''}">${c.no}</span><span><b lang="en">${esc(c.title)}</b><small>${secs(c).length} ${BI('หัวข้อ','topics')} · ${meta}<span class="pct" role="img" aria-label="${BI('เรียนแล้ว','Completed')} ${pct(c)}%"><i style="width:${pct(c)}%"></i></span></small></span></summary><ol class="secs">${li||items(c,'')}</ol></details>${pdfBtn(c)}</div>`};
+ const n=q?hits(c,q).length:0;if(q&&!n&&!named(c,q))return'';const un=q&&!named(c,q)&&(left-=n)>=0||q&&only1;
+ return`<div class="cw"><details class="chap" data-ch="${c.id}" ${q?`data-q="${esc(q)}"`:''} ${un?'open':''}><summary><span class="no${c.n?' rng':''}">${c.no}</span><span><b lang="en">${esc(c.title)}</b><small>${secs(c).length} ${BI('หัวข้อ','topics')} · ${meta}<span class="pct" role="img" aria-label="${BI('เรียนแล้ว','Completed')} ${pct(c)}%"><i style="width:${pct(c)}%"></i></span></small></span></summary><ol class="secs">${un?items(c,q)||items(c,''):''}</ol></details>${pdfBtn(c)}</div>`};
 // the whole book in one long list, in the order of its contents; "only" holds the chapters of an organ that was pressed on the first picture
-const chapList=q=>(only?`<p class="picked"><span>${BI(`${only.length} บทของอวัยวะที่เลือก`,`${only.length} ${only.length>1?'chapters':'chapter'} for this organ`)}</span><button id="allch">${BI('ดูสารบัญทั้งเล่ม','Show the full contents')}</button></p>`:'')+(Book.parts.map(p=>{const C=only?p.chapters.filter(c=>only.includes(c.no)):p.chapters,b=C.map(c=>row(c,only?'':q)).join('');
- return b&&`<section class="part"><header><img src="img/${p.pic}.webp" alt="" width="52" height="52" loading="lazy"><h3 lang="en">${p.no}. ${esc(p.part)}</h3></header><div class="rows2">${b}</div></section>`}).join('')||`<p class="msg">${BI('ไม่เจอบทหรือหัวข้อนี้ ลองคำอื่น','Nothing found. Try another word')}</p>`);
+const chapList=q=>{left=120;only1=!!q&&Book.chapters.filter(c=>named(c,q)).length===1;return(only?`<p class="picked"><span>${BI(`${only.length} บทของอวัยวะที่เลือก`,`${only.length} ${only.length>1?'chapters':'chapter'} for this organ`)}</span><button id="allch">${BI('ดูสารบัญทั้งเล่ม','Show the full contents')}</button></p>`:'')+(Book.parts.map(p=>{const C=only?p.chapters.filter(c=>only.includes(c.no)):p.chapters,b=C.map(c=>row(c,only?'':q)).join('');
+ return b&&`<section class="part"><header><img src="img/${p.pic}.webp" alt="" width="52" height="52" loading="lazy"><h3 lang="en">${p.no}. ${esc(p.part)}</h3></header><div class="rows2">${b}</div></section>`}).join('')||`<p class="msg">${BI('ไม่เจอบทหรือหัวข้อนี้ ลองคำอื่น','Nothing found. Try another word')}</p>`)};
 const redraw=()=>{$('#chaps').innerHTML=chapList(query);const b=$('#allch');if(b)b.onclick=()=>{only=null;redraw()}};
 // the language is chosen by the switch at the top of every page or by the box on the first screen: the contents and any open chapter are read again in the new one
 const langBox=()=>`<label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3z"/></svg><span>${BI('ภาษา','Language')}</span><select id="lang"><option value="th" lang="th" ${Lang.en?'':'selected'}>ภาษาไทย</option><option value="en" lang="en" ${Lang.en?'selected':''}>English</option></select><svg class="dn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></label>`;
 // the reader stays at the same sentence, with the same boxes open, when the language changes
 const marks=()=>$$('#main h1,#main h2,#main summary,#main .wait,#main .lec span,#main .drug,#main .refs li'),seen=e=>e.getClientRects().length;
-const place=()=>{const s=$('.stage'),low=s&&innerWidth<860?s.getBoundingClientRect().bottom:64,M=marks(),i=M.findIndex(e=>seen(e)&&e.getBoundingClientRect().top>=low-6);return{route,cur,y:scrollY,i,n:M.length,top:i<0?0:M[i].getBoundingClientRect().top,open:$$('#main details').map(d=>d.open),box:document.activeElement?.id==='lang'}};
-const back=k=>{if(k.route!==route)return;const D=$$('#main details');if(D.length===k.open.length)D.forEach((d,i)=>d.open=k.open[i]);if(k.cur>0&&P[k.cur]){cur=k.cur;P[cur].classList.add('on');show(cur,0)}
+const place=()=>{const s=$('.stage'),low=s&&innerWidth<860?s.getBoundingClientRect().bottom:64,M=marks(),i=M.findIndex(e=>seen(e)&&e.getBoundingClientRect().top>=low-6);return{route,cur,y:scrollY,i,n:M.length,top:i<0?0:M[i].getBoundingClientRect().top,open:$$('#main details').map(d=>d.open),full:$$('#main details[data-ch]').filter(d=>d.querySelector('.secs a')).map(d=>d.dataset.ch),box:document.activeElement?.id==='lang'}};
+const back=k=>{if(k.route!==route)return;k.full.forEach(c=>{const d=$(`#main details[data-ch="${c}"]`);if(d)fill(d)});const D=$$('#main details');if(D.length===k.open.length)D.forEach((d,i)=>d.open=k.open[i]);if(k.cur>0&&P[k.cur]){cur=k.cur;P[cur].classList.add('on');show(cur,0)}
  const M=marks(),e=M.length===k.n&&M[k.i];scrollTo(0,k.y<10?0:e&&seen(e)?scrollY+e.getBoundingClientRect().top-k.top:k.y);if(k.box)$('#lang')?.focus({preventScroll:true})};
 $('#lg').onclick=()=>setLang(Lang.en?'th':'en');
-function setLang(v){keep??=place();wait++;halt();Lang.set(v);Voice.relang();mpc=Voice.MS()/rate;query='';Book.data={};const s=document.createElement('script');s.src='chapters/list.js';document.body.append(s)}
+function setLang(v){keep??=place();wait++;halt();Lang.set(v);Voice.relang();mpc=Voice.MS()/rate;query='';const s=document.createElement('script');s.src='chapters/list.js';s.onerror=()=>{wait=Math.max(0,wait-1);if(wait)return;keep=null;Lang.set(v==='en'?'th':'en');Voice.relang()};document.body.append(s)}
 // the operative field on the first screen: every organ is its own picture and opens its chapters. No names are drawn; screen readers get them from aria-label.
 const HOLE='M330 2C300 88 262 130 176 156C96 182 62 248 56 358C48 620 50 1010 54 1364C56 1476 118 1532 236 1534C400 1538 600 1538 764 1534C882 1532 944 1476 946 1364C950 1010 952 620 944 358C938 248 904 182 824 156C738 130 700 88 670 2C560 -4 440 -4 330 2Z';
 const WALL={id:'wall',name:'Abdominal wall',ch:[37,79,80,81]},SKIN={id:'skin',name:'Skin and soft tissue',ch:[35,43,45,63,64]};
@@ -130,7 +142,7 @@ const aud=()=>ch&&(Lang.en?ch.audioEn:ch.audio);
 const recOf=async()=>{if(!aud())return null;const T=await(times[aud()]??=fetch(aud()+'.json').then(r=>r.ok?r.json():null).catch(()=>null)),r=T?.[sec[0]];return r&&r.t.length===P.length&&r.h===hash(P.map((p,i)=>say(i)).join('\n'))?r.t:null};
 const cues=i=>(P[i].dataset.c||'').split('|'),stage=()=>$('.stage');
 const show=(i,k)=>{sub=k;const s=stage();if(s)Stage.point(s,i?cues(i)[k]:'')};
-const tell=m=>$('#now').textContent=(m&&String(m))||(aud()?sec?.[1]||'':own&&!sound?BI('แตะรูปลำโพงเพื่อเปิดเสียง','Tap the speaker to turn on sound'):Voice.kind==='silent'?BI('เครื่องนี้ไม่มีเสียง กดเล่นเพื่อดูลูกศรเดินตามข้อความ','This device has no voice. Press play to follow the arrow with the text'):sec?sec[1]:'');
+const tell=m=>$('#now').textContent=(m&&String(m))||(aud()?sec?.[1]||'':own&&!sound?BI('แตะรูปลำโพงเพื่อเปิดเสียง','Tap the speaker to turn on sound'):Voice.kind==='silent'?BI('เครื่องนี้ไม่มีเสียงอ่านภาษาไทย กดเล่นเพื่อดูลูกศรเดินตามข้อความ','This device has no English voice. Press play to follow the arrow with the text'):sec?sec[1]:'');
 function mark(i,quiet){
  tm.forEach(clearTimeout);tm=[];P.forEach((p,k)=>p.classList.toggle('on',k===i));cur=i;$('#seek').value=i;mem.at=i;mem.last=route;save();show(i,0);
  if(quiet)cues(i).forEach((c,k)=>k&&tm.push(setTimeout(()=>show(i,k),k*1300)));
@@ -157,6 +169,7 @@ Voice.on.state=s=>{state=s;icon()};
 Voice.on.line=id=>{const i=+id;if(i>=P.length)return;if(cur>=0&&cur!==i&&heard>800)mpc=(mpc+heard/say(cur).length)/2;heard=0;mark(i)};
 // a sentence that names several parts moves the arrow along by the time heard
 Voice.on.position=(id,ms,part)=>{if(+id!==cur||!P[cur])return;heard=ms;const c=cues(cur);if(c.length>1){const k=Math.min(c.length-1,Math.floor((part??ms/(say(cur).length*mpc))*c.length));if(k>sub)show(cur,k)}};
+Voice.on.voice=()=>{if(sec&&state==='idle')tell()};
 Voice.on.sound=v=>{sound=v;tell()};
 Voice.ready.then(async()=>{const s=$('#slot');s.hidden=false;own=await Voice.button(s);s.hidden=!own;if(own)sound=false;if(sec&&state==='idle')tell()});
 return{async start(){hold=!!route;await go(location.hash.slice(1)||'home');hold=false;wait=Math.max(0,wait-1);if(keep){back(keep);if(!wait)keep=null}}}

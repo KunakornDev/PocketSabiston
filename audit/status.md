@@ -1,0 +1,131 @@
+# สถานะการตรวจ Pocket Sabiston
+
+จุดย้อนกลับก่อนเริ่มตรวจ: commit `1e525cd` (ตั้งใจใช้ tag `before-audit` แต่ระบบ git ของแชทนี้ push ได้เฉพาะ branch ถ้าอยากมี tag ให้รันในเครื่องตัวเอง `git tag before-audit 1e525cd && git push origin before-audit`)
+
+## รอบที่ 1: ตัวเว็บ
+
+ทดสอบด้วย `tools/site_test.py` บน Chrome และ WebKit (WebKitGTK ตัวเดียวกับเครื่องยนต์ของ Safari) ที่ 390 และ 1280 px ทั้ง EN และไทย เสียงใช้ตัวจำลองใน `tools/serve.py` จึงยังไม่ได้ฟังเสียงไทยจากเครื่องจริง
+
+จุดที่เจอและแก้:
+
+1. ข้อความบอกว่าเสียงใช้ไม่ได้ไม่เคยขึ้น ปุ่มเล่นเงียบไปเฉย ๆ
+2. Android: กดหยุดแล้วเสียงอ่านประโยคถัดไปต่อ
+3. หยุดแล้วกดถัดไปหรือลากแถบ เสียงเงียบค้างใน browser ที่ทำตามมาตรฐาน
+4. เสียงของเครื่องที่โหลดมาช้ากว่า 2 วินาทีไม่ถูกใช้เลย
+5. โหลดบทไม่สำเร็จแล้วไม่มีปุ่มลองใหม่ และเปลี่ยนภาษาตอนเน็ตหลุดทำให้เนื้อหาบทหายจากหน่วยความจำ
+6. เข้าเว็บจากลิงก์สั้นอย่าง `#ch94` แล้วปุ่ม back ติดอยู่ในเว็บ
+7. สารบัญสร้างครบ 10,372 หัวข้อทุกครั้งที่เปลี่ยนหน้า (หน้าแรกมี 142,000 element เปลี่ยนหัวข้อบนมือถือช้าใช้ราว 0.8 วินาที) ตอนนี้เขียนเฉพาะบทที่กางอยู่
+8. ค้นหาไม่เจอถ้าสลับลำดับคำ เช่น hernia inguinal และลิงก์ `#ch2` ถึง `#ch18` ไปหน้าแรก ไม่ไปหัวข้อในบทรวม
+9. คีย์บอร์ด: เปิดสารบัญแล้ว focus ไม่เข้าไปข้างใน และจอกว้างต้องกด Tab ผ่าน 104 บทก่อนถึงเนื้อหา จึงเพิ่มปุ่มข้ามสารบัญ
+10. บท 29 หัวข้อ degl ฉบับไทย: ลูกศร exp:crp อยู่ท้ายประโยคโดยไม่มีคำ
+
+## รอบที่ 2: ทีละบท (ตรวจเสร็จ 0 จาก 104 ไฟล์บท)
+
+เลขหน้าคือหน้าในเล่ม "ยังไม่ตรวจ" แปลว่ายังไม่ได้เทียบเนื้อหากับเล่ม
+
+| บท | สถานะ | หัวข้อที่ตรวจ/ทั้งหมด | ภาพที่เปิดดู/ทั้งหมด | จุดที่เจอ | จุดที่แก้ (หน้าในเล่ม) | ผลตรวจซ้ำ | commit | เรื่องค้าง |
+|---|---|---|---|---|---|---|---|---|
+| 1-18 Surgical Training and Quality Control in Brief | ยังไม่ตรวจ | 0/18 | 0 |  |  |  |  |  |
+| 19 Principles of Preoperative and Operative Surgery | ยังไม่ตรวจ | 0/90 | 0 |  |  |  |  |  |
+| 20 Anesthesiology Principles, Pain Management, and Sedation | ยังไม่ตรวจ | 0/83 | 0 |  |  |  |  |  |
+| 21 Optimizing Surgical Outcomes: Prehabilitation and Rehabilitation | ยังไม่ตรวจ | 0/40 | 0 |  |  |  |  |  |
+| 22 Enhanced Recovery After Surgery (ERAS) | ยังไม่ตรวจ | 0/58 | 0 |  |  |  |  |  |
+| 23 Wound Healing | ยังไม่ตรวจ | 0/77 | 0 |  |  |  |  |  |
+| 24 The Evolving Role of the Microbiome in Surgical Practice | ยังไม่ตรวจ | 0/53 | 0 |  |  |  |  |  |
+| 25 Surgical Site Infections | ยังไม่ตรวจ | 0/60 | 0 |  |  |  |  |  |
+| 26 Surgical Complications: Overview and Grading | ยังไม่ตรวจ | 0/101 | 0 |  |  |  |  |  |
+| 27 Surgery in the Geriatric Patient | ยังไม่ตรวจ | 0/70 | 0 |  |  |  |  |  |
+| 28 Surgery in the Pregnant Patient | ยังไม่ตรวจ | 0/82 | 0 |  |  |  |  |  |
+| 29 Surgical Considerations in the Transgender Patient | ยังไม่ตรวจ | 0/67 | 0 |  | ลูกศร exp:crp ในหัวข้อ degl (หน้า 186) |  |  | แก้แค่จุดนี้ เนื้อหาทั้งบทยังไม่ตรวจ |
+| 30 Surgical Palliative Care | ยังไม่ตรวจ | 0/49 | 0 |  |  |  |  |  |
+| 31 Advanced Analytics and Artificial Intelligence Applications in Surgery | ยังไม่ตรวจ | 0/75 | 0 |  |  |  |  |  |
+| 32 The Inflammatory Response | ยังไม่ตรวจ | 0/62 | 0 |  |  |  |  |  |
+| 33 Shock, Electrolytes, and Fluid | ยังไม่ตรวจ | 0/116 | 0 |  |  |  |  |  |
+| 34 Metabolism and Nutrition in Surgical Patients | ยังไม่ตรวจ | 0/98 | 0 |  |  |  |  |  |
+| 35 Primary Soft Tissue Infections | ยังไม่ตรวจ | 0/92 | 0 |  |  |  |  |  |
+| 36 Management of Acute Trauma | ยังไม่ตรวจ | 0/95 | 0 |  |  |  |  |  |
+| 37 The Difficult Abdominal Wall | ยังไม่ตรวจ | 0/74 | 0 |  |  |  |  |  |
+| 38 Management of Vascular Trauma | ยังไม่ตรวจ | 0/69 | 0 |  |  |  |  |  |
+| 39 Management of Urologic Trauma | ยังไม่ตรวจ | 0/56 | 0 |  |  |  |  |  |
+| 40 Emergency Care of Musculoskeletal Injuries | ยังไม่ตรวจ | 0/100 | 0 |  |  |  |  |  |
+| 41 Emergency Care of Neurologic Injuries | ยังไม่ตรวจ | 0/113 | 0 |  |  |  |  |  |
+| 42 Management of Pediatric Trauma | ยังไม่ตรวจ | 0/90 | 0 |  |  |  |  |  |
+| 43 Burns | ยังไม่ตรวจ | 0/81 | 0 |  |  |  |  |  |
+| 44 The Outdoors: Venomous Bites and Stings and Environmental Exposure | ยังไม่ตรวจ | 0/99 | 0 |  |  |  |  |  |
+| 45 Management of Chronic Wounds | ยังไม่ตรวจ | 0/86 | 0 |  |  |  |  |  |
+| 46 Surgical Critical Care | ยังไม่ตรวจ | 0/100 | 0 |  |  |  |  |  |
+| 47 Moving Operating Room Procedures to the Intensive Care Unit | ยังไม่ตรวจ | 0/61 | 0 |  |  |  |  |  |
+| 48 The Surgeon’s Role in Disaster Management | ยังไม่ตรวจ | 0/70 | 0 |  |  |  |  |  |
+| 49 Transplantation Immunobiology and Immunosuppression | ยังไม่ตรวจ | 0/108 | 0 |  |  |  |  |  |
+| 50 Regenerative Medicine and Its Applications to Surgery | ยังไม่ตรวจ | 0/64 | 0 |  |  |  |  |  |
+| 51 Transplant Patients Undergoing Nontransplant Procedures and Portal Hypertension | ยังไม่ตรวจ | 0/72 | 0 |  |  |  |  |  |
+| 52 Kidney Transplantation | ยังไม่ตรวจ | 0/93 | 0 |  |  |  |  |  |
+| 53 Liver Transplantation | ยังไม่ตรวจ | 0/96 | 0 |  |  |  |  |  |
+| 54 Pancreas Transplantation | ยังไม่ตรวจ | 0/92 | 0 |  |  |  |  |  |
+| 55 Islet Transplantation | ยังไม่ตรวจ | 0/55 | 0 |  |  |  |  |  |
+| 56 Small Bowel Transplantation | ยังไม่ตรวจ | 0/72 | 0 |  |  |  |  |  |
+| 57 Heart Transplantation | ยังไม่ตรวจ | 0/102 | 0 |  |  |  |  |  |
+| 58 Lung Transplantation | ยังไม่ตรวจ | 0/90 | 0 |  |  |  |  |  |
+| 59 Soft Tissue Transplantation | ยังไม่ตรวจ | 0/92 | 0 |  |  |  |  |  |
+| 60 Tumor Biology and Tumor Markers | ยังไม่ตรวจ | 0/132 | 0 |  |  |  |  |  |
+| 61 Tumor Immunology and Immunotherapy | ยังไม่ตรวจ | 0/108 | 0 |  |  |  |  |  |
+| 62 Surgical Considerations in Cancer Patients | ยังไม่ตรวจ | 0/53 | 0 |  |  |  |  |  |
+| 63 Melanoma and Cutaneous Malignancies | ยังไม่ตรวจ | 0/118 | 0 |  |  |  |  |  |
+| 64 Sarcomas of the Soft Tissues, Retroperitoneum, and Bone | ยังไม่ตรวจ | 0/123 | 0 |  |  |  |  |  |
+| 65 Gastrointestinal Stromal Tumors | ยังไม่ตรวจ | 0/78 | 0 |  |  |  |  |  |
+| 66 Benign Diseases of Head and Neck | ยังไม่ตรวจ | 0/79 | 0 |  |  |  |  |  |
+| 67 Head and Neck Cancer | ยังไม่ตรวจ | 0/109 | 0 |  |  |  |  |  |
+| 68 Diseases of the Breast | ยังไม่ตรวจ | 0/139 | 0 |  |  |  |  |  |
+| 69 Plastic Surgical Considerations in Cancer Surgery | ยังไม่ตรวจ | 0/119 | 0 |  |  |  |  |  |
+| 70 Peritoneal Malignancy and HIPEC | ยังไม่ตรวจ | 0/78 | 0 |  |  |  |  |  |
+| 71 Surgeon’s Approach to Lymphadenopathy | ยังไม่ตรวจ | 0/100 | 0 |  |  |  |  |  |
+| 72 The Spleen | ยังไม่ตรวจ | 0/97 | 0 |  |  |  |  |  |
+| 73 The Thyroid | ยังไม่ตรวจ | 0/149 | 0 |  |  |  |  |  |
+| 74 Parathyroid | ยังไม่ตรวจ | 0/121 | 0 |  |  |  |  |  |
+| 75 The Adrenal Glands | ยังไม่ตรวจ | 0/108 | 0 |  |  |  |  |  |
+| 76 Pancreatic Neuroendocrine Tumors | ยังไม่ตรวจ | 0/132 | 0 |  |  |  |  |  |
+| 77 Neuroendocrine Neoplasms (Carcinoid Tumors) | ยังไม่ตรวจ | 0/71 | 0 |  |  |  |  |  |
+| 78 The Multiple Endocrine Neoplasia Syndromes | ยังไม่ตรวจ | 0/93 | 0 |  |  |  |  |  |
+| 79 Preoperative Management of the Hernia Patient | ยังไม่ตรวจ | 0/67 | 0 |  |  |  |  |  |
+| 80 Ventral Hernias | ยังไม่ตรวจ | 0/115 | 0 |  |  |  |  |  |
+| 81 Hernias of the Abdominal Wall: Atypical Locations | ยังไม่ตรวจ | 0/84 | 0 |  |  |  |  |  |
+| 82 Inguinal Hernias | ยังไม่ตรวจ | 0/104 | 0 |  |  |  |  |  |
+| 83 Benign Esophageal Disorders | ยังไม่ตรวจ | 0/103 | 0 |  |  |  |  |  |
+| 84 Esophageal Cancer | ยังไม่ตรวจ | 0/100 | 0 |  |  |  |  |  |
+| 85 The Acute Abdomen | ยังไม่ตรวจ | 0/95 | 0 |  |  |  |  |  |
+| 86 Stomach | ยังไม่ตรวจ | 0/156 | 0 |  |  |  |  |  |
+| 87 Gastric Cancer | ยังไม่ตรวจ | 0/101 | 0 |  |  |  |  |  |
+| 88 Biliary System | ยังไม่ตรวจ | 0/137 | 0 |  |  |  |  |  |
+| 89 The Liver | ยังไม่ตรวจ | 0/130 | 0 |  |  |  |  |  |
+| 90 Secondary Tumors of the Liver | ยังไม่ตรวจ | 0/91 | 0 |  |  |  |  |  |
+| 91 Small Intestine | ยังไม่ตรวจ | 0/160 | 0 |  |  |  |  |  |
+| 92 Exocrine Pancreas | ยังไม่ตรวจ | 0/138 | 0 |  |  |  |  |  |
+| 93 Pancreatic Cancer | ยังไม่ตรวจ | 0/89 | 0 |  |  |  |  |  |
+| 94 The Appendix | ยังไม่ตรวจ | 0/103 | 0 |  |  |  |  |  |
+| 95 Colon and Rectum | ยังไม่ตรวจ | 0/150 | 0 |  |  |  |  |  |
+| 96 Cancers of the Colon, Rectum, and Anus | ยังไม่ตรวจ | 0/119 | 0 |  |  |  |  |  |
+| 97 Benign Anorectal Disorders | ยังไม่ตรวจ | 0/126 | 0 |  |  |  |  |  |
+| 98 Acute Gastrointestinal Hemorrhage | ยังไม่ตรวจ | 0/68 | 0 |  |  |  |  |  |
+| 99 Morbid Obesity | ยังไม่ตรวจ | 0/121 | 0 |  |  |  |  |  |
+| 100 Hemostasis and Thrombosis | ยังไม่ตรวจ | 0/122 | 0 |  |  |  |  |  |
+| 101 Contemporary Management of Carotid Disease | ยังไม่ตรวจ | 0/89 | 0 |  |  |  |  |  |
+| 102 Aortic Disease | ยังไม่ตรวจ | 0/173 | 0 |  |  |  |  |  |
+| 103 Peripheral Occlusive Disease | ยังไม่ตรวจ | 0/138 | 0 |  |  |  |  |  |
+| 104 Extremity Amputations in the Modern Era | ยังไม่ตรวจ | 0/86 | 0 |  |  |  |  |  |
+| 105 Peripheral Aneurysmal Disease | ยังไม่ตรวจ | 0/99 | 0 |  |  |  |  |  |
+| 106 Visceral Ischemic Syndromes: Acute and Chronic Mesenteric Ischemia | ยังไม่ตรวจ | 0/97 | 0 |  |  |  |  |  |
+| 107 Dialysis Access | ยังไม่ตรวจ | 0/80 | 0 |  |  |  |  |  |
+| 108 Venous Disease | ยังไม่ตรวจ | 0/124 | 0 |  |  |  |  |  |
+| 109 The Lymphatics | ยังไม่ตรวจ | 0/82 | 0 |  |  |  |  |  |
+| 110 Lung, Chest Wall, Pleura, and Mediastinum | ยังไม่ตรวจ | 0/149 | 0 |  |  |  |  |  |
+| 111 Acquired Heart Disease: Coronary Artery Disease | ยังไม่ตรวจ | 0/128 | 0 |  |  |  |  |  |
+| 112 Acquired Heart Disease: Valvular | ยังไม่ตรวจ | 0/127 | 0 |  |  |  |  |  |
+| 113 Congenital Heart Disease | ยังไม่ตรวจ | 0/141 | 0 |  |  |  |  |  |
+| 114 Pulmonary Embolism: Acute and Chronic | ยังไม่ตรวจ | 0/132 | 0 |  |  |  |  |  |
+| 115 Percutaneous Heart Procedures | ยังไม่ตรวจ | 0/89 | 0 |  |  |  |  |  |
+| 116 Advances in Extracorporeal Membrane Oxygenation | ยังไม่ตรวจ | 0/127 | 0 |  |  |  |  |  |
+| 117 Pediatric Surgery | ยังไม่ตรวจ | 0/137 | 0 |  |  |  |  |  |
+| 118 Maternal-Fetal Surgery | ยังไม่ตรวจ | 0/95 | 0 |  |  |  |  |  |
+| 119 Hand Surgery | ยังไม่ตรวจ | 0/211 | 0 |  |  |  |  |  |
+| 120 Gynecologic Surgery | ยังไม่ตรวจ | 0/124 | 0 |  |  |  |  |  |
+| 121 Urologic Surgery | ยังไม่ตรวจ | 0/137 | 0 |  |  |  |  |  |
