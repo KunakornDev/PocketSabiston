@@ -1946,7 +1946,7 @@ Book.list([
   ["edema", BI("ทำไมบวมทั้งตัว","Why the whole body swells"), "483–484"],
   ["glyc", BI("Glycocalyx","The glycocalyx"), "484"],
   ["heart", BI("หัวใจใน burn shock","The heart in burn shock"), "484"],
-  ["kidn", BI("ไตรับผลจาก shock","The kidney pays for shock"), "484–485"],
+  ["kidn", BI("ไตรับผลจาก shock","The kidney pays for shock"), "484"],
   ["immu", BI("ภูมิคุ้มกันอ่อนแอ","A weak immune system"), "484–485"],
   ["ebb", BI("Ebb แล้ว flow","Ebb, then flow"), "485–486"],
   ["horm", BI("ฮอร์โมนที่อยู่เบื้องหลัง","The hormones behind it"), "485–486"],
