@@ -19,14 +19,14 @@
 9. คีย์บอร์ด: เปิดสารบัญแล้ว focus ไม่เข้าไปข้างใน และจอกว้างต้องกด Tab ผ่าน 104 บทก่อนถึงเนื้อหา จึงเพิ่มปุ่มข้ามสารบัญ
 10. บท 29 หัวข้อ degl ฉบับไทย: ลูกศร exp:crp อยู่ท้ายประโยคโดยไม่มีคำ
 
-## รอบที่ 2: ทีละบท (ตรวจเสร็จ 11 จาก 104 ไฟล์บท)
+## รอบที่ 2: ทีละบท (ตรวจเสร็จ 12 จาก 104 ไฟล์บท)
 
 เลขหน้าคือหน้าในเล่ม "ยังไม่ตรวจ" แปลว่ายังไม่ได้เทียบเนื้อหากับเล่ม
 
 | บท | สถานะ | หัวข้อที่ตรวจ/ทั้งหมด | ภาพที่เปิดดู/ทั้งหมด | จุดที่เจอ | จุดที่แก้ (หน้าในเล่ม) | ผลตรวจซ้ำ | commit | เรื่องค้าง |
 |---|---|---|---|---|---|---|---|---|
 | 1-18 Surgical Training and Quality Control in Brief | ยังไม่ตรวจ | 0/18 | 0 |  |  |  |  |  |
-| 19 Principles of Preoperative and Operative Surgery | ยังไม่ตรวจ | 0/90 | 0 |  |  |  |  |  |
+| 19 Principles of Preoperative and Operative Surgery | เสร็จ | 90/90 | 200/200 | จุดผิดจริง 27 จุด (รอบแรก 27, รอบสอง 0) และถ้อยคำราว 90 จุด; PDF เลขหน้าใต้ภาพผิด 18 จุด | ผัง ACC/AHA ขั้น 6 เพิ่มทางไม่ (10); แพ้ β-lactam ผ่าตัดไส้ติ่งหรือ colon ใช้ clindamycin หรือ metronidazole คู่ยาคลุม gram-negative ไม่ใช่ vancomycin (25); fluconazole เฉพาะ pancreas transplant (26); alpha และ beta blockade เฉพาะเนื้องอกที่สร้าง catecholamine (21); hydrocortisone ผ่าตัดใหญ่ 25 แล้ว 15 mg ทุก 6 ชม. จนคงที่และกินได้ (21); ผล BRIDGE ในภาพ (18); ผู้ที่เริ่ม beta blocker ได้ (11); desmopressin ระวังน้ำคั่ง (17); ภาพซึมเศร้า, ตำแหน่งอวัยวะในภาพผ่าตัดเสี่ยงสูง, กะบังลม, stapler, supraceliac aorta วาดใหม่; PDF จัดหน้าใหม่ 59 หน้า | ผู้ตรวจอิสระอ่านทั้งบทซ้ำ 1 รอบ: 90 หัวข้อ 817 ประโยค 200 ภาพ ไม่พบจุดผิดจริง; เปิดดู PDF ครบ 59 หน้า | 383491f | ไม่มี (ข้อสังเกตเรื่องเล่ม 17 ข้ออยู่ใน Source notes) |
 | 20 Anesthesiology Principles, Pain Management, and Sedation | ยังไม่ตรวจ | 0/83 | 0 |  |  |  |  |  |
 | 21 Optimizing Surgical Outcomes: Prehabilitation and Rehabilitation | ยังไม่ตรวจ | 0/40 | 0 |  |  |  |  |  |
 | 22 Enhanced Recovery After Surgery (ERAS) | ยังไม่ตรวจ | 0/58 | 0 |  |  |  |  |  |
