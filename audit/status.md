@@ -19,7 +19,7 @@
 9. คีย์บอร์ด: เปิดสารบัญแล้ว focus ไม่เข้าไปข้างใน และจอกว้างต้องกด Tab ผ่าน 104 บทก่อนถึงเนื้อหา จึงเพิ่มปุ่มข้ามสารบัญ
 10. บท 29 หัวข้อ degl ฉบับไทย: ลูกศร exp:crp อยู่ท้ายประโยคโดยไม่มีคำ
 
-## รอบที่ 2: ทีละบท (ตรวจเสร็จ 6 จาก 104 ไฟล์บท)
+## รอบที่ 2: ทีละบท (ตรวจเสร็จ 7 จาก 104 ไฟล์บท)
 
 เลขหน้าคือหน้าในเล่ม "ยังไม่ตรวจ" แปลว่ายังไม่ได้เทียบเนื้อหากับเล่ม
 
@@ -36,7 +36,7 @@
 | 26 Surgical Complications: Overview and Grading | ยังไม่ตรวจ | 0/101 | 0 |  |  |  |  |  |
 | 27 Surgery in the Geriatric Patient | ยังไม่ตรวจ | 0/70 | 0 |  |  |  |  |  |
 | 28 Surgery in the Pregnant Patient | ยังไม่ตรวจ | 0/82 | 0 |  |  |  |  |  |
-| 29 Surgical Considerations in the Transgender Patient | ยังไม่ตรวจ | 0/67 | 0 |  | ลูกศร exp:crp ในหัวข้อ degl (หน้า 186) |  |  | แก้แค่จุดนี้ เนื้อหาทั้งบทยังไม่ตรวจ |
+| 29 Surgical Considerations in the Transgender Patient | เสร็จ | 67/67 | 98/98 | จุดผิดจริง 5 จุดจากผู้ตรวจอิสระ นอกเหนือจากที่ผมเจอเองตอนอ่านรอบแรก | ลูกศร exp:crp ฉบับไทย; ลำดับ degloving: เลาะ urethra กับ spongiosum ก่อนตัด corpora (186); SOC 7 (177); รูป zygoma, nasolabial angle, ซี่โครง และชั้นใต้เต้านม; เหตุผลของ urethrogram (185); หมายเหตุใหม่กว่าเล่ม 2 ข้อ (USPSTF 2024, FDA 2020) | อ่านทั้งบท 3 รอบโดยผู้ตรวจอิสระ: 4 → 1 → 0 | 10203df | ไม่มี |
 | 30 Surgical Palliative Care | ยังไม่ตรวจ | 0/49 | 0 |  |  |  |  |  |
 | 31 Advanced Analytics and Artificial Intelligence Applications in Surgery | ยังไม่ตรวจ | 0/75 | 0 |  |  |  |  |  |
 | 32 The Inflammatory Response | ยังไม่ตรวจ | 0/62 | 0 |  |  |  |  |  |
