@@ -16,7 +16,8 @@ FONTS = os.environ.get('FONTS', '')
 FAILS, LOCK = {}, threading.Lock()
 
 MOCK = r"""<script>
-window.__err=[];addEventListener('error',e=>__err.push(e.message||('not loaded: '+(e.target&&(e.target.src||e.target.href||(e.target.href||{}).baseVal)))),true);
+// the letters of Google Fonts may be out of reach on the machine that runs the test: the page then uses its own fallback, so that alone is not a fault
+window.__err=[];addEventListener('error',e=>{const u=e.target&&(e.target.src||e.target.href||(e.target.href||{}).baseVal)||'';if(!e.message&&/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u))return;__err.push(e.message||('not loaded: '+u))},true);
 addEventListener('unhandledrejection',e=>__err.push('rejected: '+(e.reason&&e.reason.message||JSON.stringify(e.reason))));
 {const c=console.error;console.error=(...a)=>{__err.push('console: '+a.join(' '));c.apply(console,a)}}
 {const m=(/[?&]v=(\w+)/.exec(location.search)||[])[1];if(m){
