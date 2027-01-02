@@ -246,7 +246,7 @@ Book.list([
  {id:"ch22",no:22,title:"Enhanced Recovery After Surgery (ERAS)",pg:19,file:"chapters/022/chapter.js",pdf:"pdf/en/022.pdf",groups:{brief:BI("ที่มาของ ERAS","Where ERAS came from"),signal:BI("ทำไม ERAS ได้ผล","Why ERAS works"),guid:BI("แนวทาง","The guidelines"),opt:BI("ก่อนเข้าโรงพยาบาล","Before admission"),bowel:BI("ชั่วโมงก่อนผ่าตัด","The last hours before surgery"),tech:BI("ในห้องผ่าตัด: ผ่าตัดและดมยา","In the theater: surgery and anesthesia"),fluid:BI("ในห้องผ่าตัด: น้ำ ความร้อน และสาย","In the theater: fluid, warmth and tubes"),eat:BI("หลังผ่าตัด","After surgery"),eip:BI("ทำให้เกิดขึ้นจริง","Making it happen"),colo:BI("ผลลัพธ์และคนที่เกี่ยวข้อง","Results and people"),conc:BI("สรุปและทบทวน","Summary and review")},sections:[
   ["brief", BI("ภาพรวมของบท","The chapter in brief"), "74–87"],
   ["fast", BI("จาก 2 สัปดาห์เหลือ 2 วัน","From 2 weeks to 2 days"), "74"],
-  ["aim", BI("เป้าหมายคือฟื้น ไม่ใช่เร็ว","Recovery, not speed"), "74"],
+  ["aim", BI("เป้าหมายคือฟื้น ไม่ใช่เร็ว","Recovery, not speed"), "74–75"],
   ["first", BI("Protocol แรก 17 ข้อ","The first protocol: 17 elements"), "74–75"],
   ["gaps", BI("คิดว่าทำ กับทำจริง","What teams believed, and what they did"), "74–75"],
   ["pill", BI("สี่เสาของ ERAS","The four pillars"), "75–76"],
@@ -278,7 +278,7 @@ Book.list([
   ["rev", BI("แก้ฤทธิ์ยาคลายกล้ามเนื้อ","Reversing the relaxant"), "81"],
   ["fluid", BI("ให้น้ำแค่พอดี","Fluid: not too little, not too much"), "81–82"],
   ["gdt", "Goal-directed fluid therapy", "82"],
-  ["cold", BI("ทำไมคนไข้ตัวเย็น","Why patients get cold"), "82"],
+  ["cold", BI("ทำไมคนไข้ตัวเย็น","Why patients get cold"), "78, 82"],
   ["warm", BI("วัดและอุ่นคนไข้","Measuring and keeping warmth"), "82"],
   ["ngtube", BI("สาย NG จำเป็นแค่ไหน","Is the NG tube needed?"), "82"],
   ["drain", BI("Drain จำเป็นแค่ไหน","Is the drain needed?"), "82"],
