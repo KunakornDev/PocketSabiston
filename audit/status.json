@@ -19,7 +19,7 @@
    "topics": "95/95",
    "pics": "173/173",
    "found": "147 บรรทัดในบทเรียนและคำในภาพ (ผิดจริง 9 จุดจากผู้อ่านซ้ำ ที่เหลือเป็นเงื่อนไขที่หายไป คำในภาพ และไทยแปลแข็ง)",
-   "fixed": "open pneumothorax ใส่ chest tube ก่อนปิดแผล (321); subxiphoid window เฉพาะเมื่อ ultrasound ไม่ชัดและไปทำ CT ไม่ได้ (338); ข้อบ่งชี้ thoracotomy ต้องยังต้องให้เลือดอยู่ (335); binder ทั้ง open-book และ displaced (322); rectal injury นึกถึงเมื่อแนวกระสุนผ่าน pelvis ด้วย (352); zone 3 retroperitoneum ยกเว้นเมื่อกำลังเสียเลือดจนตาย (353); BCVI ให้ aspirin 81 mg ตลอดชีวิตตั้งแต่ grade IIb ตาม protocol (333); PTX ไม่เกิน 35 mm เฝ้าดูได้เมื่อหายใจสบาย (336); laparoscopy เมื่อไม่มี peritonitis (340); resect colon แล้วต่อทันทีหรือทำ diversion ดูทั้งเลือดเกิน 6 units และโรคเดิม (352); เอาภาพเลียนแบบ ultrasound M-mode ออก (320)",
+   "fixed": "open pneumothorax ใส่ chest tube ก่อนปิดแผล (321); subxiphoid window เฉพาะเมื่อ ultrasound ไม่ชัดและไปทำ CT ไม่ได้ (338); ข้อบ่งชี้ thoracotomy ต้องยังต้องให้เลือดอยู่ (335); binder ทั้ง open-book และ displaced (322); rectal injury นึกถึงเมื่อแนวกระสุนผ่าน pelvis ด้วย (352); zone 3 retroperitoneum ยกเว้นเมื่อกำลังเสียเลือดจนตาย (352); BCVI ให้ aspirin 81 mg ตลอดชีวิตตั้งแต่ grade IIb ตาม protocol (333); PTX ไม่เกิน 35 mm เฝ้าดูได้เมื่อหายใจสบาย (335); laparoscopy เมื่อไม่มี peritonitis (340); resect colon แล้วต่อทันทีหรือทำ diversion ดูทั้งเลือดเกิน 6 units และโรคเดิม (352); เอาภาพเลียนแบบ ultrasound M-mode ออก (320)",
    "recheck": "ผู้อ่านอิสระ 5 รอบ อ่านทั้งบททุกรอบ รอบที่ 5 ไม่พบจุดผิดจริง; PDF 72 หน้าเปิดดูครบ",
    "commit": "d622ce3",
    "left": "ไม่มี"
@@ -32,6 +32,16 @@
    "fixed": "tracheostomy ใน 5–7 วันถ้ายังใช้เครื่องช่วยหายใจ (442); propofol/fentanyl เฉพาะผู้ที่ใส่ท่อ (441); MAP +10 เฉพาะผู้ที่มีความดันสูงเดิมที่คุมไม่ได้ (451); ETCO2 30–35 เฉพาะก่อนถึง ICU (439); radial nerve ฟื้นเอง 60–92% (446); ASIA A ดีขึ้นถึง 20% หลังผ่าตัด (453); fasciotomy เมื่อกังวล compartment syndrome ด้วย (447); digital nerve 95% มาจากงานที่รวมทุกแบบ (448); Chance และ burst fracture ข้อบ่งชี้ผ่า (457); cauda equina นับเวลาจากอาการแรก (458); Monro-Kellie สมองกับ CSF ถูกเบียด (438); หมายเหตุ RESCUEicp (N Engl J Med 2016)",
    "recheck": "ผู้อ่านอิสระ 3 รอบ อ่านทั้งบททุกรอบ รอบที่ 3 ไม่พบจุดผิดจริง; PDF 52 หน้าเปิดดูครบ",
    "commit": "21bbe56",
+   "left": "ไม่มี"
+  },
+  "42": {
+   "state": "เสร็จ",
+   "topics": "90/90",
+   "pics": "115/115",
+   "found": "13 จุดผิดจริงจากผู้อ่านอิสระ + จุดที่เจอเองระหว่างเทียบเล่ม (ข้อบ่งชี้กว้าง/แคบกว่าเล่ม, เนื้อหาที่ขาด, ไทยไม่ตรง EN) + ถ้อยคำ",
+   "fixed": "head CT และ ICP monitor ตามเกณฑ์ในเล่ม (467), 3% saline เพื่อลด ICP (465) พร้อมเพดาน 500 mL, MRI ในเด็กที่ตรวจไม่ได้ (469), needle insufflation อายุต่ำกว่า 12 ปี (464), ใส่ท่อในห้องผ่าตัดเมื่อ compensated shock (463), head CT อายุต่ำกว่า 6 เดือนเมื่อสงสัย abuse (474), ตัวพยากรณ์ผลไม่ดีอายุต่ำกว่า 4 ปี (466); เพิ่ม carotid CTA, concussion, splenorrhaphy, urethrogram, hand injury (466-476)",
+   "recheck": "ผู้อ่านอิสระอ่านทั้งบท 3 รอบ: 11 → 2 → 0 จุดผิดจริง; PDF 46 หน้าเปิดดูครบ",
+   "commit": "e815f94",
    "left": "ไม่มี"
   }
  },
