@@ -2,8 +2,9 @@
 """Local copy of the site for the tests: python3 tools/serve.py [port]
 
 Serves the repository as it is, and changes only what a test asks for in the address of the page:
-  ?v=both|en|none|late|droid|deny   voices of the device: Thai and English, English only, none, voices that arrive after 3 s,
-                                    a phone whose pause() ends the sentence (Android), a browser that refuses to speak
+  ?v=both|en|none|late|droid|deny|mute   voices of the device: Thai and English, English only, none, voices that arrive after 3 s,
+                                    a phone whose pause() ends the sentence (Android), a browser that refuses to speak,
+                                    a voice that ends every sentence at once without a sound
   ?slow=MS                          every chapter file and the contents list take MS longer
   ?fail=N                           the first N requests for a chapter file fail
 FONTS=folder with @fontsource/sarabun and @fontsource/trirong: used in place of Google Fonts when the machine has no way there.
@@ -21,11 +22,12 @@ addEventListener('unhandledrejection',e=>__err.push('rejected: '+(e.reason&&e.re
 {const m=(/[?&]v=(\w+)/.exec(location.search)||[])[1];if(m){
  const fast=+(/[?&]fast=([\d.]+)/.exec(location.search)||[0,4])[1]; // ms a character
  const V=(l,n)=>({lang:l,name:n,default:l==='en-US',localService:true,voiceURI:n}),th=V('th-TH','Kanya'),en=V('en-US','Samantha');
- let L={both:[en,th],en:[en],none:[],late:[],droid:[en,th],deny:[en,th]}[m],cur=null,q=[],held=false,tm=0,t0=0,left=0;const lis=[];
+ let L={both:[en,th],en:[en],none:[],late:[],droid:[en,th],deny:[en,th],mute:[en,th]}[m],cur=null,q=[],held=false,tm=0,t0=0,left=0;const lis=[];
  window.__said=[];
  const end=()=>{const u=cur;cur=null;clearTimeout(tm);if(u){u.onend&&u.onend({});next()}};
  const next=()=>{if(cur||held||!q.length)return;cur=q.shift();const u=cur;
   if(m==='deny'){cur=null;setTimeout(()=>u.onerror&&u.onerror({error:'not-allowed'}),5);return}
+  if(m==='mute'){setTimeout(()=>{cur=null;u.onend&&u.onend({});next()},20);return}
   __said.push([u.lang,u.text,u.rate,u.voice&&u.voice.name]);u.onstart&&u.onstart({});left=Math.max(30,u.text.length*fast/(u.rate||1));t0=performance.now();tm=setTimeout(end,left)};
  const S={getVoices:()=>L,speak(u){q.push(u);setTimeout(next,1)},
   cancel(){q=[];const u=cur;cur=null;clearTimeout(tm);if(u)setTimeout(()=>u.onerror&&u.onerror({error:'interrupted'}),1)},

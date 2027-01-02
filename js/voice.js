@@ -6,13 +6,15 @@ let eng=false;const EN=()=>eng||Lang.en; // speak(...,{en:true}) reads an Englis
 const on={state(){},line(){},position(){},sound(){},voice(){}},MS=()=>EN()?62:78; // spoken milliseconds per character, a first guess
 let impl=null,now=null,kind='wait',done;const ready=new Promise(r=>done=r);
 const set=(k,i)=>{kind=k;impl=i;done()};
-const local=(say)=>{let job=null,rate=1,tk=0;
+const local=(say)=>{let job=null,rate=1,tk=0,mute=false;
  const end=(why)=>{const j=job;job=null;clearInterval(tk);if(say){speechSynthesis.cancel();speechSynthesis.resume()}on.state('idle');if(j)why?j.no({code:why==='replaced'?'stopped':why,reason:why}):j.ok()};
  // on Android pause() ends the sentence: it is read again from its start when the reader goes on
  const next=()=>{const j=job;if(!j)return;const l=j.L[j.i++];if(!l)return end();j.ms=0;j.id=l.id;j.need=Math.max(900,l.text.length*MS());on.line(l.id);on.state(j.held?'paused':'speaking');
-  if(say){const u=new SpeechSynthesisUtterance(l.text);const v=say();u.voice=v;u.lang=v?.lang||(EN()?'en-US':'th-TH');u.rate=rate;u.onend=()=>{if(job===j&&j.u===u)j.held?j.again=true:next()};u.onerror=e=>{if(job!==j||j.u!==u)return;if(j.held)j.again=true;else if(e.error!=='interrupted'&&e.error!=='canceled')end(e.error==='not-allowed'?'no_gesture':'upstream_error')};j.u=u;speechSynthesis.speak(u)}};
- return{speak(L,o){if(job)end('replaced');rate=o.rate||1;return new Promise((ok,no)=>{const j=job={L,i:0,ok,no,held:false};tk=setInterval(()=>{if(j.held||job!==j)return;j.ms+=100*rate;on.position(j.id,j.ms/rate);if(!say&&j.ms>=j.need)next()},100);next()})},
-  pause(){if(job){job.held=true;if(say)speechSynthesis.pause();on.state('paused')}},resume(){if(job){job.held=false;if(say){if(job.again){job.again=false;speechSynthesis.cancel();speechSynthesis.resume();job.i--;next();return}speechSynthesis.resume()}on.state('speaking')}},stop(){if(job)end('stopped')},setRate(r){rate=r}}};
+  if(say&&!mute){const t0=performance.now();let began=false;const u=new SpeechSynthesisUtterance(l.text);u.onstart=()=>began=true;const v=say();u.voice=v;u.lang=v?.lang||(EN()?'en-US':'th-TH');u.rate=rate;u.onend=()=>{if(job!==j||j.u!==u)return;if(j.held)j.again=true;else if(!began&&l.text.length>24&&performance.now()-t0<j.need/rate*.2)dumb();else next()};u.onerror=e=>{if(job!==j||j.u!==u)return;if(j.held)j.again=true;else if(e.error!=='interrupted'&&e.error!=='canceled')end(e.error==='not-allowed'?'no_gesture':'upstream_error')};j.u=u;speechSynthesis.speak(u)}};
+ // a voice that ends a sentence at once without ever starting it makes no sound: the lesson goes on by timing, and the voice gets another try at the next topic
+ const dumb=()=>{mute=true;on.voice(true)};
+ return{speak(L,o){if(job)end('replaced');mute=false;rate=o.rate||1;return new Promise((ok,no)=>{const j=job={L,i:0,ok,no,held:false};tk=setInterval(()=>{if(j.held||job!==j)return;j.ms+=100*rate;on.position(j.id,j.ms/rate);if((!say||mute)&&j.ms>=j.need)next()},100);next()})},
+  pause(){if(job){job.held=true;if(say&&!mute)speechSynthesis.pause();on.state('paused')}},resume(){if(job){job.held=false;if(say&&!mute){if(job.again){job.again=false;speechSynthesis.cancel();speechSynthesis.resume();job.i--;next();return}speechSynthesis.resume()}on.state('speaking')}},stop(){if(job)end('stopped')},setRate(r){rate=r}}};
 const recorded=(()=>{let a=null,job=null,tk=0,rate=1,src='',url='';
  const end=why=>{const j=job;if(!j)return;job=null;clearInterval(tk);a.pause();on.state('idle');why?j.no({code:why==='replaced'?'stopped':why,reason:why}):j.ok()};
  const tick=()=>{const j=job;if(!j||a.seeking)return;const t=a.currentTime;while(j.i<j.L.length-1&&t>=j.L[j.i+1].s-.03){j.i++;on.line(j.L[j.i].id)}const l=j.L[j.i];on.position(l.id,Math.max(0,t-l.s)*1000/rate,Math.min(1,Math.max(0,(t-l.s)/(l.e-l.s))));if(t>=j.L[j.L.length-1].e||a.ended)end()};

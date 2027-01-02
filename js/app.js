@@ -169,7 +169,7 @@ Voice.on.state=s=>{state=s;icon()};
 Voice.on.line=id=>{const i=+id;if(i>=P.length)return;if(cur>=0&&cur!==i&&heard>800)mpc=(mpc+heard/say(cur).length)/2;heard=0;mark(i)};
 // a sentence that names several parts moves the arrow along by the time heard
 Voice.on.position=(id,ms,part)=>{if(+id!==cur||!P[cur])return;heard=ms;const c=cues(cur);if(c.length>1){const k=Math.min(c.length-1,Math.floor((part??ms/(say(cur).length*mpc))*c.length));if(k>sub)show(cur,k)}};
-Voice.on.voice=()=>{if(sec&&state==='idle')tell()};
+Voice.on.voice=dumb=>{if(dumb)tell(BI('เสียงของเครื่องนี้ไม่ดัง ลูกศรจะเดินตามข้อความต่อ','The voice of this device made no sound. The arrow goes on with the text'));else if(sec&&state==='idle')tell()};
 Voice.on.sound=v=>{sound=v;tell()};
 Voice.ready.then(async()=>{const s=$('#slot');s.hidden=false;own=await Voice.button(s);s.hidden=!own;if(own)sound=false;if(sec&&state==='idle')tell()});
 return{async start(){hold=!!route;await go(location.hash.slice(1)||'home');hold=false;wait=Math.max(0,wait-1);if(keep){back(keep);if(!wait)keep=null}}}
