@@ -7887,7 +7887,7 @@ Book.list([
   ["livertest", BI("ใน cirrhosis อย่าไล่แก้ INR","In cirrhosis, do not chase the INR"), "1585"],
   ["vitk", BI("Vitamin K: ใบไม้เขียว","Vitamin K: the green leaf"), "1585"],
   ["vitksource", BI("Vitamin K มาจากไหน และหมดได้อย่างไร","Where vitamin K comes from, and how it runs out"), "1585"],
-  ["uremia", BI("Uremia: platelet พอ แต่เกาะไม่อยู่","Uremia: enough platelets, no grip"), "1586"],
+  ["uremia", BI("Uremia: platelet เกาะไม่อยู่","Uremia: platelets without grip"), "1586"],
   ["bovine", BI("Bovine thrombin: กับดักที่พบน้อย","Bovine thrombin: a rare trap"), "1586"],
   ["price", BI("ราคาของการทำให้เลือดแข็งตัวยาก","The price of thinning the blood"), "1586"],
   ["anticoag", BI("ยากันเลือดแข็งตัวแต่ละตัวออกฤทธิ์ตรงไหน","Where each anticoagulant acts"), "1587"],
