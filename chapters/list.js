@@ -1881,7 +1881,7 @@ Book.list([
   ["skf", BI("กะโหลกแตกสี่แบบ","Four kinds of skull fracture"), "468"],
   ["mcg", BI("McGovern score หา blunt cerebrovascular injury","McGovern score for blunt cerebrovascular injury"), "468"],
   ["conc", "Concussion", "468"],
-  ["spin", BI("ตำแหน่งกระดูกคอหักเปลี่ยนตามอายุ","Spinal injuries move down with age"), "468"],
+  ["spin", BI("ตำแหน่งบาดเจ็บของกระดูกสันหลังเลื่อนลงตามอายุ","Spinal injuries move down with age"), "468"],
   ["cols", BI("สามคอลัมน์ สี่แบบของการหัก","Three columns, four fracture types"), "468–469"],
   ["boar", BI("ตรึงกระดูกสันหลังและตรวจ","Immobilize, then examine"), "468–469"],
   ["nex", BI("เด็กคนไหนต้องถ่ายภาพกระดูกคอ","Whose neck needs imaging?"), "469"],
