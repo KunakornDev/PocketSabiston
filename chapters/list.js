@@ -1010,7 +1010,7 @@ Book.list([
   ["evfmt", BI("EV, FMT และ precision medicine","EVs, FMT and precision medicine"), "219"],
   ["notes", BI("หมายเหตุจากต้นฉบับ","Source notes"), "209–218"],
   ["recall", BI("ทบทวน","Review questions"), "202–219"]]},
- {id:"ch33",no:33,title:"Shock, Electrolytes, and Fluid",pg:50,file:"chapters/033/chapter.js",pdf:"pdf/en/033.pdf",groups:{brief:BI("ภาพรวมและประวัติ","Overview and history"),types:BI("ชนิดและความรุนแรง","Kinds and severity"),lact:BI("Lactate และการชดเชย","Lactate and compensation"),triad:BI("Lethal triad","The lethal triad"),hill:BI("ออกซิเจน","Oxygen"),egdt:"Sepsis",shires:BI("ปัญหาของการให้น้ำ","Problems with fluid"),reper:BI("การอักเสบ","Inflammation"),tccc:BI("ให้เลือดแทนเลือด","Blood for blood"),units:BI("ชนิดของ fluid","The fluids"),hboc:BI("อนาคต","The future"),bwater:BI("น้ำรอบผ่าตัด","Perioperative fluid"),nascale:"Sodium",hypok:"Potassium",cab:"Calcium",mgbas:BI("Magnesium และ phosphate","Magnesium and phosphate"),notes:BI("ท้ายบท","End of chapter")},sections:[
+ {id:"ch33",no:33,title:"Shock, Electrolytes, and Fluid",pg:53,file:"chapters/033/chapter.js",pdf:"pdf/en/033.pdf",groups:{brief:BI("ภาพรวมและประวัติ","Overview and history"),types:BI("ชนิดและความรุนแรง","Kinds and severity"),lact:BI("Lactate และการชดเชย","Lactate and compensation"),triad:BI("Lethal triad","The lethal triad"),hill:BI("ออกซิเจน","Oxygen"),egdt:"Sepsis",shires:BI("ปัญหาของการให้น้ำ","Problems with fluid"),reper:BI("การอักเสบ","Inflammation"),tccc:BI("ให้เลือดแทนเลือด","Blood for blood"),units:BI("ชนิดของ fluid","The fluids"),hboc:BI("อนาคต","The future"),bwater:BI("น้ำรอบผ่าตัด","Perioperative fluid"),nascale:"Sodium",hypok:"Potassium",cab:"Calcium",mgbas:BI("Magnesium และ phosphate","Magnesium and phosphate"),notes:BI("ท้ายบท","End of chapter")},sections:[
   ["brief", BI("ภาพรวมของบท","The chapter in brief"), "221–267"],
   ["rooms", BI("น้ำสามห้อง","Three rooms of water"), "221"],
   ["anne", BI("Anne Green ฟื้นคืนชีพ","The rescue of Anne Green"), "222"],
@@ -1084,7 +1084,7 @@ Book.list([
   ["units", BI("mEq กับ mOsm","mEq and mOsm"), "248"],
   ["nsac", BI("Saline ทำให้เป็นกรด","How saline causes acidosis"), "248"],
   ["compo", BI("ในถุงมีอะไร","What is in the bag"), "248"],
-  ["balan", BI("เลือก crystalloid","Choosing a crystalloid"), "248–249"],
+  ["balan", BI("เลือก crystalloid","Choosing a crystalloid"), "248–249, 257"],
   ["htsal", "Hypertonic saline", "249"],
   ["roct", BI("การทดลอง ROC","The ROC trial"), "249–250"],
   ["htsbr", BI("Hypertonic saline กับสมอง","Hypertonic saline and the brain"), "250"],
@@ -1124,7 +1124,7 @@ Book.list([
   ["hypomg", BI("Magnesium ต่ำ","Low magnesium"), "265–266"],
   ["hypermg", BI("Magnesium สูง","High magnesium"), "266"],
   ["hypophos", BI("Phosphate ต่ำ","Low phosphate"), "266–267"],
-  ["hyperphos", BI("Phosphate สูง","High phosphate"), "267"],
+  ["hyperphos", BI("Phosphate สูง","High phosphate"), "263, 266–267"],
   ["notes", BI("หมายเหตุต้นฉบับ","Source notes"), "221–267"],
   ["recall", BI("ทบทวนทั้งบท","Review of the chapter"), ""]]},
  {id:"ch34",no:34,title:"Metabolism and Nutrition in Surgical Patients",pg:25,file:"chapters/034/chapter.js",pdf:"pdf/en/034.pdf",groups:{brief:BI("อาหารกลายเป็นชีวิต","From food to life"),cata:BI("สลายและสร้าง","Break down and build"),ebb:BI("ร่างกายตอบสนองต่อความเครียด","The response to stress"),hist:BI("หาคนที่ขาดอาหาร","Finding malnutrition"),comp:BI("ต้องการเท่าไร","How much is needed"),pre:BI("ก่อนผ่าตัด","Before surgery"),route:BI("ปาก ลำไส้ หรือหลอดเลือด","Mouth, gut or vein"),early:BI("หลังผ่าตัด","After surgery"),tpnicu:BI("ผู้ป่วยวิกฤต","The critically ill"),bari:BI("ผ่าตัดลดน้ำหนัก","Weight loss surgery"),bowel:BI("โรคและการผ่าตัดอื่น","Other operations and diseases"),notes:BI("ท้ายบท","End of chapter")},sections:[
