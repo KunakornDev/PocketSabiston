@@ -19,7 +19,7 @@
 9. คีย์บอร์ด: เปิดสารบัญแล้ว focus ไม่เข้าไปข้างใน และจอกว้างต้องกด Tab ผ่าน 104 บทก่อนถึงเนื้อหา จึงเพิ่มปุ่มข้ามสารบัญ
 10. บท 29 หัวข้อ degl ฉบับไทย: ลูกศร exp:crp อยู่ท้ายประโยคโดยไม่มีคำ
 
-## รอบที่ 2: ทีละบท (ตรวจเสร็จ 5 จาก 104 ไฟล์บท)
+## รอบที่ 2: ทีละบท (ตรวจเสร็จ 6 จาก 104 ไฟล์บท)
 
 เลขหน้าคือหน้าในเล่ม "ยังไม่ตรวจ" แปลว่ายังไม่ได้เทียบเนื้อหากับเล่ม
 
@@ -53,7 +53,7 @@
 | 43 Burns | เสร็จ | 81/81 | 122/122 | 7 จุดผิดจริงจากผู้อ่านอิสระ + จุดที่เจอเอง (ภาพ glycocalyx, บันไดภาพใน PDF, ข้อที่ขาด) + ถ้อยคำ | แผลไฟฟ้าแรงสูง (500), ให้ตาม attending เมื่อ resuscitation ล้มเหลว (488), calcium gluconate ให้ได้ทั้งเข้าผิวหนังและทาง artery (502), finger escharotomy ฉบับไทย (490), fluid น้อยกว่า insensible loss เฉพาะเมื่อน้ำเกิน (498), ผลทดลอง cell spray เทียบกับ graft อย่างเดียว (496), ยา anabolic (499); หมายเหตุใหม่กว่าเล่ม 3 ข้อ (ABA 2024, ABA 2022, FDA 2026) | ผู้อ่านอิสระอ่านทั้งบท 4 รอบ: 4 → 1 → 2 → 0 จุดผิดจริง; PDF 45 หน้าเปิดดูครบ | 92e8f15 | ไม่มี |
 | 44 The Outdoors: Venomous Bites and Stings and Environmental Exposure | ยังไม่ตรวจ | 0/99 | 0 |  |  |  |  |  |
 | 45 Management of Chronic Wounds | ยังไม่ตรวจ | 0/86 | 0 |  |  |  |  |  |
-| 46 Surgical Critical Care | ยังไม่ตรวจ | 0/100 | 0 |  |  |  |  |  |
+| 46 Surgical Critical Care | เสร็จ | 100/100 | 136/136 | 6 จุดผิดจริงจากผู้อ่านอิสระ + จุดที่เจอเอง (กลไก acetaminophen, HFNC, ข้อควรระวังที่ขาด) + ถ้อยคำ | หมายเหตุ oxygen delivery ที่กล่าวหาเล่มผิด แก้แล้ว (531), ผล HFNC ย้ายมาใต้กลุ่ม high flow (537), peak pressure สูงต้องตัด tension pneumothorax ก่อนเสมอ (538), CRRT แต่ละเครื่องใช้แรงไม่เหมือนกัน (545), เก็บ central line ที่ติดเชื้อได้เมื่อเป็นสายระยะยาวหรือ access จำกัดมาก (548), restraint (530), norepinephrine ใน neurogenic shock ฉบับไทย (534); เพิ่ม terlipressin 14 วัน, vasopressin ขนาดสูง, APRV, C. difficile; หมายเหตุใหม่กว่าเล่ม 3 ข้อ (SSC 2026, ATS 2024, SCCM/ASHP 2024) | ผู้อ่านอิสระอ่านทั้งบท 3 รอบ: 5 → 2 → 0 จุดผิดจริง; PDF 47 หน้าเปิดดูครบ | 097b926 | ไม่มี |
 | 47 Moving Operating Room Procedures to the Intensive Care Unit | ยังไม่ตรวจ | 0/61 | 0 |  |  |  |  |  |
 | 48 The Surgeon’s Role in Disaster Management | ยังไม่ตรวจ | 0/70 | 0 |  |  |  |  |  |
 | 49 Transplantation Immunobiology and Immunosuppression | ยังไม่ตรวจ | 0/108 | 0 |  |  |  |  |  |
