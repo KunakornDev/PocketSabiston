@@ -19,7 +19,7 @@
 9. คีย์บอร์ด: เปิดสารบัญแล้ว focus ไม่เข้าไปข้างใน และจอกว้างต้องกด Tab ผ่าน 104 บทก่อนถึงเนื้อหา จึงเพิ่มปุ่มข้ามสารบัญ
 10. บท 29 หัวข้อ degl ฉบับไทย: ลูกศร exp:crp อยู่ท้ายประโยคโดยไม่มีคำ
 
-## รอบที่ 2: ทีละบท (ตรวจเสร็จ 0 จาก 104 ไฟล์บท)
+## รอบที่ 2: ทีละบท (ตรวจเสร็จ 1 จาก 104 ไฟล์บท)
 
 เลขหน้าคือหน้าในเล่ม "ยังไม่ตรวจ" แปลว่ายังไม่ได้เทียบเนื้อหากับเล่ม
 
@@ -40,7 +40,7 @@
 | 30 Surgical Palliative Care | ยังไม่ตรวจ | 0/49 | 0 |  |  |  |  |  |
 | 31 Advanced Analytics and Artificial Intelligence Applications in Surgery | ยังไม่ตรวจ | 0/75 | 0 |  |  |  |  |  |
 | 32 The Inflammatory Response | ยังไม่ตรวจ | 0/62 | 0 |  |  |  |  |  |
-| 33 Shock, Electrolytes, and Fluid | ยังไม่ตรวจ | 0/116 | 0 |  |  |  |  |  |
+| 33 Shock, Electrolytes, and Fluid | เสร็จ | 116/116 | 155/155 | 123 บรรทัดที่ต้องแก้ในบทเรียนและคำในภาพ (ผิดจริงที่มีผลต่อการรักษา 13 จุดจากผู้อ่านซ้ำ ที่เหลือเป็นประโยคเกินหรือขาดจากเล่ม คำในภาพ และไทยแปลแข็ง) | calcium infusion 0.5–1.5 mg/kg/h คิดเป็นเนื้อ calcium ไม่ใช่ gluconate (263); ROC trial ตายมากขึ้นเฉพาะกลุ่มที่ไม่ได้ red cell ใน 24 ชม. (249); balanced fluid ลด composite ไม่ใช่ลดการตายอย่างเดียว (249); hypercalcemia มีอาการตามระยะเวลา (263–264); hypernatremia ไม่เกิน 8 mEq/วันทุกราย (260); HTS, albumin 5% กับ 25%, dried plasma (249–254); ข้อบ่งชี้ THAM (232); permissive hypotension และ ATLS (240–241); เพิ่มที่ขาด: NEWS/MEWS, acetazolamide กับ phosphate binder (267), phosphate แบบกิน (267), magnesium ใน preeclampsia (265–266), Plasma-Lyte เป็นน้ำประจำวัน (257); หมายเหตุท้ายบทเพิ่ม 3 ข้อ; PDF ใหม่ 53 หน้าจากภาพชุดเดียวกับเว็บ | ผู้อ่านแยกอ่านทั้งบท 3 รอบ: รอบ 1 เจอผิด 9, รอบ 2 เจอผิด 4, รอบ 3 (116 หัวข้อ 883 ประโยค) ไม่เจอผิด | a9893ee | ไม่มี |
 | 34 Metabolism and Nutrition in Surgical Patients | ยังไม่ตรวจ | 0/98 | 0 |  |  |  |  |  |
 | 35 Primary Soft Tissue Infections | ยังไม่ตรวจ | 0/92 | 0 |  |  |  |  |  |
 | 36 Management of Acute Trauma | ยังไม่ตรวจ | 0/95 | 0 |  |  |  |  |  |
